@@ -2,7 +2,7 @@ import React from 'react';
 import {
   ArrowUpRight, Globe, CalendarRange, Film, Lightbulb, Shapes,
   Sparkles, Bot, Route, Milk, Dices, ClipboardCheck, Star, Workflow,
-  Store, Ticket, HeartPulse,
+  Store, Ticket, HeartPulse, Map, Dumbbell, Utensils,
 } from 'lucide-react';
 import { SHOWCASE_CARDS, SHOWCASE_GROUPS, CARD_BY_ID } from '../data/showcase-cards';
 import { STAGES } from './stages';
@@ -17,7 +17,7 @@ import { toHashUrl } from '../lib/hash-url';
 
 const ICONS = {
   Globe, CalendarRange, Film, Lightbulb, Shapes, Sparkles, Bot,
-  Route, Milk, Dices, ClipboardCheck, Star, Workflow, Store, Ticket, HeartPulse,
+  Route, Milk, Dices, ClipboardCheck, Star, Workflow, Store, Ticket, HeartPulse, Map, Dumbbell, Utensils,
 };
 
 function resolveIcon(name, family) {

@@ -181,7 +181,59 @@ function Chronicle({ shadow, stage }) {
   </>;
 }
 
-const SCENES = { api: Relay, timetable: Schedule, 'voyraai-mall': Mall, health: Health, mathmodel: MathModel, checkin: Checkin, toolbox: Toolbox, billtrace: BillTrace, token: Token, chronicle: Chronicle };
+function Campus({ shadow }) {
+  return <>
+    <circle cx="180" cy="145" r="99" fill="white" fillOpacity=".3" />
+    <g className="sc-art-main" filter={shadow}>
+      <path d="m40 170 134-75 143 73-136 78z" fill={L} />
+      <path d="m89 145 92 47 91-52M136 118l92 48-1 53" fill="none" stroke="white" strokeWidth="12" />
+      <path d="m103 114 58-33 48 25-59 34z" fill="white" /><path d="m103 114 47 26v53l-47-25z" fill={C} /><path d="m150 140 59-34v52l-59 35z" fill="var(--p-accent)" />
+      {[0,1,2].map(i=><path key={i} d={`m${163+i*15} ${141-i*8}v24`} stroke={L} strokeWidth="6" />)}
+      <path d="m222 168 32-18 29 15-33 18z" fill="white" /><path d="m222 168 28 15v31l-28-15z" fill={C} /><path d="m250 183 33-18v31l-33 18z" fill="var(--p-accent)" />
+      <circle cx="81" cy="181" r="12" fill={C} /><path d="M81 187v18" stroke={D} strokeWidth="4" strokeLinecap="round" />
+      <circle cx="283" cy="132" r="10" fill={C} /><path d="M283 138v15" stroke={D} strokeWidth="4" strokeLinecap="round" />
+    </g>
+    <g className="sc-art-pop" filter={shadow}><path d="M236 67a20 20 0 1 1 40 0c0 17-20 32-20 32s-20-15-20-32" fill={D} /><circle cx="256" cy="66" r="7" fill="white" /></g>
+    <g filter={shadow}><rect x="47" y="40" width="119" height="31" rx="10" fill="white" /><Text x="106" y="60" size="10" textAnchor="middle">HUHST · 校园导览</Text></g>
+    <Spark x={58} y={112} size={8} /><Spark x={302} y={217} size={7} />
+  </>;
+}
+
+function Movement({ shadow }) {
+  return <>
+    <circle cx="184" cy="144" r="98" fill="white" fillOpacity=".3" />
+    <g filter={shadow} transform="rotate(7 250 130)"><rect x="213" y="63" width="89" height="128" rx="15" fill="white" /><Text x="229" y="88" size="10">FORM</Text><path d="M229 101h56m-56 11h40" stroke={L} strokeWidth="3" strokeLinecap="round" /><circle cx="257" cy="147" r="20" fill={L} /><Tick x="247" y="148" size="18" /></g>
+    <g className="sc-art-main" filter={shadow}>
+      <circle cx="151" cy="76" r="19" fill={D} />
+      <path d="m145 105 32 43-42 31m42-31 32 45m-64-88-35 34-29-19m64-15 43-1 28-27" fill="none" stroke={D} strokeWidth="16" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="m145 108 19 27" stroke={C} strokeWidth="19" strokeLinecap="round" />
+      <path d="m135 178-25 38m99-23 25 22" stroke={D} strokeWidth="15" strokeLinecap="round" />
+      <path d="M96 222h23m106-1h27" stroke={C} strokeWidth="10" strokeLinecap="round" />
+      <g transform="rotate(25 81 119)"><path d="M62 119h39" stroke={C} strokeWidth="7" /><path d="M62 109v20m39-20v20" stroke={D} strokeWidth="10" strokeLinecap="round" /></g>
+    </g>
+    <g className="sc-art-pop" filter={shadow}><rect x="204" y="209" width="106" height="30" rx="11" fill="white" /><Text x="257" y="229" size="10" textAnchor="middle">先热身，再出发</Text></g>
+    <Spark x={66} y={69} size={10} /><Spark x={315} y={116} size={7} />
+  </>;
+}
+
+function Shiwei({ shadow }) {
+  return <>
+    <circle cx="180" cy="146" r="100" fill="white" fillOpacity=".3" />
+    <g className="sc-art-main" filter={shadow}>
+      <ellipse cx="167" cy="159" rx="91" ry="69" fill="white" /><ellipse cx="167" cy="159" rx="73" ry="53" fill="none" stroke={L} strokeWidth="3" />
+      <path d="M113 150c-28-23-8-53 17-33 6-29 39-20 34 3 28-12 43 17 17 31-19 11-48 15-68-1" fill={C} />
+      <path d="m113 134 41 12m-23-30 11 28m21-18-12 19" fill="none" stroke={L} strokeWidth="3" strokeLinecap="round" />
+      <ellipse cx="193" cy="169" rx="29" ry="23" fill="#F6E9CA" /><ellipse cx="194" cy="166" rx="11" ry="10" fill="#E6AE56" />
+      <path d="M107 178c10-17 28-18 43 1 12 17-31 27-43-1" fill={L} /><path d="M115 182h28" stroke="white" strokeWidth="2" strokeLinecap="round" />
+      <path d="M64 118v74m-8-76v21q8 12 16 0v-21m195 2v74m0-74c-15 15-15 29 0 34" fill="none" stroke={D} strokeWidth="5" strokeLinecap="round" />
+    </g>
+    <g className="sc-art-pop" filter={shadow}><rect x="201" y="45" width="101" height="63" rx="14" fill="white" /><Text x="217" y="67" size="9">SHIWEI · 每日记录</Text><path d="M218 89h65" stroke={L} strokeWidth="6" strokeLinecap="round" /><path d="M218 89h40" stroke={C} strokeWidth="6" strokeLinecap="round" /></g>
+    <g filter={shadow}><rect x="61" y="219" width="134" height="28" rx="10" fill="white" /><Text x="128" y="237" size="10" textAnchor="middle">每一餐，都认真对待</Text></g>
+    <Spark x={79} y={64} size={9} /><Spark x={299} y={191} size={7} />
+  </>;
+}
+
+const SCENES = { api: Relay, timetable: Schedule, 'voyraai-mall': Mall, health: Health, 'campus-roam': Campus, 'form-studio': Movement, shiwei: Shiwei, mathmodel: MathModel, checkin: Checkin, toolbox: Toolbox, billtrace: BillTrace, token: Token, chronicle: Chronicle };
 
 /** Local vector artwork stays sharp on mobile and adds no image downloads or animation runtime. */
 export function CardIllustration({ card }) {
