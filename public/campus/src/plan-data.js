@@ -1,0 +1,76 @@
+// Manual transcription of the supplied 1920 x 1267 plan. Units are image pixels.
+const world=([x,y])=>[(x-960)*.2,(y-633)*.2];
+const rect=(x,y,w,h)=>[[x,y],[x+w,y],[x+w,y+h],[x,y+h]];
+export function tracePlan(project){
+ const set=(id,options)=>{const b=project.buildings.find(b=>b.id===id);if(!b)return;const {polygon,parts,...rest}=options;Object.assign(b,rest);if(polygon)b.footprint=polygon.map(world);if(parts){b.parts=parts.map(p=>p.map(world));b.footprint=b.parts[0];}};
+ const add=(id,name,category,polygon,extra={})=>project.buildings.push({id,name,category,height:1,footprint:polygon.map(world),description:'位置、相对大小与文字按所提供平面图描摹；不代表已核实校园现状。',...extra});
+ set('library',{polygon:[[1048,657],[1275,657],[1275,731],[1226,731],[1211,703],[1154,703],[1136,731],[1048,731]],plan:{x:1161,y:678,size:25}});
+ const boda=project.buildings.find(b=>b.id==='boda');const upper=boda.footprint.map(([x,y])=>[x/.2+960,y/.2+633]);
+ set('boda',{parts:[upper,[[312,526],[341,526],[341,547],[390,547],[390,579],[366,579],[366,607],[341,607],[341,581],[312,581]]],plan:{x:324,y:562,vertical:true,size:23}});
+ set('nanfeng',{parts:project.buildings.find(b=>b.id==='nanfeng').parts.slice(0,-2).map(p=>p.map(([x,y])=>[x/.2+960,y/.2+633])),plan:{x:137,y:528,vertical:true,size:22}});
+ set('yifu',{parts:[[[303,649],[374,649],[374,699],[400,699],[400,719],[303,719]],[[400,699],[476,699],[476,650],[509,650],[509,719],[400,719]],[[415,661],[437,653],[449,680],[427,687]],[[443,651],[467,646],[474,665],[450,671]]],plan:{x:490,y:682,vertical:true,size:20}});
+ set('chunhe',{polygon:[[815,672],[873,672],[873,655],[935,655],[935,729],[870,729],[870,719],[815,719]],plan:{x:885,y:699,vertical:true,size:20}});
+ set('dorm-5',{name:'学生宿舍9',polygon:[[754,657],[815,657],[815,675],[779,675],[779,705],[811,705],[811,731],[754,731]],plan:{x:764,y:694,vertical:true,size:14}});
+ set('dorm-10',{polygon:[[624,668],[705,668],[705,735],[679,735],[679,688],[650,688],[650,735],[624,735]],plan:{x:695,y:696,vertical:true,size:14}});
+ set('yanggen',{polygon:[[974,648],[1004,648],[1004,672],[1034,672],[1034,718],[1004,738],[974,738]],plan:{x:991,y:687,vertical:true,size:22}});
+ set('dorm-17',{name:'学生宿舍7',plan:{x:1303,y:697,vertical:true,size:14}});
+ set('dorm-6',{polygon:[[1325,659],[1373,659],[1373,731],[1344,731],[1344,685],[1325,685]],plan:{x:1355,y:697,vertical:true,size:14}});
+ set('dorm-8',{polygon:[[1381,657],[1486,657],[1486,741],[1450,741],[1450,732],[1381,732]],plan:{x:1441,y:697,vertical:true,size:15}});
+ set('dorm-11',{name:'学生宿舍14',plan:{x:1231,y:416,vertical:true,size:14}});
+ set('dorm-13',{name:'学生宿舍15',plan:{x:1296,y:416,vertical:true,size:14}});
+ add('dorm-13-south','学生宿舍13','living',rect(1280,465,33,133),{plan:{x:1296,y:527,vertical:true,size:15}});
+ set('dorm-12',{plan:{x:1228,y:491,vertical:true,size:14}});
+ set('dorm-nw-6',{name:'学生宿舍16',polygon:[[338,383],[349,383],[349,377],[360,377],[360,386],[372,386],[372,402],[361,402],[361,414],[348,414],[348,405],[338,405]],plan:{x:353,y:337,vertical:true,size:15}});
+ set('dorm-nw-7',{name:'学生宿舍17',polygon:[[379,377],[392,377],[392,384],[403,384],[403,396],[393,396],[393,409],[380,409],[380,399],[373,399],[373,386],[379,386]],plan:{x:390,y:337,vertical:true,size:15}});
+ for(let i=0;i<5;i++)set(`west-dorm-${i}`,{name:`学生宿舍${5-i}`,plan:{vertical:true,size:16},description:'楼号已按原图横倒的数字逐项核对，位置与相对大小按图描摹；现行编号仍需校方确认。'});
+ for(let i=1;i<=3;i++)set(`sancai-${i}`,{name:`三才苑${4-i}栋`,plan:{vertical:true,size:17}});
+ for(let i=1;i<=5;i++)set(`wuyi-${i}`,{name:`五义苑${6-i}栋`,plan:{vertical:true,size:17}});
+ for(let i=1;i<=4;i++)set(`sike-${i}`,{plan:{vertical:true,size:17}});
+ set('teacher-a5',{name:'教工宿舍A4',plan:{vertical:true,size:13}});
+ set('teacher-a3',{plan:{vertical:true,size:13}});set('teacher-a2',{plan:{vertical:true,size:13}});
+ set('yangguang-5',{name:'阳光公寓6',plan:{vertical:true,size:16}});
+ set('yangguang-1',{name:'阳光公寓5'});set('yangguang-2',{name:'阳光公寓1'});
+ set('yangguang-6',{name:'阳光公寓2',plan:{vertical:true,size:16}});
+ for(const id of ['yangguang-1','yangguang-2','yangguang-3','yangguang-4'])set(id,{plan:{vertical:true,size:16}});
+ set('yangguang-east',{name:'东侧未标名楼群',plan:{hide:true}});
+ set('training-1',{name:'原图红字建筑A（待核）',plan:{text:'字迹待核',vertical:true,size:12,uncertain:true}});
+ set('training-2',{name:'原图未标名建筑B',plan:{hide:true}});
+ set('training-3',{name:'原图未标名建筑C',plan:{hide:true}});
+ set('engineering',{name:'原图红字建筑D（待核）',plan:{text:'字迹待核',vertical:true,size:12,uncertain:true}});
+ set('workshop-west',{name:'原图未标名工训建筑',plan:{hide:true}});
+ set('market',{name:'超市',plan:{x:1240,y:561,vertical:true,size:18}});
+ set('huifeng',{plan:{x:466,y:565,vertical:true,size:20}});
+ set('track-main',{plan:{x:795,y:532,size:38}});
+ set('track-north',{name:'北侧田径场（原图未命名）',plan:{hide:true}});
+ set('track-east',{name:'东北运动场（原图未命名）',plan:{hide:true}});
+ set('basketball-west',{name:'西侧篮球场（原图未命名）',plan:{hide:true}});
+ set('basketball-south',{plan:{vertical:true,size:17}});set('court-west',{plan:{vertical:true,size:21}});
+ set('haiyuan',{plan:{x:1150,y:873,vertical:true,size:28}});
+ set('gym',{plan:{x:691,y:344,vertical:true,size:27}});
+ set('sports-center',{plan:{x:806,y:421,size:23}});
+ set('council-residence',{parts:[rect(966,473,23,118),rect(1005,476,22,115),rect(1046,471,22,124)],plan:{x:1014,y:535,vertical:true,size:18}});
+ set('chuangke',{kind:'plaza',polygon:[[760,891],[804,891],[804,964],[824,978],[772,990],[760,966]],plan:{x:783,y:938,vertical:true,size:21}});
+ set('east-teaching',{name:'教学区',parts:[[[1529,800],[1546,795],[1571,858],[1555,865]],[[1569,788],[1585,783],[1620,877],[1605,883]],[[1604,891],[1620,884],[1636,921],[1620,927]]],plan:{x:1549,y:861,vertical:true,size:21}});
+ set('gate',{plan:{x:1196,y:1195,size:22}});
+ set('gaoyun',{plan:{x:1592,y:989,vertical:true,size:22}});
+ set('north-lab',{name:'实验室',plan:{vertical:true,size:14}});
+ set('sun-training',{plan:{lines:['阳光驾校','训练基地'],size:14}});
+ set('mingde',{polygon:rect(950,995,80,119)});
+ set('zhiyuan',{polygon:[[1310,779],[1356,779],[1370,794],[1370,819],[1358,819],[1352,851],[1349,875],[1352,912],[1358,936],[1370,936],[1370,963],[1358,974],[1310,974],[1310,948],[1320,948],[1325,910],[1327,875],[1323,838],[1310,811]],plan:{x:1339,y:876,vertical:true,size:22}});
+ set('biwu',{plan:{x:1431,y:1195,size:21}});set('shangxian',{plan:{x:1088,y:1196,size:20}});
+ const vocationalParts=[rect(803,305,22,83),rect(850,303,28,77),rect(905,303,21,72),rect(966,310,24,53),rect(965,379,25,76),rect(1007,394,23,59),rect(1047,395,21,59),rect(1125,217,42,79),rect(1183,265,24,42),rect(1180,317,24,63),rect(1129,305,35,68),rect(1128,386,34,64),rect(780,186,23,48)];
+ add('vocational','娄底工贸中专','public',vocationalParts[0],{parts:vocationalParts.map(p=>p.map(world)),plan:{x:1007,y:350,vertical:true,size:23},description:'原图标示的外围单位，建筑轮廓按图描摹；不推定现行单位或产权归属。'});
+ add('open-ground','空地','public',rect(1548,379,37,100),{plan:{x:1566,y:430,vertical:true,size:22}});
+ add('yushi','毓师园','public',[[1048,1021],[1152,1021],[1152,1178],[1050,1178]],{kind:'garden',plan:{x:1097,y:1083,vertical:true,size:23}});
+ add('farm','农圃','public',rect(552,1043,58,146),{kind:'garden',plan:{x:579,y:1110,vertical:true,size:24}});
+ add('north-court','北侧球场','sport',rect(1350,85,32,63),{kind:'courts',plan:{text:'球场',vertical:true,size:20}});
+ add('north-court-2','隆科楼东侧球场','sport',rect(1464,105,27,47),{kind:'courts',plan:{text:'球场',vertical:true,size:16}});
+ add('market-court','超市东侧球场','sport',rect(1257,546,22,44),{kind:'courts',plan:{text:'球场',vertical:true,size:16}});
+ // Compound outline corrections and source-label positions take precedence over old placeholders.
+ for(const b of project.buildings){
+  b.description=b.description.replace(/高度、屋顶及立面为估算，尚未实测。/g,'相对大小与标注以原图为准。').replace(/高度与建筑立面为估算。/g,'相对大小以原图为准。');
+  if(!b.plan)b.plan={};
+  if(!b.plan.size)b.plan.size=18;
+ }
+ return project;
+}

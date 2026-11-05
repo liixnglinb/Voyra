@@ -1,0 +1,753 @@
+{
+  "note": "Reference food imagery. Ingredient images not listed individually are from https://img.spoonacular.com/ingredients_250x250/. Hero: https://images.unsplash.com/photo-1512621776951-a57141f2eefd. Appearance varies by preparation.",
+  "photos": [
+    {
+      "file": "foods/chives.jpg",
+      "source": "https://cdn11.bigcommerce.com/s-la1x8o7zmn/images/stencil/1280x1280/products/732/726/IMG_1977__72763.1754933771.jpg?c=2"
+    },
+    {
+      "file": "foods/green-beans.jpg",
+      "source": "https://promisedlandproduce.com.au/cdn/shop/products/Beans_114467437.jpg?v=1605724698"
+    },
+    {
+      "file": "foods/bagel.jpg",
+      "source": "https://d1w7312wesee68.cloudfront.net/eYqmw2m0_4t6N4lQ60AiVyigcr1LX1ZK5pySuBWNjdY/resize%3Afit%3A720%3A720/plain/s3%3A/toasttab/menu_service/restaurants/9749cb4e-475e-49d3-95e7-aadbf0ffb83b/MenuItem/28ae0383-3bb1-4982-a435-b9e923ed505e.jpg"
+    },
+    {
+      "file": "foods/corn.jpg",
+      "source": "https://www.soyvisual.org/sites/default/files/styles/twitter_card/public/images/photos/ali_0272.jpg?itok=HXJ7glkb"
+    },
+    {
+      "file": "foods/croissant.jpg",
+      "source": "https://assets.digitalcontent.marksandspencer.app/image/upload/w_2560%2Cq_auto%2Cc_fill%2Car_1%2Cf_auto/27381155167f3d995d13bb3628ddf430.jpg"
+    },
+    {
+      "file": "foods/cabbage.jpg",
+      "source": "https://bendigofresh.com/cdn/shop/files/CABG_4f3a23d7-7faf-4b5e-88d7-f1688aad3903.png?v=1690161281"
+    },
+    {
+      "file": "foods/cod-fillets.jpg",
+      "source": "https://gestimage.alimentsduquebec.com/full/4325465f-044a-4a05-9409-0e256352c3e7.webp"
+    },
+    {
+      "file": "foods/radishes.jpg",
+      "source": "https://www.croq-kilos.com/sites/default/files/styles/1920px/public/2025-07/35402-radis.jpg"
+    },
+    {
+      "file": "foods/arugula.jpg",
+      "source": "https://png.klev.club/uploads/posts/2024-04/thumbs/png-klev-club-d9av-p-rukkola-png-30.png"
+    },
+    {
+      "file": "foods/sardines.jpg",
+      "source": "https://www.croq-kilos.com/sites/default/files/styles/1920px/public/2025-07/36048-sardines-fraiches.jpg"
+    },
+    {
+      "file": "foods/brown-rice.jpg",
+      "source": "https://gomayamada.itembox.cloud/product/006/000000000671/000000000671-02.jpg?size=xs&t=20200120163710&w=NTAw"
+    },
+    {
+      "file": "foods/greek-yogurt.jpg",
+      "source": "https://static.kuma.tridge.com/2026-06-17/images/product_thumbnails/greek-yogurt.jpg"
+    },
+    {
+      "file": "foods/fried-egg.jpg",
+      "source": "https://images.unsplash.com/photo-1691480184494-d9f822edd4d1?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDE0fHx8ZW58MHx8fHx8&ixlib=rb-4.1.0&q=60&w=3000"
+    },
+    {
+      "file": "foods/sushi.jpg",
+      "source": "https://d1w7312wesee68.cloudfront.net/cdapi29sbWCbrlQFLdFR3Bp0RK5i0vxthbepnw8QkeA/resize%3Afit%3A720%3A720/plain/s3%3A/toasttab/restaurants/restaurant-142399000000000000/menu/images/item-29c51b70-8826-45ba-8156-00b988274ab1.jpg"
+    },
+    {
+      "file": "foods/hamburger.jpg",
+      "source": "https://restaumatic-production.imgix.net/uploads/accounts/348244/media_library/unnamed-f36e4efd7ad0e030e77da980f85f5098.jpg?auto=compress%2Cformat&blur=0&crop=focalpoint&fit=max&fp-x=0.5&fp-y=0.5&h=auto&rect=0%2C221%2C747%2C645&w=1920"
+    },
+    {
+      "file": "foods/dumplings.jpg",
+      "source": "https://imageproxy.wolt.com/assets/670ce9a435b6997fcf834cb0"
+    },
+    {
+      "file": "foods/scrambled-eggs.jpg",
+      "source": "https://imgc.eximg.jp/i%3Dhttps%253A%252F%252Fs.eximg.jp%252Fexnews%252Ffeed%252FNichinichiMagazine%252F7b%252FNichinichiMagazine_ID006047%252FNichinichiMagazine_ID006047_15.jpg%2Cquality%3D70%2Ctype%3Djpg"
+    },
+    {
+      "file": "foods/omelet.jpg",
+      "source": "https://www.arise-app.com/images/dishes/pt/omelete-de-legumes-13xb0x.webp"
+    },
+    {
+      "file": "foods/pizza.jpg",
+      "source": "https://d1w7312wesee68.cloudfront.net/6hNpZULoywEnpguEgpPDcqhZzeBoZNxezcH260RcfdM/resize%3Afit%3A720%3A720/plain/s3%3A/toasttab/menu_service/restaurants/a15d0078-7bef-4c28-ae90-a35dfdb35317/MenuItem/ab637d2e-8f33-4403-89fa-cd040ebbd058.png"
+    },
+    {
+      "file": "foods/lentils.jpg",
+      "source": "https://images.squarespace-cdn.com/content/v1/5e178655fbd23d68dbbb9a0a/cd9bf93e-37d0-40cd-a6dd-6431544c7db2/lentils.JPG"
+    },
+    {
+      "file": "foods/wood-ear-mushrooms.jpg",
+      "source": "https://copyright.bdstatic.com/vcg/creative/98a817341b23b8b8373551249842aaa3.jpg%40wm_1%2Ck_cGljX2JqaHdhdGVyLmpwZw%3D%3D"
+    },
+    {
+      "file": "foods/green-tea.jpg",
+      "source": "https://media.zid.store/thumbs/155945a3-02d2-49d4-95c9-9c532da3a53e/cf1758c2-5078-4c62-8a4c-6762821b6b6c-thumbnail-500x500.png"
+    },
+    {
+      "file": "foods/salad.jpg",
+      "source": "https://www.aimenuphoto.com/images/guides/fix-food-photos/problem2-after.webp"
+    },
+    {
+      "file": "foods/kelp.jpg",
+      "source": "https://www.tesegu.com/public/upload/photos/000/001/664/20/6be767d9981115c57e11a386bd90299dF1C62E.jpg"
+    },
+    {
+      "file": "foods/winter-melon.jpg",
+      "source": "https://dingxinseafood.com/cdn/shop/files/wintermelon.jpg?v=1768821575&width=1946"
+    },
+    {
+      "file": "foods/vegetable-soup.jpg",
+      "source": "https://images.microcms-assets.io/assets/63c373f8ba254f27ab826dbde10189d6/c4d38156ac984f5b8acb7537bec4a4c3/MIGRATEDIMAGE-topic-4825-MainImage_DE910326.jpg"
+    },
+    {
+      "file": "foods/cilantro.jpg",
+      "source": "https://i5.walmartimages.com/seo/100-FIESTA-Green-CILANTRO-CORIANDER-Coriandrum-Sativum-Herb-Vegetable-Seeds_7dfc26b6-31d6-4bf1-9548-4283b3506945.d77f7fef17296f4a11bffbecb86466ec.jpeg"
+    },
+    {
+      "file": "foods/king-oyster-mushroom.jpg",
+      "source": "https://hk.oisix.com/lang_common/shopping/image/ss6-1187_560_1.jpg"
+    },
+    {
+      "file": "foods/bamboo-shoots.jpg",
+      "source": "https://img06.weeecdn.com/item/image/553/291/6A167EDE2F52EA46.jpg"
+    },
+    {
+      "file": "foods/oyster-mushrooms.jpg",
+      "source": "https://cdn.shopify.com/s/files/1/1349/1347/files/oysterbenefits-1_2c1ef19d9af9e1a9cd5e9e8e46ad993d_800.jpg"
+    },
+    {
+      "file": "foods/chinese-broccoli.jpg",
+      "source": "https://cdn.shopify.com/s/files/1/0206/9470/products/Gai_Lan_14e5240f-fd46-4d49-b14f-0ff251d80878_grande.jpeg?v=1594515345"
+    },
+    {
+      "file": "foods/cherry-tomatoes.jpg",
+      "source": "https://avatars.mds.yandex.net/get-mpic/7552302/2a00000199dd26d052b145253faf99d9a79d/orig"
+    },
+    {
+      "file": "foods/luffa.jpg",
+      "source": "https://marketfresh.com.sg/cdn/shop/products/marketfresh-online-grocery-luffa-ridge-gourd-01.png?v=1513661877"
+    },
+    {
+      "file": "foods/sesame-bread.jpg",
+      "source": "https://img.alicdn.com/bao/uploaded/TB19aRnbamWBuNjy1XaSutCbXXa.jpg_500x500q90"
+    },
+    {
+      "file": "foods/longan.jpg",
+      "source": "https://img.magnific.com/premium-photo/ripe-bunch-fresh-longan-dimocarpus-longan-isolated-white-background-clipping-path_555949-846.jpg?q=80&semt=ais_hybrid&w=740"
+    },
+    {
+      "file": "foods/egg-custard.jpg",
+      "source": "https://www.1101.com/shuto/images/p_01/01.jpg"
+    },
+    {
+      "file": "foods/purple-sweet-potato.jpg",
+      "source": "https://i5.walmartimages.ca/images/Enlarge/836/870/6000196836870.jpg?skipOpt=1"
+    },
+    {
+      "file": "foods/bitter-melon.jpg",
+      "source": "https://food.foto.ne.jp/free/img/images_big/fd400142.jpg"
+    },
+    {
+      "file": "foods/persimmon.jpg",
+      "source": "https://arti-assets.sgp1.digitaloceanspaces.com/megaswalayan/products/1eef92bb-9d46-4715-8ba7-56b311aff327.jpg"
+    },
+    {
+      "file": "foods/youtiao.jpg",
+      "source": "https://d1w7312wesee68.cloudfront.net/7vYhvvtpN2-2zvqhfB3178wBhH9OdicuTOlxP3cA_mY/resize%3Afit%3A720%3A720/plain/s3%3A/toasttab/menu_service/restaurants/a2b6936a-4c8d-4144-b460-48957c7a41fb/MenuItem/7b426a5a-80d3-4178-a885-b7d50764caea.jpg"
+    },
+    {
+      "file": "foods/zongzi.jpg",
+      "source": "https://img.yec.tw/zp/MerchandiseImages/6a6cf5226f-Product-37384393.jpg"
+    },
+    {
+      "file": "foods/jianbing.jpg",
+      "source": "https://www.sidechef.com/recipe/0de57ebe-1bb6-4789-96ec-a77ad2c666ec.jpg"
+    },
+    {
+      "file": "foods/mustard-greens.jpg",
+      "source": "https://londongrocery.net/cdn/shop/products/saag.png?v=1637696019"
+    },
+    {
+      "file": "foods/yam.jpg",
+      "source": "https://www.foodforfoodies.co.uk/cdn/shop/products/04723054-c587-4ff5-a98b-f3af8413802a_3000000000000980_1_c4d7ad5d-bf2b-4e1d-a7fc-e3310629cb09.jpg?v=1706642592"
+    },
+    {
+      "file": "foods/chicken-salad.jpg",
+      "source": "https://d1w7312wesee68.cloudfront.net/bYXJH9PXwuJD2Y7xGs2L6nmsngTYV8VbRNt-FWdJvb4/resize%3Afit%3A1080%3A1080/plain/s3%3A/toasttab/menu_service/restaurants/acc45b4a-6e0a-4fab-924a-1f9396cbdd01/MenuItem/723cfdaf-f115-4289-9c4b-e33d3f2e61ec.png"
+    },
+    {
+      "file": "foods/beef.jpg",
+      "source": "https://eato.health/food-images/feast/act/beef-shoulder-top-blade-steak-boneless-separable-lean-only-trimmed-to-0-fat-select-cooked-grilled-13502-1.webp"
+    },
+    {
+      "file": "foods/extra-063.jpg",
+      "source": "https://hips.hearstapps.com/hmg-prod/images/%E6%96%B0%E8%81%9E%E7%85%A72-66e7a38ca93e1.jpg?crop=1xw%3A0.843644544431946xh%3Bcenter%2Ctop&resize=1200%3A%2A"
+    },
+    {
+      "file": "foods/extra-068.jpg",
+      "source": "https://cdn-ak.f.st-hatena.com/images/fotolife/z/zhendema/20180516/20180516151751.jpg"
+    },
+    {
+      "file": "foods/extra-077.jpg",
+      "source": "https://p0.itc.cn/q_70/images03/20220923/e3eafa209eb04ee983a07ecb597a47ca.png"
+    },
+    {
+      "file": "foods/extra-070.jpg",
+      "source": "https://desutiny.net/wp-content/uploads/2022/03/%E3%83%94%E3%82%B6%E3%83%8F%E3%83%83%E3%83%88-%E3%82%B9%E3%83%BC%E3%83%91%E3%83%BC%E3%82%B7%E3%83%A5%E3%83%97%E3%83%AA%E3%83%BC%E3%83%A0-e1648746404161.jpg"
+    },
+    {
+      "file": "foods/extra-074.jpg",
+      "source": "https://dam.mediacorp.sg/image/upload/s--pEn5ae3m--/c_fill%2Cg_auto/f_auto%2Cq_auto/v1/8world/images/2025/03/15/ec7e1cd2-de59-4ff0-ab6a-cefd18d1d21f.jpg?itok=sL0hjtjC"
+    },
+    {
+      "file": "foods/extra-069.jpg",
+      "source": "https://image.hkhl.hk/f/1024p0/0x0/100/none/aba72b2498937e7f531ee0bba7bb0f3c/2025-07/Hot_Bone-in_Chicken_Addon.png"
+    },
+    {
+      "file": "foods/extra-072.jpg",
+      "source": "https://c-ssl.duitang.com/uploads/item/201812/31/20181231132003_yqpwg.jpg"
+    },
+    {
+      "file": "foods/extra-073.jpg",
+      "source": "https://n.sinaimg.cn/tech/crawl/145/w550h395/20210715/b22c-5d4fd54beac3b272c7b260670182e872.jpg"
+    },
+    {
+      "file": "foods/extra-064.jpg",
+      "source": "https://img2020.cnblogs.com/blog/1875915/202109/1875915-20210924191244584-2107948114.png"
+    },
+    {
+      "file": "foods/extra-071.jpg",
+      "source": "https://eato.health/food-images/feast/act/pizza-hut-pasta-bolognese-20981009-1.webp"
+    },
+    {
+      "file": "foods/extra-075.jpg",
+      "source": "https://awsimages.detik.net.id/community/media/visual/2023/01/01/mixue-3_43.jpeg?w=1200"
+    },
+    {
+      "file": "foods/extra-067.jpg",
+      "source": "https://s7d1.scene7.com/is/image/mcdonalds/832x822_%E5%8E%9F%E5%91%B3%E9%BA%A5%E8%84%86%E9%B7%84%E8%85%BF2pc2023%3Anutrition-calculator-tile?dpr=off&hei=822&wid=822"
+    },
+    {
+      "file": "foods/extra-062.jpg",
+      "source": "https://www.mashed.com/img/gallery/the-truth-about-mcdonalds-big-mac-sauce/there-were-two-versions-of-special-sauce-used-on-the-original-big-macs-1561656178.jpg"
+    },
+    {
+      "file": "foods/extra-076.jpg",
+      "source": "https://p2.itc.cn/images01/20210428/27fc8b3445544280bb18d33ceefcd4d3.jpeg"
+    },
+    {
+      "file": "foods/extra-065.jpg",
+      "source": "https://p3-sdbk2-media.byteimg.com/tos-cn-i-xv4ileqgde/8788684d7839408983f4eeabcce45dbc~tplv-xv4ileqgde-resize-w%3A720.image"
+    },
+    {
+      "file": "foods/extra-011.jpg",
+      "source": "https://p1-tt.byteimg.com/origin/tos-cn-i-qvj2lq49k0/325543ee40164909a13a3807c8152dfd.jpg"
+    },
+    {
+      "file": "foods/extra-049.jpg",
+      "source": "https://pic.rmb.bdstatic.com/bjh/250426/dump/fe0d7c77e12d9389b86c06958d5a7b12.jpeg?x-bce-process=image%2Fauto-orient%2Co_1%2Fresize%2Cw_1242%2Climit_1%2Fquality%2CQ_86%2Fformat%2Cf_auto"
+    },
+    {
+      "file": "foods/extra-037.jpg",
+      "source": "https://www.alimentacionasiatica.com/cdn/shop/files/Salsa_Soja_Clara_Premium_500ml_Lee_Kum_Kee_alimentacio_asiatica_kimjia_1200x1200.jpg?v=1723652238"
+    },
+    {
+      "file": "foods/extra-066.jpg",
+      "source": "https://cdn.newspenguin.com/news/photo/202406/17098_51228_5253.png"
+    },
+    {
+      "file": "foods/extra-018.jpg",
+      "source": "https://p2.itc.cn/images01/20201201/3be2867f09c54487b12735204e162e90.jpeg"
+    },
+    {
+      "file": "foods/extra-030.jpg",
+      "source": "https://cdn.bg-mania.jp/images/2020/11/tbm_20201126123216.jpg"
+    },
+    {
+      "file": "foods/extra-036.jpg",
+      "source": "https://pic.nximg.cn/file/20221228/29159477_132035460101_2.jpg"
+    },
+    {
+      "file": "foods/extra-038.jpg",
+      "source": "https://xhcxsh.cn/uploads/allimg/20250322/1-2503222231345P.jpg"
+    },
+    {
+      "file": "foods/extra-021.jpg",
+      "source": "https://k.sinaimg.cn/n/sinacn/w1968h1312/20180301/4de0-fwnpcns9354157.jpg/w700d1q75cms.jpg"
+    },
+    {
+      "file": "foods/extra-041.jpg",
+      "source": "https://imgproxy.icook.network/safe/rt%3Afit/w%3A1242/el%3A0/q%3A80/plain/http%3A%2F%2Ftokyo-kitchen.icook.tw.s3.amazonaws.com%2Fuploads%2Frecipe%2Fcover%2F432057%2F576725319705a484.jpg"
+    },
+    {
+      "file": "foods/extra-047.jpg",
+      "source": "https://p8.itc.cn/images01/20220210/b0312231da4a42a88c6752e93b173c15.jpeg"
+    },
+    {
+      "file": "foods/extra-043.jpg",
+      "source": "https://static.wixstatic.com/media/75dc35_2c641d89ff5b4262bdbef35db06a2319~mv2.jpg/v1/fill/w_980%2Ch_653%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/75dc35_2c641d89ff5b4262bdbef35db06a2319~mv2.jpg"
+    },
+    {
+      "file": "foods/extra-046.jpg",
+      "source": "https://soyricefire.com/wp-content/uploads/2025/07/Pounded-eggplant-and-chili-peppers.jpg"
+    },
+    {
+      "file": "foods/extra-045.jpg",
+      "source": "https://www.thechinajourney.com/wp-content/uploads/2024/10/Smoky-mashed-peppers-mixed-with-creamy-century-eggs-and-fresh-garlic-e1728096855692.webp"
+    },
+    {
+      "file": "foods/extra-044.jpg",
+      "source": "https://resource.cookcoda.com/uploads/20240709/176e246539a1858e1a10ec4e709f61a5.png"
+    },
+    {
+      "file": "foods/extra-015.jpg",
+      "source": "https://imgcache.dealmoon.com/thumbimg.dealmoon.com/dealmoon/107/cb3/19a/3c132a13882f17e86774f21.jpg_0_0_1_ab19.jpg"
+    },
+    {
+      "file": "foods/extra-019.jpg",
+      "source": "https://k.sinaimg.cn/n/sinacn11/264/w550h514/20180906/f5aa-hitesuz0278569.jpg/w700d1q75cms.jpg"
+    },
+    {
+      "file": "foods/extra-013.jpg",
+      "source": "https://www.guilinliriver.com/public/richfiles/photos/guilin/guilin%20noodle/shoplogo20098716483185.jpg"
+    },
+    {
+      "file": "foods/extra-026.jpg",
+      "source": "https://www.woshiji.cn/uploadfile/2026/0323/20260323041901557.jpg"
+    },
+    {
+      "file": "foods/extra-027.jpg",
+      "source": "https://www.yiyang.gov.cn/yiyang/uploadfiles/202507/2025071708452744371.jpg"
+    },
+    {
+      "file": "foods/extra-031.jpg",
+      "source": "https://ik.imagekit.io/tvlk/blog/2019/01/Portuguese-Egg-Tart.jpg?tr=dpr-2%2Cw-675"
+    },
+    {
+      "file": "foods/extra-039.jpg",
+      "source": "https://www.tesegu.com/public/upload/photos/000/001/299/55/8063f27f2f408aafe2f1dedd9611b0599z569n.jpg"
+    },
+    {
+      "file": "foods/extra-040.jpg",
+      "source": "https://imagepphcloud.thepaper.cn/pph/image/351/24/607.jpg"
+    },
+    {
+      "file": "foods/extra-042.jpg",
+      "source": "https://n.sinaimg.cn/sinakd10112/98/w1046h652/20211107/41fa-dc1180bf64a43e1f0803060a76a48b2a.jpg"
+    },
+    {
+      "file": "foods/extra-048.jpg",
+      "source": "https://vsd-picture.cdn.bcebos.com/bead4aee01df97f2c58746bdedfe7c6ed90e6026.jpg?x-bce-process=image%2Fquality%2Cq_80"
+    },
+    {
+      "file": "foods/extra-052.jpg",
+      "source": "https://k.sinaimg.cn/n/sinakd10110/272/w670h402/20200512/f051-itmiwrz2140962.jpg/w700d1q75cms.jpg"
+    },
+    {
+      "file": "foods/extra-054.jpg",
+      "source": "https://k.sinaimg.cn/n/sinakd20260303s/355/w600h555/20260303/db33-f752d635167833b26a929b4dc986dd33.jpg/w700d1q75cms.jpg"
+    },
+    {
+      "file": "foods/extra-056.jpg",
+      "source": "https://p2.itc.cn/images01/20220725/c0cb602e7c2d4174bdb086614d067ebb.jpeg"
+    },
+    {
+      "file": "foods/extra-055.jpg",
+      "source": "https://pic.nximg.cn/file/20230327/31527039_182817842120_2.jpg"
+    },
+    {
+      "file": "foods/extra-059.jpg",
+      "source": "https://p5.itc.cn/q_70/images03/20220915/deb53aa3f1d745a584dd6e34b3db7236.jpeg"
+    },
+    {
+      "file": "foods/extra-061.jpg",
+      "source": "https://q3.itc.cn/images01/20250113/0211b40d3080493882eefbd2e979bada.jpeg"
+    },
+    {
+      "file": "foods/extra-058.jpg",
+      "source": "https://datviettour.com.vn/uploads/images/tin-tuc-SEO-NN-chau-a/trung-quoc/am-thuc/vit-quay-bac-kinh-mon-an-tung-duoc-phuc-vu-trong-cung-dinh.jpg"
+    },
+    {
+      "file": "foods/extra-050.jpg",
+      "source": "https://5b0988e595225.cdn.sohucs.com/q_70%2Cc_zoom%2Cw_640/images/20181203/fbef54b9cf8c4d0d8e47d5bbc72697c8.jpeg"
+    },
+    {
+      "file": "foods/extra-000.jpg",
+      "source": "https://qnam.smzdm.com/202412/16/675fa18db91b35570.jpg_e1080.jpg"
+    },
+    {
+      "file": "foods/extra-010.jpg",
+      "source": "https://img.alicdn.com/i4/2080282113/O1CN01bLsysa1RTnVo8ZXw5_%21%212080282113.jpg"
+    },
+    {
+      "file": "foods/extra-012.jpg",
+      "source": "https://portuguese.people.com.cn/NMediaFile/2019/0325/FOREIGN201903251340000303937182494.jpg"
+    },
+    {
+      "file": "foods/extra-009.jpg",
+      "source": "https://image.made-in-china.com/2f0j00prLvDHaZacoh/Premium-Organic-Dried-Mango-Slices-for-Healthy-Snacking-Dried-Fruit.webp"
+    },
+    {
+      "file": "foods/extra-014.jpg",
+      "source": "https://n.sinaimg.cn/sinakd20220621ac/0/w800h800/20220621/9f3f-460949afc112bfbef655393c1c88590b.jpg"
+    },
+    {
+      "file": "foods/extra-020.jpg",
+      "source": "https://kr.people.com.cn/NMediaFile/2018/0815/FOREIGN201808151519000326245149314.jpg"
+    },
+    {
+      "file": "foods/extra-022.jpg",
+      "source": "https://imgcache.dealmoon.com/thumbimg.dealmoon.com/dealmoon/6a3/8f8/9c8/fe2141cb24a5040f2400d1b.jpg_480_0_3_aa47.jpg"
+    },
+    {
+      "file": "foods/extra-024.jpg",
+      "source": "https://img13.360buyimg.com/n1/s720x720_jfs/t1/331364/19/11194/137078/68bfc305F3f0347bc/d4059793a0e074c7.jpg"
+    },
+    {
+      "file": "foods/extra-028.jpg",
+      "source": "https://s1.cdn.jiaonizuocai.com/caipu/201605/1707/170746168658.jpg/NjAweDQwMA"
+    },
+    {
+      "file": "foods/extra-029.jpg",
+      "source": "https://gbres.dfcfw.com/Files/iimage/20250519/2C2281AC6DB359474C02284EE8908CB6_w1200h801.jpg"
+    },
+    {
+      "file": "foods/extra-032.jpg",
+      "source": "https://hrxcjs-1315806428.cos.ap-beijing.myqcloud.com/2024/02/c1a4ecb5cbe424e.jpg"
+    },
+    {
+      "file": "foods/extra-034.jpg",
+      "source": "https://gd.image-qoo10.jp/li/452/007/4661007452.g_400-w-st_g.jpg"
+    },
+    {
+      "file": "foods/extra-035.jpg",
+      "source": "https://snapcalorie-webflow-website.s3.us-east-2.amazonaws.com/media/food_pics_v2/medium/malatang.jpg"
+    },
+    {
+      "file": "foods/extra-016.jpg",
+      "source": "https://recipe.r10s.jp/recipe-space/d/strg/ctrl/3/77ae3a307c5ea9a601be4e2882d1b7b8dbebb9ec.76.2.3.2.jpg?crop=600%3A600%3B%2A%2C%2A&fit=around%7C600%3A600&interpolation=lanczos-none"
+    },
+    {
+      "file": "foods/extra-025.jpg",
+      "source": "https://snapcalorie-webflow-website.s3.us-east-2.amazonaws.com/media/food_pics_v2/medium/stinky_tofu.jpg"
+    },
+    {
+      "file": "foods/extra-051.jpg",
+      "source": "https://q4.itc.cn/q_70/images03/20240928/4bb34e84dd9e452293127a77a4096b40.jpeg"
+    },
+    {
+      "file": "foods/extra-057.jpg",
+      "source": "https://p8.itc.cn/q_70/images03/20220126/4d092b85baa84fb0a9ed67b2ce09cebc.jpeg"
+    },
+    {
+      "file": "foods/extra-060.jpg",
+      "source": "https://www.chinesefoodatlas.com/images/foods/guo-bao-rou-1200.webp"
+    },
+    {
+      "file": "foods/extra-053.jpg",
+      "source": "https://images.deliveryhero.io/image/fd-my/Products/1926100588.jpg?width=%25s"
+    },
+    {
+      "file": "foods/extra-002.jpg",
+      "source": "https://picview.iituku.com/content/img/202402/18/1536x1024_636eaf7807bb1ac6.png/wh860.jpg"
+    },
+    {
+      "file": "foods/extra-006.jpg",
+      "source": "https://image.cnhnb.com/change/image/tos/pro/jpg/details/2024/05/10/3998577da2274196a7990399476ed0b2.jpg?x-tos-process=image%2Fresize%2Cm_fill%2Cw_525%2Ch_525%2Finterlace%2C1%2Fquality%2CQ_100%2Fformat%2Cjpg"
+    },
+    {
+      "file": "foods/extra-003.jpg",
+      "source": "https://imgservice.suning.cn/uimg1/b2c/image/_2v8ZGUQzHGQutxMV-_Uqg.jpg_800w_800h_4e_80Q_is"
+    },
+    {
+      "file": "foods/extra-001.jpg",
+      "source": "https://bkimg.cdn.bcebos.com/pic/9922720e0cf3d7ca7bcbbcc88052a9096b63f6240375?x-bce-process=image%2Fformat%2Cf_auto"
+    },
+    {
+      "file": "foods/extra-017.jpg",
+      "source": "https://n.sinaimg.cn/translate/775/w945h630/20190214/SDsa-hswimzz1500206.jpg"
+    },
+    {
+      "file": "foods/extra-005.jpg",
+      "source": "https://d55v7rs15ikf5.cloudfront.net/optimized/3X/e/b/ebf1daf033ebe1c3f75b93fc9900f9e62c26c276_2_690x920.jpeg"
+    },
+    {
+      "file": "foods/extra-004.jpg",
+      "source": "https://item-shopping.c.yimg.jp/i/n/hanamankai_n-biwa-big_1"
+    },
+    {
+      "file": "foods/extra-008.jpg",
+      "source": "https://baseec-img-mng.akamaized.net/images/item/origin/64f0f04dc2ed7fec93c58df27bc51d12.jpg?im=Resize%2Cwidth%3D1200%2Ctype%3Dnormal&imformat=generic&q=90"
+    },
+    {
+      "file": "foods/extra-033.jpg",
+      "source": "https://m.media-amazon.com/images/I/710vhVFRphL._SL1000_.jpg"
+    },
+    {
+      "file": "foods/extra-007.jpg",
+      "source": "https://storage.yvision.kz/images/user/adil_kaukenov/L06hQkojkg9e2le5u5vB2VBWjC1Qdd.jpg"
+    },
+    {
+      "file": "foods/extra-b-002.jpg",
+      "source": "https://socialbeta.oss-cn-hangzhou.aliyuncs.com/upload/210618-1749456849.jpg"
+    },
+    {
+      "file": "foods/extra-b-004.jpg",
+      "source": "https://www.mcdonalds.com.sg/sites/default/files/2026-03/Latte1200x1200.png"
+    },
+    {
+      "file": "foods/extra-b-006.jpg",
+      "source": "https://imgcache.dealmoon.com/fsvrugccache.dealmoon.com/ugc/dcd/06d/b16/790a8865094f1ae1c613181.jpg_1280_1280_3_3fa6.jpg"
+    },
+    {
+      "file": "foods/extra-b-008.jpg",
+      "source": "https://s.boohee.cn/house/upload_food/2022/1/18/slim_big_photo_url_cf50fdcfc5cc1f47f23004b8a76d8e6b.jpg"
+    },
+    {
+      "file": "foods/extra-b-005.jpg",
+      "source": "https://loveincorporated.blob.core.windows.net/contentimages/gallery/a9bc2b08-be74-4c99-a166-aa9578617429-mcdonalds.jpg"
+    },
+    {
+      "file": "foods/extra-b-000.jpg",
+      "source": "https://cherry.img.pmdstatic.net/scale/https.3A.2F.2Fi.2Epmdstatic.2Enet.2Fukomm.2F2023.2F02.2F25.2Fe8048b67-162b-4860-99a3-1acdb647add8.2Epng/autox480/quality/80/thumbnail.jpg"
+    },
+    {
+      "file": "foods/extra-b-010.jpg",
+      "source": "https://order.kfc.ua/images/menu/KFC%20Ukraine/336x224_9140c9b6548bafc5e58bf61ac26e726a.jpg"
+    },
+    {
+      "file": "foods/extra-b-003.jpg",
+      "source": "https://s7d1.scene7.com/is/image/mcdonalds/E_MFC-product-spicywings_2336x10402%3A2-column-desktop"
+    },
+    {
+      "file": "foods/extra-b-014.jpg",
+      "source": "https://console.zhoudaosh.com/files/5dfeefc61ec27e92676a4130297b84a778b189ae.jpg"
+    },
+    {
+      "file": "foods/extra-b-015.jpg",
+      "source": "https://www.jxmall.com/pic/mallfiles/2016/07/eed6d943-c8dc-4740-b761-47733697a0a9.jpg"
+    },
+    {
+      "file": "foods/extra-b-007.jpg",
+      "source": "https://im1.kfcclub.com.tw/_next/image?q=75&url=https%3A%2F%2Fstorage.googleapis.com%2Fkfcoosfs%2FnewOLO-%25E6%25B2%25BF%25E9%259D%25A9_1994.jpg&w=3840"
+    },
+    {
+      "file": "foods/extra-b-013.jpg",
+      "source": "https://image.kkday.com/v2/image/get/s1.kkday.com/product_162169/20240701075809_F2zf9/jpg"
+    },
+    {
+      "file": "foods/extra-b-019.jpg",
+      "source": "https://img.alicdn.com/i3/130451705/O1CN01reWhPi1OSw3t1R38y_%21%21130451705.jpg_500x500q90"
+    },
+    {
+      "file": "foods/extra-b-018.jpg",
+      "source": "https://youimg1.c-ctrip.com/target/100m0n000000eoc8w68CC.jpg"
+    },
+    {
+      "file": "foods/extra-b-021.jpg",
+      "source": "https://tblg.k-img.com/restaurant/images/Rvw/184424/640x640_rect_7c358a0ba4a91f289341728d838f7bc3.jpg"
+    },
+    {
+      "file": "foods/extra-b-001.jpg",
+      "source": "https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-Hamburger-april-new-image%3Aproduct-header-mobile?dpr=off&hei=478&wid=829"
+    },
+    {
+      "file": "foods/extra-b-023.jpg",
+      "source": "https://qnam.smzdm.com/202408/28/66ce814216e5b2379.jpg_e1080.jpg"
+    },
+    {
+      "file": "foods/extra-b-009.jpg",
+      "source": "https://p9.itc.cn/q_70/images03/20220825/347fd902890d47bbbc35f6e9eb8248ae.jpeg"
+    },
+    {
+      "file": "foods/extra-b-024.jpg",
+      "source": "https://k.sinaimg.cn/n/sinacn20118/96/w2048h2048/20190809/2e7a-iaxiufp4343418.jpg/w700d1q75cms.jpg"
+    },
+    {
+      "file": "foods/extra-b-026.jpg",
+      "source": "https://n.sinaimg.cn/spider20260509/624/w1080h1144/20260509/0390-c6133d09e156f908b5984dc3d0da39dd.jpg"
+    },
+    {
+      "file": "foods/extra-b-025.jpg",
+      "source": "https://p8.itc.cn/images01/20220914/6d5a59f7c4d9459db2a4c079083ab3a3.jpeg"
+    },
+    {
+      "file": "foods/extra-b-028.jpg",
+      "source": "https://n.sinaimg.cn/sinakd20210827ac/273/w1200h673/20210827/9771-a9695e51db573bc10579a28eb6bd3771.jpg"
+    },
+    {
+      "file": "foods/extra-b-011.jpg",
+      "source": "https://kfcoosfs.kfcclub.com.tw/%E9%A6%99%E9%85%A5%E8%84%86%E8%96%AF%28%E5%A4%A7%29-210726-m.jpg"
+    },
+    {
+      "file": "foods/extra-b-030.jpg",
+      "source": "https://pic.rmb.bdstatic.com/bjh/down/f3c91c0313d878c8792f07a8e85fd905.png?x-bce-process=image%2Fauto-orient%2Co_1%2Fresize%2Cw_1242%2Climit_1%2Fquality%2CQ_86%2Fformat%2Cf_auto"
+    },
+    {
+      "file": "foods/extra-b-012.jpg",
+      "source": "https://media-cdn.tripadvisor.com/media/photo-s/13/9c/30/60/corn.jpg"
+    },
+    {
+      "file": "foods/extra-b-016.jpg",
+      "source": "https://img.alicdn.com/i1/119324837/O1CN01u3z1gE1lbOXhjpylc_%21%21119324837.jpg"
+    },
+    {
+      "file": "foods/extra-b-033.jpg",
+      "source": "https://k.sinaimg.cn/n/sinacn10118/214/w597h417/20190822/9817-icqznfz7709683.jpg/w700d1q75cms.jpg"
+    },
+    {
+      "file": "foods/extra-b-027.jpg",
+      "source": "https://images.deliveryhero.io/image/fd-sg/Products/58719201.jpg?width=%25s"
+    },
+    {
+      "file": "foods/extra-b-031.jpg",
+      "source": "https://mpics-cdn.mgronline.com/pics/Images/561000009579001.JPEG"
+    },
+    {
+      "file": "foods/extra-b-029.jpg",
+      "source": "https://img-global-jp.cpcdn.com/recipes/5428000/400x400cq80/photo.jpg"
+    },
+    {
+      "file": "foods/extra-b-037.jpg",
+      "source": "https://p3-sdbk2-media.byteimg.com/tos-cn-i-xv4ileqgde/fca638e10a0d4313b08a749ed095a5a6~tplv-xv4ileqgde-resize-w%3A750.image"
+    },
+    {
+      "file": "foods/extra-b-038.jpg",
+      "source": "https://p3-sdbk2-media.byteimg.com/tos-cn-i-xv4ileqgde/3bbc50af532940fe8758aa639c04da84~tplv-xv4ileqgde-resize-w%3A750.image"
+    },
+    {
+      "file": "foods/extra-b-034.jpg",
+      "source": "https://image.kkday.com/v2/image/get/c_fit%2Cq_55%2Ct_webp%2Cw_960/s1.kkday.com/product_210478/20241005060437_FnQnf/png"
+    },
+    {
+      "file": "foods/extra-b-039.jpg",
+      "source": "https://image.made-in-china.com/2f0j00LZaqSWsKrugF/Delicious-South-Africa-Fruits-Apple-Fresh-Red-Green-Apples.jpg"
+    },
+    {
+      "file": "foods/extra-b-022.jpg",
+      "source": "https://imgbdb3.bendibao.com/csbdb/jieri/20213/30/2021330154112_80350.jpg"
+    },
+    {
+      "file": "foods/extra-b-042.jpg",
+      "source": "https://www.nongbaodian.com/upload/images/2024/12/11135922212.jpg"
+    },
+    {
+      "file": "foods/extra-b-043.jpg",
+      "source": "https://selfpage-gips.cdn.bcebos.com/d7f31154b51553410a9ad42267c941d3"
+    },
+    {
+      "file": "foods/extra-b-044.jpg",
+      "source": "https://n.sinaimg.cn/sinacn10021/266/w640h426/20190922/feef-iewtena5681102.jpg"
+    },
+    {
+      "file": "foods/extra-b-040.jpg",
+      "source": "https://planters.co.uk/cdn/shop/files/patio-pear-tree_288_a4caf01b-b10d-4025-9057-ed4667b1c701.webp?v=1771425017"
+    },
+    {
+      "file": "foods/extra-b-020.jpg",
+      "source": "https://shaper.fooday.app/width%3D1200%2Cquality%3D75%2Cformat%3Dauto/bw928tBjpqgkzcs5YbqQVm"
+    },
+    {
+      "file": "foods/extra-b-017.jpg",
+      "source": "https://static6.orstatic.com/userphoto2/photo/1R/1E2C/09W0PDA558D7E83E4F98C2lv.jpg"
+    },
+    {
+      "file": "foods/extra-b-046.jpg",
+      "source": "https://static.iyp.tw/26495/products/photooriginal-1874976-DEjq5.png"
+    },
+    {
+      "file": "foods/extra-b-036.jpg",
+      "source": "https://www.sehatok.com/sites/default/files/styles/large_16_9/public/96589939.jpeg?h=cdc86cc7&itok=Pw9ItVmN"
+    },
+    {
+      "file": "foods/extra-b-035.jpg",
+      "source": "https://recipe.r10s.jp/recipe-space/d/strg/ctrl/3/4a2180ad16de28f340c8b3017711bfc10ee019cc.59.2.3.2.jpg?fit=around%7C1200%3A675&interpolation=lanczos-none"
+    },
+    {
+      "file": "foods/extra-b-049.jpg",
+      "source": "https://img.waimaoniu.net/4487/4487-202503110113189740.png?x-oss-process=image%2Fresize%2Cm_lfit%2Ch_800"
+    },
+    {
+      "file": "foods/extra-b-048.jpg",
+      "source": "https://shop.r10s.jp/uenoohtsuya/cabinet/00247609/imgrc0096777661.jpg"
+    },
+    {
+      "file": "foods/extra-b-051.jpg",
+      "source": "https://ryoritaiwan.fcdc.org.tw/images/1200-gYXR1ZgmbIKxapXjtnmLzwRtMQtkuF8C6o92j0Jx.jpeg"
+    },
+    {
+      "file": "foods/extra-b-041.jpg",
+      "source": "https://image.suning.cn/uimg/MZMS/show/159547373787188188.jpg"
+    },
+    {
+      "file": "foods/extra-b-054.jpg",
+      "source": "https://m.yunnan.cn/pic/003/063/548/00306354860_a22ed1e7.jpg"
+    },
+    {
+      "file": "foods/extra-b-055.jpg",
+      "source": "https://k.sinaimg.cn/n/sinakd20260328s/600/w800h600/20260328/49ce-a43e93962d3763e929a934211cbc429d.jpg/w700d1q75cms.jpg"
+    },
+    {
+      "file": "foods/extra-b-052.jpg",
+      "source": "https://cdn-ak.f.st-hatena.com/images/fotolife/m/math_shiro/20251212/20251212014359.jpg"
+    },
+    {
+      "file": "foods/extra-b-057.jpg",
+      "source": "https://eato.health/food-images/feast/act/noodles-egg-cooked-with-salt-20310-1.webp"
+    },
+    {
+      "file": "foods/extra-b-053.jpg",
+      "source": "https://assets.st-note.com/img/1718156714537-3B9lkGsxh3.png?fit=bounds&height=2000&quality=85&width=2000"
+    },
+    {
+      "file": "foods/extra-b-060.jpg",
+      "source": "https://www.33cy.cn/uploadfile/ueditor/image/202503/1741337493507a0c.jpg"
+    },
+    {
+      "file": "foods/extra-b-059.jpg",
+      "source": "https://img11.360buyimg.com/n1/s720x720_jfs/t1/347857/23/26169/92364/6912cdbeFc002bfd2/53abce252d6a60b1.jpg"
+    },
+    {
+      "file": "foods/extra-b-056.jpg",
+      "source": "https://baseec-img-mng.akamaized.net/images/item/origin/4e4bb1854720fb914a0ba75a783a609a.jpg?im=Resize%2Cwidth%3D1280%2Ctype%3Dnormal&imformat=generic&q=90"
+    },
+    {
+      "file": "foods/extra-b-062.jpg",
+      "source": "https://p3-sdbk2-media.byteimg.com/tos-cn-i-xv4ileqgde/c0ba4593467e40b8b655488ba3af2173~tplv-xv4ileqgde-resize-w%3A750.image"
+    },
+    {
+      "file": "foods/extra-b-061.jpg",
+      "source": "https://d.ifengimg.com/q100/img1.ugc.ifeng.com/newugc/20210526/17/wemedia/f003042c3ac7eda59775d23518fcfae155c2d997_size363_w579_h393.png"
+    },
+    {
+      "file": "foods/extra-b-058.jpg",
+      "source": "https://hips.hearstapps.com/hmg-prod/images/jobs-tears-with-sweet-coconut-milk-royalty-free-image-1698378477.jpg"
+    },
+    {
+      "file": "foods/extra-b-045.jpg",
+      "source": "https://cdn.tridge.com/image/original/df/fc/91/dffc91fe813151e32730e00dbb73da8b1a3fc332.jpg"
+    },
+    {
+      "file": "foods/extra-b-063.jpg",
+      "source": "https://img06.weeecdn.com/item/image/628/479/598F27E06A122657.jpeg"
+    },
+    {
+      "file": "foods/extra-b-047.jpg",
+      "source": "https://img.cbbn.net/20221008fb7d7bb23b0c6c29ae8e4f1dfe3c5123.png"
+    },
+    {
+      "file": "foods/extra-b-050.jpg",
+      "source": "https://truly-fresh.ca/cdn/shop/files/AEAE5498-71BD-4E77-B48F-167C21AFF554.jpg?crop=center&height=1200&v=1730747832&width=1200"
+    },
+    {
+      "file": "foods/extra-b-032.jpg",
+      "source": "https://doqvf81n9htmm.cloudfront.net/data/crop_article/103683/071401.jpg_1140x855.jpg"
+    }
+  ]
+}
