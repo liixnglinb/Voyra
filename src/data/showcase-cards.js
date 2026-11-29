@@ -464,7 +464,7 @@ export const SHOWCASE_CARDS = [
     name: '数学建模 Skill',
     desc: '国赛（CUMCM）数学建模工作流，从题意到提交一条流水线。',
     cta: '打开 Skill 仓库',
-    href: 'https://github.com/liixnglinb/Mathmodel-skill',
+    href: 'https://github.com/liixnglinb/math-modeling-skill',
     external: true,
     family: 'learn',
     tone: 'gold',
