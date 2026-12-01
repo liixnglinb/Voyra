@@ -13,7 +13,7 @@ function dataMethod(name) {
 }
 
 export const electronAPI = {
-  // Bmob is only needed by tools that read or persist user data.
+  // Cloud sync is only needed by tools that read or persist user data.
   saveData: dataMethod('saveData'),
   loadData: dataMethod('loadData'),
   deleteData: dataMethod('deleteData'),

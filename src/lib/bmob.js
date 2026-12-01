@@ -1,30 +1,20 @@
 ﻿/**
- * LocalHub 云端前端 · Bmob 后端封装
- * 使用 hydrogen-js-sdk 提供：数据表 CRUD + 会话。
- * 需在 Bmob 控制台手动创建表：user_data（字段 userKey/key/value）
+ * 云端能力开关（D1 时代）
+ * 数据后端已经从 Bmob 迁到 Cloudflare D1：账号、user_data、课表、点赞都走
+ * Pages Functions（/auth、/cloud-data、/likes）。本文件只保留旧的导出名，
+ * 避免大面积修改调用点；不再打包 hydrogen-js-sdk。
  */
-import Bmob from 'hydrogen-js-sdk';
-import { BMOB_APPLICATION_ID, BMOB_REST_API_KEY } from './bmob-config';
+import { currentUid } from './auth';
 
 export const USER_TABLE = 'user_data';
 
-/** 环境变量是否已配置；缺失时云端功能自动降级为"本地模式"，页面不崩 */
-export const BMOB_READY = Boolean(BMOB_APPLICATION_ID && BMOB_REST_API_KEY);
-
-if (BMOB_READY) {
-  Bmob.initialize(BMOB_APPLICATION_ID, BMOB_REST_API_KEY);
-} else if (import.meta.env.DEV) {
-  console.warn('[Voyra] 未配置 Bmob 环境变量（VITE_BMOB_APPLICATION_ID / VITE_BMOB_REST_API_KEY），云端功能已降级为本地模式。请复制 .env.example 为 .env.local 并填入真实值。');
-}
+/** 旧名保留：D1 后端始终可用，缺绑定会在接口层返回 SERVICE_UNAVAILABLE */
+export const BMOB_READY = true;
+export const CLOUD_READY = true;
 
 /** 当前登录用户 objectId；未登录返回 null */
 export function currentUserId() {
-  try {
-    const u = Bmob.User.current ? Bmob.User.current() : null;
-    return (u && (u.objectId || u.id)) || null;
-  } catch {
-    return null;
-  }
+  return currentUid() || null;
 }
 
-export default Bmob;
+export default null;

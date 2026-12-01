@@ -483,6 +483,10 @@ function LoginModal({ onClose, onSuccess }) {
               <span className="agm-no">03</span>
               <p>本机登录状态保留最多 <b>{SESSION_DAYS} 天</b>。手机和电脑可同时使用，在本机退出不影响其他设备；云端凭据失效时需要验证账号。</p>
             </div>
+            <div className="agm-note-row">
+              <span className="agm-no">04</span>
+              <p>旧站账号第一次登录会自动迁入新数据库；若旧账号提示密码错误，说明旧云端已停服，请重新注册。</p>
+            </div>
           </div>
         </div>
       </form>

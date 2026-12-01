@@ -1,6 +1,6 @@
 /* ============================================================
-   LocalHub 云端前端 · API 层（Bmob 后端版）
-   数据读写走 Bmob user_data 表（按用户隔离）。
+   LocalHub 云端前端 · API 层（Cloudflare D1 后端）
+   数据读写走 Pages Functions（/auth、/cloud-data），按用户隔离。
    接口签名与原 electronAPI 一致，页面代码无需改动。
    ============================================================ */
 import { USER_TABLE, BMOB_READY } from './lib/bmob';
@@ -21,9 +21,9 @@ function scheduleCloud(expectedUid){
   return scheduleClouds.get(uid);
 }
 
-/* 云端未配置（缺环境变量）时快速失败，调用方已有 catch，页面自动降级为本地模式 */
+/* 云端不可用时快速失败，调用方已有 catch，页面自动降级为本地模式 */
 function ensureCloud() {
-  if (!BMOB_READY) throw new Error('Bmob 环境变量未配置，云端功能不可用');
+  if (!BMOB_READY) throw new Error('云端同步服务暂不可用');
 }
 
 async function requireUid() {

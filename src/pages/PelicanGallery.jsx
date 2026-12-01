@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Heart } from 'lucide-react';
 import { PELICAN_MODELS as ITEMS, PELICAN_MODEL_COUNT } from '../data/pelican-models';
-import Bmob, { BMOB_READY } from '../lib/bmob';
+import { sessionRequest } from '../lib/device-session';
 
 /* ============================================================
    AI 模型对比秀 · PelicanGallery
@@ -9,7 +9,7 @@ import Bmob, { BMOB_READY } from '../lib/bmob';
    排序：默认 = 按本地原始 HTML 的生成时间从新到旧（已对照 mtime 核对）
          点赞 = 按点赞数从高到低，票数相同时保持默认次序
    点赞：每张卡片一颗心，一个浏览器对同一模型只能点一次（再点即取消，无法叠加）
-         计数优先走 Bmob 全局表 pelican_like；Bmob 不可用时退化为本地计数
+         计数走 D1 全局表 voyra_pelican_votes；网络不可用时退化为本地计数
    卡片：统一 3:2，模型名条 + iframe；fitFrame() 处理内嵌页：
      - html/body 撑满 100%、去默认边距与滚动条
      - 隐藏所有不含 svg 的兄弟节点（页头标题/副标题/页脚/控件等）
@@ -21,10 +21,10 @@ import Bmob, { BMOB_READY } from '../lib/bmob';
 const TOTAL = PELICAN_MODEL_COUNT;
 export { PELICAN_MODEL_COUNT };
 
-/* ---------- 点赞存储 ---------- */
-const LIKE_TABLE = 'pelican_like';
+/* ---------- 点赞存储（Cloudflare D1） ---------- */
 const LS_LIKED = 'voyra:pelican:liked';    // 本浏览器已点赞的 file 列表
-const LS_COUNTS = 'voyra:pelican:counts';  // Bmob 不可用时的本地兜底计数
+const LS_COUNTS = 'voyra:pelican:counts';  // 网络不可用时的本地兜底计数
+const LS_VOTER = 'voyra:pelican:voter';    // 匿名设备 id：未登录也能一浏览器一票
 
 function readLS(key, fallback) {
   try { const v = JSON.parse(localStorage.getItem(key)); return v == null ? fallback : v; }
@@ -34,37 +34,33 @@ function writeLS(key, val) {
   try { localStorage.setItem(key, JSON.stringify(val)); } catch { /* 隐私模式忽略 */ }
 }
 
-/** 从 Bmob 拉取全局点赞数；失败返回 null 由调用方退化 */
+function voterId() {
+  let id = readLS(LS_VOTER, '');
+  if (typeof id !== 'string' || id.length < 8) {
+    id = globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+    writeLS(LS_VOTER, id);
+  }
+  return id;
+}
+
+async function likeRequest(body) {
+  let token = '';
+  try { token = JSON.parse(localStorage.getItem('voyra_session_v1') || 'null')?.deviceToken || ''; } catch { /* 未登录 */ }
+  return sessionRequest('/likes', body, token);
+}
+
+/** 从 D1 拉取全局点赞数与本设备已点赞列表；失败返回 null 由调用方退化 */
 async function fetchCounts() {
-  if (!BMOB_READY) return null;
   try {
-    const q = Bmob.Query(LIKE_TABLE);
-    q.limit(1000);
-    const rows = await q.find();
-    const map = {};
-    (rows || []).forEach((r) => { if (r && r.file) map[r.file] = Number(r.count) || 0; });
-    return map;
+    const result = await likeRequest({ action: 'counts', voter: voterId() });
+    return { counts: result.counts || {}, liked: Array.isArray(result.liked) ? result.liked : null };
   } catch { return null; }
 }
 
-/** 把一次 +1 / -1 写回 Bmob（原子性不保证，个人站点量级足够） */
-async function syncCount(file, delta) {
-  if (!BMOB_READY) return;
-  try {
-    const q = Bmob.Query(LIKE_TABLE);
-    q.equalTo('file', '==', file);
-    const rows = await q.find();
-    if (rows && rows.length) {
-      const row = rows[0];
-      row.set('count', Math.max(0, (Number(row.count) || 0) + delta));
-      await row.save();
-    } else if (delta > 0) {
-      const nq = Bmob.Query(LIKE_TABLE);
-      nq.set('file', file);
-      nq.set('count', delta);
-      await nq.save();
-    }
-  } catch { /* 写失败不影响本地已呈现的状态 */ }
+/** 把一次点赞 / 取消写回 D1（服务端按 voter 去重，重复请求不会叠加） */
+async function syncVote(file, liked) {
+  try { await likeRequest({ action: 'toggle', file, liked, voter: voterId() }); }
+  catch { /* 写失败不影响本地已呈现的状态 */ }
 }
 
 /* ---------- iframe 适配 ---------- *//* 把 iframe 内部的页头/页脚/控件隐藏，让 SVG 撑满并贴合卡片比例；
@@ -134,15 +130,16 @@ export default function PelicanGallery() {
   });
   const [counts, setCounts] = useState(() => readLS(LS_COUNTS, {}));
 
-  /* 挂载时拉取全局点赞数；Bmob 不可用则沿用本地计数 */
+  /* 挂载时拉取全局点赞数与本设备已点赞列表；网络不可用则沿用本地计数 */
   useEffect(() => {
     let alive = true;
-    fetchCounts().then((map) => {
-      if (!alive || map == null) return;
+    fetchCounts().then((result) => {
+      if (!alive || result == null) return;
+      if (result.liked) { setLiked(result.liked); writeLS(LS_LIKED, result.liked); }
       setCounts((prev) => {
-        const merged = { ...prev, ...map };
-        // 本浏览器已点赞过的，至少保证显示 ≥ 1（Bmob 未及时同步时也呈现正确）
-        liked.forEach((f) => { merged[f] = Math.max(Number(merged[f] || 0), 1); });
+        const merged = { ...prev, ...result.counts };
+        // 本浏览器已点赞过的，至少保证显示 ≥ 1（服务端未及时回包时也呈现正确）
+        (result.liked || liked).forEach((f) => { merged[f] = Math.max(Number(merged[f] || 0), 1); });
         return merged;
       });
     });
@@ -157,10 +154,10 @@ export default function PelicanGallery() {
       writeLS(LS_LIKED, nextLiked);
       setCounts((prevCounts) => {
         const next = { ...prevCounts, [file]: Math.max(0, (prevCounts[file] || 0) + (has ? -1 : 1)) };
-        if (!BMOB_READY) writeLS(LS_COUNTS, next);
+        writeLS(LS_COUNTS, next);
         return next;
       });
-      syncCount(file, has ? -1 : 1);
+      syncVote(file, !has);
       return nextLiked;
     });
   }, []);

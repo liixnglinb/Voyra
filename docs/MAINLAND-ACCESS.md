@@ -30,8 +30,10 @@ node build-tools/prepare-edgeone-preview.mjs dist output/edgeone-preview-new
 
 ## 正式域名切换前
 
+2026-11-10 续接核验：Cloudflare 官方技能和 MCP OAuth 已配置，现有 `cf` CLI 已验证可以读取 `lxlrwxs.top` 且具有 DNS 编辑权限，无需再手动提供 Token。`fast.lxlrwxs.top` 尚无 DNS 记录，EdgeOne `voyra-overseas` 的自定义域名列表为空。下一步需先在 EdgeOne 域名管理中添加该子域名并关联 Preview 环境，取得平台实际返回的 CNAME 与归属验证记录后再配置 DNS；不要把项目默认域名猜作专属 CNAME。此次浏览器已通过拾味记录刷新保存、FORM 动作详情和校园查询验证，17 项现有 Node 测试通过。详细状态与截图在 `output/playwright/acceleration-20261110/`。
+
 - 先确认测试域名、证书、海外区域和真实三网结果；不能以当前执行环境的单次测速代替。
-- 原 Cloudflare Pages 与 D1 保留为动态接口源站，避免分享短链或授权数据变成新空库；Bmob 账号、课表和健康记录继续使用现有服务。
+- 原 Cloudflare Pages 与 D1 保留为动态接口源站，避免分享短链或授权数据变成新空库；账号、课表、健康记录与点赞已迁入 D1，继续由这套接口提供。
 - 保持正式域名和 HTTPS 来源不变，避免浏览器本机记录被隔离到新来源。测试域名的数据空间与正式域名不同，不应拿真实用户数据反复导入。
 - 验证原域名下的接口来源校验、管理员访问、原始客户 IP 限流、短链、登录同步和教务助手；测试子域名不会获得仅面向正式域名的权限。
 - HTML 保持重验证，带 hash 的资源可以长缓存；账号相关数据和写入接口不能放进公共缓存。

@@ -992,7 +992,7 @@ function AboutPanel() {
           contact-panel 858 → 861.6）。关于我 / 交流这两块是长文本，
           滚动倾斜只会让边缘发虚，去掉这两个节点的 data-roll。 */
   return <div className="vr-about-panel">
-    <section className="vr-about-intro"><span>SHUAI SHUAI / VOYRA</span><p>个人开发者，把灵感、工具和 AI 能力整理成真正能反复使用的产品。</p><div className="vr-tags" aria-label="个人标签">{['VOYRA', 'FRONTEND', 'AI', 'CREATOR', 'CLOUDFLARE', 'BMOB'].map((tag) => <span key={tag}>{tag}</span>)}</div></section>
+    <section className="vr-about-intro"><span>SHUAI SHUAI / VOYRA</span><p>个人开发者，把灵感、工具和 AI 能力整理成真正能反复使用的产品。</p><div className="vr-tags" aria-label="个人标签">{['VOYRA', 'FRONTEND', 'AI', 'CREATOR', 'CLOUDFLARE', 'D1'].map((tag) => <span key={tag}>{tag}</span>)}</div></section>
     <section className="vr-experience" data-reveal><div className="vr-experience-label"><span>经历 / EXPERIENCE</span><b>在做什么</b></div><div className="vr-experience-list">{EXPERIENCES.map((item, index) => {
       const Icon = item.Icon;
       return <article className="vr-experience-card vr-card" data-reveal style={{ '--reveal-delay': `${Math.min(index * 0.08, 0.2)}s` }} onPointerMove={updateSpotlight} key={item.name}><span className="vr-spotlight" aria-hidden="true" /><span className="vr-experience-index">{String(index + 1).padStart(2, '0')}</span><div className="vr-experience-copy"><span>{item.state}</span><h2>{item.name}</h2><p>{item.desc}</p></div><span className="vr-experience-meta">{item.meta}</span>{Icon ? <Icon className="vr-experience-icon" size={30} strokeWidth={1.4} /> : null}</article>;

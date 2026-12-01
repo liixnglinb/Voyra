@@ -7,7 +7,7 @@ import {
   PROMPT_CATEGORIES, PROMPT_CATEGORY_META, PROMPT_PRESETS,
 } from '../data/prompt-presets';
 
-/* ============ 存储层：Bmob 云端 + 本地镜像兜底 ============ */
+/* ============ 存储层：Cloudflare D1 云端 + 本地镜像兜底 ============ */
 const CLOUD_KEY = 'voyra.prompt-library';
 const MIRROR_KEY = 'voyra.prompt-library.mirror';
 const MIGRATED_KEY = 'voyra.prompt-library.migrated';
@@ -799,7 +799,7 @@ export default function PromptLibrary() {
   const sectionKey = searching ? 'search' : `${activeCat}|${activeSub}`;
   const cloudMeta = {
     syncing: { text: '同步中', Icon: RefreshCw, cls: ' is-sync', title: '正在检查云端数据…' },
-    ok: { text: '云端已同步', Icon: Cloud, cls: '', title: '数据已同步到 Bmob 云端，跨设备可用' },
+    ok: { text: '云端已同步', Icon: Cloud, cls: '', title: '数据已同步到云端（Cloudflare D1），跨设备可用' },
     off: { text: '本地模式', Icon: CloudOff, cls: ' is-off', title: '云端暂时不可用，改动已保存在本机，恢复后自动同步' },
   }[cloudStatus];
 

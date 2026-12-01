@@ -9,7 +9,7 @@ import { useAuth } from '../components/AuthGate';
 /* ================================================================
    饮食打卡 · Diet Check-in v4 —— 「鼠尾草矿物翡翠」视觉体系
    设计基调：浅色环境光 + 白卡微拟物；杜绝大面积深色块与高饱和红绿灯。
-   多用户登录隔离（AuthGate + Bmob per-uid）· 每日打卡
+   多用户登录隔离（AuthGate + Cloudflare D1 per-uid）· 每日打卡
    坚持：连续全勤 / 累计打卡 / 最高纪录 / 里程碑徽章（香槟金）
    反馈：今日寄语 + 打卡评语 + 本周数据反馈引擎（节奏/注意/趋势三联）
    逻辑层（存储结构 / 连续计算 / 反馈规则）与 v3 完全一致，仅升级表现层。
@@ -204,7 +204,7 @@ export default function DietCheckin() {
   /* v6：阶段目标与热量上限此前是写死的 PROFILE 常量，页面只读。
      用户实际会变（换档、减脂平台期调整、医生改了目标），却无处可改。
      这里开放 goal1 / kcal 两项就地编辑，走与 patchDay 相同的 persistAll 落盘链路
-     （本地 localStorage / electronAPI，登录后随 Bmob 同步）。 */
+     （本地 localStorage / electronAPI，登录后随 Cloudflare D1 同步）。 */
   const patchProfile = (patch) => {
     persistAll(days, { ...profile, ...patch });
     showToast('方案已更新');

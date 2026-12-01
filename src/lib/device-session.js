@@ -6,12 +6,10 @@ export async function sessionRequest(path,body,token=''){
  try{const response=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(body),credentials:'omit',cache:'no-store',signal:controller.signal});let result;try{result=await response.json();}catch{throw error('同步服务暂时不可用，本机数据已保留。','SERVICE_UNAVAILABLE');}if(!response.ok||result.ok===false)throw error(result.error||'同步未完成，本机数据已保留。',result.code||'SERVICE_UNAVAILABLE');return result;
  }catch(e){if(e.name==='AbortError')throw error('云端连接超时，本机数据已保留。','NETWORK_ERROR');throw e;}finally{clearTimeout(timer);}
 }
-const pending=new Map();
 export async function ensureDeviceSession(uid){
  const session=read();if(!session||session.uid!==uid||Date.now()>session.expiresAt)throw error('请验证当前账号以恢复同步，本机数据已保留。');
- if(session.deviceToken)return session.deviceToken;
- if(pending.has(uid))return pending.get(uid);
- const task=(async()=>{let sdk;try{sdk=JSON.parse(localStorage.getItem('bmob')||'null');}catch{}if(String(sdk?.objectId||sdk?.id||'')!==String(uid)||!sdk?.sessionToken)throw error('请验证当前账号以启用多设备同步，本机数据已保留。');const issued=await sessionRequest('/auth',{action:'exchange',uid,sessionToken:sdk.sessionToken});const current=read();if(current?.uid!==uid||current?.loginAt!==session.loginAt)throw error('账号已切换，已停止旧账号同步。');localStorage.setItem(SESSION_KEY,JSON.stringify({...current,deviceToken:issued.deviceToken,expiresAt:Math.min(current.expiresAt,issued.expiresAt)}));return issued.deviceToken;})();pending.set(uid,task);try{return await task;}finally{if(pending.get(uid)===task)pending.delete(uid);}
+ if(!session.deviceToken)throw error('当前登录缺少设备凭证，请重新登录以恢复同步。');
+ return session.deviceToken;
 }
 export function accountCloudQuery(uid){
  return table=>{if(table!=='user_data')throw Error('Unsupported cloud table');const filters={},fields={};let limit=100,offset=0;
