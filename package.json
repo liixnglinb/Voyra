@@ -8,7 +8,7 @@
     "predev": "node build-tools/build-mindmap.mjs && node build-tools/build-education-helper.mjs",
     "dev": "vite",
     "prebuild": "node build-tools/build-mindmap.mjs && node build-tools/build-education-helper.mjs",
-    "build": "vite build",
+    "build": "vite build && node build-tools/inline-critical-css.mjs && node build-tools/build-sw-manifest.mjs",
     "build:downloads": "node build-tools/build-download-pages.mjs",
     "test:downloads": "node build-tools/verify-download-pages.mjs",
     "test:schedule": "node build-tools/verify-schedule-dialogs.mjs",

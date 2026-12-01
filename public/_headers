@@ -40,3 +40,19 @@
 
 /cloud-data
   Cache-Control: no-store
+
+# Service Worker 本体与预缓存清单必须每次校验，否则新版本无法下发。
+/sw.js
+  Cache-Control: no-cache
+  Service-Worker-Allowed: /
+
+/sw-manifest.json
+  Cache-Control: no-cache
+
+# HTML 壳交给边缘缓存 10 分钟（stale-while-revalidate 兜底一天）。
+# 大陆直连时 TTFB 的一半花在跨境回源上，命中边缘可直接省掉这一段。
+/
+  Cache-Control: public, max-age=0, s-maxage=600, stale-while-revalidate=86400
+
+/index.html
+  Cache-Control: public, max-age=0, s-maxage=600, stale-while-revalidate=86400
