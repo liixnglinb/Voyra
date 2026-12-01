@@ -217,7 +217,18 @@ const normalizeName = value => String(value || '').normalize('NFKC').trim();
 export async function authHandler({ request, env, waitUntil }) {
   try {
     checkOrigin(request);
-    if (request.method === 'GET') return json({ ok: true, ready: configured(env), multiDevice: true, backend: 'd1' });
+    if (request.method === 'GET') {
+      /* 带设备凭证时顺带告诉前端：这台设备的旧账号还没落到 D1，可以补设密码完成迁移 */
+      let claim = null;
+      if (request.headers.get('Authorization')) {
+        const session = await optionalSession(env, request);
+        if (session) {
+          const account = await env.DB.prepare('SELECT uid FROM voyra_users WHERE uid=?').bind(session.uid).first();
+          claim = { needed: !account, uid: session.uid, username: session.username };
+        }
+      }
+      return json({ ok: true, ready: configured(env), multiDevice: true, backend: 'd1', claim });
+    }
     if (request.method !== 'POST') return json({ ok: false, error: 'METHOD_NOT_ALLOWED' }, 405);
     const input = await bodyJSON(request, 8192);
     await ensureSchema(env);
@@ -226,6 +237,26 @@ export async function authHandler({ request, env, waitUntil }) {
       const session = await deviceSession(env, request);
       await env.DB.prepare('UPDATE voyra_device_sessions SET revoked_at=? WHERE token_hash=?').bind(Date.now(), session.token_hash).run();
       return json({ ok: true });
+    }
+
+    /* 旧设备会话（Bmob 时代签发、仍有效）补设密码：保留原 uid 与云端数据，不依赖旧服务 */
+    if (input.action === 'claim') {
+      const session = await deviceSession(env, request);
+      if (typeof input.password !== 'string' || input.password.length < 6 || input.password.length > 256) throw new ServiceError('BAD_REQUEST', '请设置至少 6 位密码。');
+      const exists = await env.DB.prepare('SELECT uid FROM voyra_users WHERE uid=?').bind(session.uid).first();
+      if (exists) throw new ServiceError(202, '当前账号已经在新数据库，无需迁移。', 409);
+      const username = normalizeName(session.username);
+      if (!username || username.length > 100) throw new ServiceError('BAD_REQUEST', '账号名异常，请重新注册。');
+      const taken = await env.DB.prepare('SELECT uid FROM voyra_users WHERE username_lc=?').bind(username.toLowerCase()).first();
+      if (taken) throw new ServiceError(202, '该账号名已被占用，请重新注册。', 409);
+      try {
+        await env.DB.prepare('INSERT INTO voyra_users(uid,username,username_lc,pass_hash,created_at,updated_at) VALUES(?,?,?,?,?,?)')
+          .bind(session.uid, username, username.toLowerCase(), await hashPassword(input.password), Date.now(), Date.now()).run();
+      } catch (error) {
+        if (/UNIQUE/i.test(String(error?.message || ''))) throw new ServiceError(202, '该账号名已被占用，请重新注册。', 409);
+        throw error;
+      }
+      return json({ ok: true, user: { objectId: session.uid, username } });
     }
 
     /* 旧客户端的多设备交换：D1 版会话本身就是设备令牌，不再向上游换取。 */

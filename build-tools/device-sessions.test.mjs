@@ -223,3 +223,30 @@ test('likes are deduplicated per browser and never exceed one vote', async () =>
     assert.equal(off.body.count, 1);
   } finally { f.close(); }
 });
+
+test('legacy device sessions keep their uid by setting a password', async () => {
+  const f = sessionFixture();
+  try {
+    const created = (await register(f, 'old-device-user', 'secret-123')).body;
+    const token = created.deviceToken;
+    const uid = created.user.objectId;
+
+    /* 模拟 Bmob 时代签发的会话：设备凭证有效，但新库里没有账号 */
+    f.sql.prepare('DELETE FROM voyra_users WHERE uid=?').run(uid);
+    const status = await authHandler({ request: new Request(ORIGIN + '/auth', { headers: { Authorization: 'Bearer ' + token, Origin: ORIGIN } }), env: f.env });
+    const info = await status.json();
+    assert.equal(info.claim.needed, true);
+    assert.equal(info.claim.uid, uid);
+
+    const claimed = await post(authHandler, f.env, '/auth', { action: 'claim', password: 'new-pass-123' }, token);
+    assert.equal(claimed.status, 200);
+    assert.equal(claimed.body.user.objectId, uid);
+
+    const relogin = await login(f, 'old-device-user', 'new-pass-123');
+    assert.equal(relogin.status, 200);
+    assert.equal(relogin.body.user.objectId, uid);
+
+    const twice = await post(authHandler, f.env, '/auth', { action: 'claim', password: 'another-123' }, token);
+    assert.equal(twice.status, 409);
+  } finally { f.close(); }
+});

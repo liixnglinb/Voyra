@@ -45,6 +45,75 @@ export function useAuth() {
   return useContext(AuthCtx);
 }
 
+/* 旧设备会话（Bmob 时代签发、仍有效）第一次进入新数据库时，补一个密码即可把
+   原 uid 与原云端数据一起保留下来，不用重新注册。 */
+function ClaimModal({ session, onSuccess, onClose }) {
+  const [password, setPassword] = useState('');
+  const [confirm, setConfirm] = useState('');
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+
+  const submit = async (event) => {
+    event.preventDefault();
+    if (password.length < 6) { setError('请设置至少 6 位密码'); return; }
+    if (password !== confirm) { setError('两次输入的密码不一致'); return; }
+    setBusy(true); setError('');
+    try {
+      const response = await fetch('/auth', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + session.deviceToken },
+        body: JSON.stringify({ action: 'claim', password }),
+      });
+      const result = await response.json().catch(() => null);
+      if (!response.ok || result?.ok === false) throw Error(result?.error || '设置失败，请稍后重试。');
+      onSuccess();
+    } catch (err) {
+      setError(err.message || '设置失败，请稍后重试。');
+    } finally { setBusy(false); }
+  };
+
+  return createPortal(
+    <div className="agm-overlay">
+      <form className="agm-card" onSubmit={submit} aria-label="迁移账号">
+        <div className="agm-head">
+          <div className="agm-head-main">
+            <div><span className="agm-dot" /><span className="agm-title">继续使用旧账号</span></div>
+            <div className="agm-sub">VOYRA / ACCOUNT MIGRATION</div>
+          </div>
+        </div>
+        <div className="agm-body">
+          <p className="agm-migrate-copy">
+            检测到这台设备还保留着旧站账号 <b>{session.username}</b>。设置一个密码即可把账号和云端数据
+            一起迁到新数据库，之后手机和电脑都能正常登录。
+          </p>
+          <div className="agm-field">
+            <label className="agm-label" htmlFor="agm-new-pass">设置密码 <em>NEW PASSWORD</em></label>
+            <div className="agm-input">
+              <Lock size={15} />
+              <input id="agm-new-pass" type="password" value={password} onChange={(e) => setPassword(e.target.value)}
+                placeholder="至少 6 位密码" autoComplete="new-password" enterKeyHint="next" />
+            </div>
+          </div>
+          <div className="agm-field">
+            <label className="agm-label" htmlFor="agm-new-confirm">确认密码 <em>CONFIRM</em></label>
+            <div className="agm-input">
+              <Lock size={15} />
+              <input id="agm-new-confirm" type="password" value={confirm} onChange={(e) => setConfirm(e.target.value)}
+                placeholder="再次输入密码" autoComplete="new-password" enterKeyHint="go" />
+            </div>
+          </div>
+          {error && <div className="agm-err" role="alert">{error}</div>}
+          <button type="submit" className="agm-submit" disabled={busy}>{busy ? '请稍候…' : '保留账号并继续'}</button>
+          <div className="agm-switch">
+            <button type="button" onClick={onClose}>稍后再说，先按旧设备使用</button>
+          </div>
+        </div>
+      </form>
+    </div>,
+    document.body,
+  );
+}
+
 /**
  * variant: 'light'（白底页面，默认） | 'dark'（深色页面，如思维导图）
  */
@@ -57,6 +126,7 @@ export default function AuthGate({ children, variant = 'light' }) {
   const session = getSession();
   const isMobile = useIsMobile();
   const [acctOpen, setAcctOpen] = useState(false);
+  const [claimSession, setClaimSession] = useState(null);
   const acctRef = useRef(null);
   const username = session ? session.username : '';
   const avatarUri = useMemo(() => avatarFor(username), [username]);
@@ -66,6 +136,19 @@ export default function AuthGate({ children, variant = 'light' }) {
     window.addEventListener('storage', changed); window.addEventListener('focus', refresh); window.addEventListener('pageshow', refresh);
     return () => { window.removeEventListener('storage', changed); window.removeEventListener('focus', refresh); window.removeEventListener('pageshow', refresh); };
   }, []);
+
+  /* 已登录但新库里还没有账号（Bmob 时代的旧设备会话）：提示补设密码，保留原 uid 与数据 */
+  useEffect(() => {
+    if (!authed) return undefined;
+    const current = getSession();
+    if (!current?.deviceToken) return undefined;
+    let alive = true;
+    fetch('/auth', { headers: { Authorization: 'Bearer ' + current.deviceToken }, cache: 'no-store' })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((result) => { if (alive && result?.claim?.needed) setClaimSession(current); })
+      .catch(() => {});
+    return () => { alive = false; };
+  }, [authed]);
 
   /* 头像面板：点外部或 Esc 收起 */
   useEffect(() => {
@@ -150,6 +233,14 @@ export default function AuthGate({ children, variant = 'light' }) {
         <LoginModal
           onClose={() => setOpen(false)}
           onSuccess={(msg) => { setAuthed(true); setOpen(false); showToast(msg); }}
+        />
+      )}
+
+      {claimSession && (
+        <ClaimModal
+          session={claimSession}
+          onSuccess={() => { setClaimSession(null); showToast('账号已保留，可用新密码在任意设备登录'); }}
+          onClose={() => setClaimSession(null)}
         />
       )}
 
@@ -322,6 +413,14 @@ export default function AuthGate({ children, variant = 'light' }) {
           color: #1b1b1b; font-weight: 700; font-size: 12.5px; font-family: inherit;
           text-decoration: underline; text-decoration-color: #ffe08a; text-decoration-thickness: 2.5px; text-underline-offset: 3px;
         }
+
+        .agm-migrate-copy {
+          margin: 0 0 14px; padding: 11px 13px;
+          border: 1px solid rgba(164, 136, 48, .28); border-radius: 10px;
+          background: #fffaf0; color: #5c4d10;
+          font-size: 12.5px; line-height: 1.75;
+        }
+        .agm-migrate-copy b { color: #1b1b1b; }
 
         .agm-note {
           margin-top: 16px; padding-top: 14px;
