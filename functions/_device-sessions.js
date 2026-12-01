@@ -1,11 +1,8 @@
 /* ============================================================
    Voyra 账号与云数据后端 · Cloudflare D1 原生版
-   - 账号、密码、设备会话、user_data、点赞全部落在 D1（绑定名 DB）
-   - 不再依赖 Bmob 运行时；仅在旧账号首次登录时可选调用 Bmob 做一次性迁移
+   - 账号、密码、设备会话、user_data、点赞全部落在 D1（绑定名 DB），不依赖任何第三方后端
    - 对外协议保持不变：/auth 与 /cloud-data 的字段与返回结构与旧版一致
    ============================================================ */
-import {legacyImport} from './_legacy.js';
-
 const enc = new TextEncoder();
 export const DEVICE_TTL = 30 * 86400000;
 export const SESSION_DAYS = 30;
@@ -114,7 +111,6 @@ const SCHEMA = [
      created_at INTEGER NOT NULL,
      PRIMARY KEY(file,voter)
    )`,
-  'CREATE TABLE IF NOT EXISTS voyra_pelican_legacy (file TEXT PRIMARY KEY, count INTEGER NOT NULL)',
   'CREATE TABLE IF NOT EXISTS voyra_auth_failures (username_lc TEXT NOT NULL, at INTEGER NOT NULL)',
   'CREATE INDEX IF NOT EXISTS voyra_auth_failures_lookup ON voyra_auth_failures(username_lc,at)',
 ];
@@ -195,22 +191,6 @@ async function assertNotThrottled(env, usernameLc, now) {
 const recordFailure = (env, usernameLc, now) => env.DB.prepare('INSERT INTO voyra_auth_failures(username_lc,at) VALUES(?,?)').bind(usernameLc, now).run();
 const clearFailures = (env, usernameLc) => env.DB.prepare('DELETE FROM voyra_auth_failures WHERE username_lc=?').bind(usernameLc).run();
 
-/* ---------------- 旧账号一次性迁移 ---------------- */
-async function importLegacy(env, credential) {
-  const now = Date.now();
-  const user = env.DB.prepare('INSERT OR IGNORE INTO voyra_users(uid,username,username_lc,pass_hash,created_at,updated_at) VALUES(?,?,?,?,?,?)')
-    .bind(credential.uid, credential.username, credential.username.toLowerCase(), credential.passHash, now, now);
-  const statements = [user];
-  for (const row of credential.rows || []) {
-    statements.push(env.DB.prepare('INSERT OR IGNORE INTO voyra_user_data(object_id,uid,user_key,key,value,created_at,updated_at) VALUES(?,?,?,?,?,?,?)')
-      .bind(row.objectId, credential.uid, credential.uid, row.key, row.value, row.createdAt || now, row.updatedAt || row.createdAt || now));
-  }
-  for (const item of credential.likes || []) {
-    statements.push(env.DB.prepare('INSERT OR IGNORE INTO voyra_pelican_legacy(file,count) VALUES(?,?)').bind(item.file, item.count));
-  }
-  for (let i = 0; i < statements.length; i += 40) await env.DB.batch(statements.slice(i, i + 40));
-}
-
 /* ---------------- 认证入口 ---------------- */
 const normalizeName = value => String(value || '').normalize('NFKC').trim();
 
@@ -239,7 +219,7 @@ export async function authHandler({ request, env, waitUntil }) {
       return json({ ok: true });
     }
 
-    /* 旧设备会话（Bmob 时代签发、仍有效）补设密码：保留原 uid 与云端数据，不依赖旧服务 */
+    /* 升级前签发、仍有效的旧设备会话补设密码：保留原 uid 与云端数据，不依赖旧服务 */
     if (input.action === 'claim') {
       const session = await deviceSession(env, request);
       if (typeof input.password !== 'string' || input.password.length < 6 || input.password.length > 256) throw new ServiceError('BAD_REQUEST', '请设置至少 6 位密码。');
@@ -301,17 +281,9 @@ export async function authHandler({ request, env, waitUntil }) {
       return json(await issueSession(env, { objectId: account.uid, username: account.username }, request));
     }
 
-    /* 本地没有这个账号：尝试从 Bmob 一次性迁入（旧站用户首次登录时自动完成） */
-    const migrated = await legacyImport(env, username, input.password, hashPassword);
-    if (!migrated.ok) {
-      await recordFailure(env, usernameLc, now);
-      throw new ServiceError(101, '账号或密码不正确。', 401);
-    }
-    await importLegacy(env, migrated);
-    await clearFailures(env, usernameLc);
-    const result = await issueSession(env, { objectId: migrated.uid, username: migrated.username }, request);
-    if (waitUntil) waitUntil(env.DB.prepare('DELETE FROM voyra_auth_failures WHERE at<?').bind(now - 86400000).run().catch(() => {}));
-    return json(result);
+    /* 本地没有这个账号：不再向任何旧服务查询，直接按密码错误处理 */
+    await recordFailure(env, usernameLc, now);
+    throw new ServiceError(101, '账号或密码不正确。', 401);
   } catch (error) { return serviceFailure(error); }
 }
 

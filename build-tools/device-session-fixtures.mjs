@@ -31,55 +31,11 @@ export function d1Database() {
   };
 }
 
-const LEGACY_UID = 'legacyuid0001';
-
-/**
- * @param {{legacy?: boolean, rows?: Array, likes?: Array}} options
- * legacy=true 时挂一份 Bmob 假服务，用来验证“旧账号首次登录自动迁入”
- */
-export function sessionFixture({ legacy = false, rows = [], likes = [] } = {}) {
+export function sessionFixture() {
   const database = d1Database();
-  const env = { DB: database };
-  const calls = [];
-  const legacyRows = structuredClone(rows);
-  const legacyLikes = structuredClone(likes);
-  const accounts = new Map([['legacy-user', { objectId: LEGACY_UID, username: 'legacy-user', password: 'legacy-pass-123' }]]);
-  const json = (data, status = 200) => new Response(JSON.stringify(data), { status, headers: { 'Content-Type': 'application/json' } });
-
-  if (legacy) {
-    env.VITE_BMOB_APPLICATION_ID = 'legacy-application-id';
-    env.VITE_BMOB_REST_API_KEY = '0'.repeat(32);
-    env.__fetch = async (input, options = {}) => {
-      const url = new URL(input);
-      const method = options.method || 'GET';
-      const headers = new Headers(options.headers);
-      const token = headers.get('X-Bmob-Session-Token');
-      const body = options.body ? JSON.parse(options.body) : null;
-      calls.push({ path: url.pathname, method });
-      if (url.pathname === '/1/login') {
-        const account = accounts.get(body?.username);
-        if (!account || account.password !== body?.password) return json({ code: 101, error: 'incorrect password' }, 400);
-        return json({ objectId: account.objectId, username: account.username, sessionToken: 'legacy-token-' + account.objectId });
-      }
-      if (token !== 'legacy-token-' + LEGACY_UID) return json({ code: 122, error: 'invalid session' }, 401);
-      if (url.pathname === '/1/classes/user_data') {
-        const where = JSON.parse(url.searchParams.get('where') || '{}');
-        const skip = Number(url.searchParams.get('skip') || 0);
-        const limit = Number(url.searchParams.get('limit') || 100);
-        const selected = legacyRows.filter(row => row.userKey === where.userKey);
-        return json({ results: selected.slice(skip, skip + limit) });
-      }
-      if (url.pathname === '/1/classes/pelican_like') return json({ results: legacyLikes });
-      return json({ code: 404, error: 'not found' }, 404);
-    };
-  }
-
   return {
-    env,
+    env: { DB: database },
     sql: database.sql,
-    calls,
-    accounts,
-    legacyRows,
     close() { database.sql.close(); },
   };
 }

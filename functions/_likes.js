@@ -1,7 +1,7 @@
 /* ============================================================
    AI 模型对比秀 · 点赞接口（D1）
    - 每个浏览器对同一模型只能点一次，去重键是 voter（登录用户 uid 或匿名设备 id）
-   - 旧的 Bmob 全局计数从 voyra_pelican_legacy 叠加进来，不丢历史票数
+   - 计数、去重、状态都在 D1，没有外部依赖
    ============================================================ */
 import { ServiceError, bodyJSON, checkOrigin, ensureSchema, json, optionalSession, serviceFailure } from './_device-sessions.js';
 
@@ -18,12 +18,10 @@ async function voterOf(env, request, anonId) {
 
 async function totals(env, files) {
   const counts = {};
-  const legacy = await env.DB.prepare('SELECT file,count FROM voyra_pelican_legacy').all();
-  for (const row of legacy.results || []) counts[row.file] = Number(row.count) || 0;
   const rows = files?.length
     ? await env.DB.prepare(`SELECT file,COUNT(*) AS n FROM voyra_pelican_votes WHERE file IN (${files.map(() => '?').join(',')}) GROUP BY file`).bind(...files).all()
     : await env.DB.prepare('SELECT file,COUNT(*) AS n FROM voyra_pelican_votes GROUP BY file LIMIT 1000').all();
-  for (const row of rows.results || []) counts[row.file] = (counts[row.file] || 0) + Number(row.n || 0);
+  for (const row of rows.results || []) counts[row.file] = Number(row.n || 0);
   return counts;
 }
 

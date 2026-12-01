@@ -30,7 +30,7 @@ const LEGACY_KEYS = {
    不可用（安全默认值，fail closed）。
 
    剩余边界：解锁状态仍落在 sessionStorage，属于"客户端可信"范畴。真正的写入
-   权限最终要由数据层（Bmob 表 ACL）来兜底，本改动解决的是"口令可被离线秒破"。 */
+   权限最终要由数据层（D1 按账号隔离）来兜底，本改动解决的是"口令可被离线秒破"。 */
 const ADMIN_SESSION_KEY = 'voyra.prompt-library.admin';
 const ADMIN_VERIFY_URL = '/prompt-admin/verify';
 // 解锁有效期 4 小时：到期自动要求重新验证，避免一次解锁长期有效

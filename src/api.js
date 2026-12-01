@@ -3,7 +3,7 @@
    数据读写走 Pages Functions（/auth、/cloud-data），按用户隔离。
    接口签名与原 electronAPI 一致，页面代码无需改动。
    ============================================================ */
-import { USER_TABLE, BMOB_READY } from './lib/bmob';
+import { USER_TABLE, CLOUD_READY } from './lib/cloud';
 import { currentUid } from './lib/auth';
 import { accountCloudQuery, ensureDeviceSession, sessionRequest } from './lib/device-session';
 import { createScheduleCloud, SCHEDULE_CLOUD_KEY } from './lib/schedule-cloud';
@@ -17,13 +17,13 @@ function scheduleCloud(expectedUid){
     }
   };
   assertCurrent();
-  if(!scheduleClouds.has(uid))scheduleClouds.set(uid,createScheduleCloud({Bmob:{Query:accountCloudQuery(uid)},uid,storage:localStorage,assertCurrent}));
+  if(!scheduleClouds.has(uid))scheduleClouds.set(uid,createScheduleCloud({cloud:{Query:accountCloudQuery(uid)},uid,storage:localStorage,assertCurrent}));
   return scheduleClouds.get(uid);
 }
 
 /* 云端不可用时快速失败，调用方已有 catch，页面自动降级为本地模式 */
 function ensureCloud() {
-  if (!BMOB_READY) throw new Error('云端同步服务暂不可用');
+  if (!CLOUD_READY) throw new Error('云端同步服务暂不可用');
 }
 
 async function requireUid() {

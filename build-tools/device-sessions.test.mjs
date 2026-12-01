@@ -176,32 +176,6 @@ test('repeated failed logins are throttled instead of allowing unlimited guesses
   } finally { f.close(); }
 });
 
-test('legacy Bmob accounts and rows migrate on first login, then work offline', async () => {
-  const f = sessionFixture({
-    legacy: true,
-    rows: [{ objectId: 'legacyrow1', userKey: 'legacyuid0001', key: 'planner-v1', value: '{"x":1}', createdAt: '2026-10-01 00:00:00', updatedAt: '2026-10-02 00:00:00' }],
-    likes: [{ file: 'glm-5.3-flash.html', count: 3 }],
-  });
-  try {
-    const migrated = await login(f, 'legacy-user', 'legacy-pass-123');
-    assert.equal(migrated.status, 200);
-    assert.equal(migrated.body.user.objectId, 'legacyuid0001');
-
-    const rows = await list(f, migrated.body.deviceToken, 'planner-v1');
-    assert.equal(rows.body.results.length, 1);
-    assert.equal(rows.body.results[0].value, '{"x":1}');
-    assert.equal(rows.body.results[0].objectId, 'legacyrow1');
-
-    const counts = await post(likesHandler, f.env, '/likes', { action: 'counts', voter: 'anon-voter-1' });
-    assert.equal(counts.body.counts['glm-5.3-flash.html'], 3);
-
-    f.env.__fetch = async () => { throw Error('bmob is gone'); };
-    const again = await login(f, 'legacy-user', 'legacy-pass-123');
-    assert.equal(again.status, 200);
-    assert.equal(again.body.user.objectId, 'legacyuid0001');
-  } finally { f.close(); }
-});
-
 test('likes are deduplicated per browser and never exceed one vote', async () => {
   const f = sessionFixture();
   try {

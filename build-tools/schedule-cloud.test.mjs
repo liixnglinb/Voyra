@@ -8,7 +8,7 @@ const payload=(...ids)=>({courses:ids.map(id=>course(id)),settings:{startDate:'2
 function storage(){const data=new Map();return {data,getItem:key=>data.get(key)??null,setItem:(key,v)=>data.set(key,v)};}
 function backend(initial=[]){
  const rows=clone(initial),writes=[],reads=[];let fail=false,hold=null,seq=0;
- return {rows,writes,reads,set fail(v){fail=v;},set hold(v){hold=v;},Bmob:{Query(table){
+ return {rows,writes,reads,set fail(v){fail=v;},set hold(v){hold=v;},cloud:{Query(table){
   assert.equal(table,'user_data');const filters={},fields={};let limit=100,skip=0;
   return {equalTo(k,op,v){assert.equal(op,'==');filters[k]=v;},limit(v){limit=v;},skip(v){skip=v;},order(...v){assert.deepEqual(v,['createdAt','objectId']);},set(k,v){fields[k]=v;},
    async find(){if(hold)await hold;reads.push({filters,limit,skip});return clone(rows.filter(r=>r.userKey===filters.userKey&&r.key===filters.key).slice(skip,skip+limit));},
@@ -18,7 +18,7 @@ function backend(initial=[]){
   };}}};
 }
 const legacy=(id,data,uid='owner')=>({objectId:id,key:SCHEDULE_CLOUD_KEY,userKey:uid,value:JSON.stringify(data)});
-function device(db,uid='owner'){const local=storage();let current=true;const cloud=createScheduleCloud({Bmob:db.Bmob,uid,storage:local,assertCurrent(){if(!current)throw Error('account switched');}});return {local,cloud,stop(){current=false;},store:new ScheduleStore({storage:local,key:`ClassScheduleData_${uid}`,cloud})};}
+function device(db,uid='owner'){const local=storage();let current=true;const cloud=createScheduleCloud({cloud:db.cloud,uid,storage:local,assertCurrent(){if(!current)throw Error('account switched');}});return {local,cloud,stop(){current=false;},store:new ScheduleStore({storage:local,key:`ClassScheduleData_${uid}`,cloud})};}
 test('all legacy duplicate rows are merged and retained; other accounts are isolated',async()=>{
  const db=backend([legacy('old',payload('old')),legacy('phone',payload('phone')),legacy('private',payload('secret'),'other')]),d=device(db);
  assert.deepEqual((await d.cloud.load()).courses.map(c=>c.id),['old','phone']);await d.cloud.save(payload('new'));
@@ -63,6 +63,6 @@ test('read-only refresh and course ordering do not create cloud rows or repeated
 });
 test('a stalled backend times out without overwriting local or cloud history',async()=>{
  const local=storage();local.setItem('ClassScheduleData_owner',JSON.stringify(payload('keep')));let writes=0;
- const cloud=createScheduleCloud({uid:'owner',storage:local,assertCurrent(){},timeoutMs:5,Bmob:{Query(){return {equalTo(){},order(){},limit(){},skip(){},find:()=>new Promise(()=>{}),save(){writes++;}};}}});
+ const cloud=createScheduleCloud({uid:'owner',storage:local,assertCurrent(){},timeoutMs:5,cloud:{Query(){return {equalTo(){},order(){},limit(){},skip(){},find:()=>new Promise(()=>{}),save(){writes++;}};}}});
  await assert.rejects(cloud.save(payload('new')),/连接超时/);assert.equal(writes,0);assert.equal(JSON.parse(local.getItem('ClassScheduleData_owner')).courses[0].id,'keep');
 });

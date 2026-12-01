@@ -10,7 +10,7 @@ const normalError=error=>{
 
 // Each browser keeps its own cloud row. Different devices never overwrite one another's row.
 // Legacy and duplicate rows remain readable and are merged; no historical row is deleted.
-export function createScheduleCloud({Bmob,uid,storage,assertCurrent,now=()=>Date.now(),timeoutMs=15000}){
+export function createScheduleCloud({cloud,uid,storage,assertCurrent,now=()=>Date.now(),timeoutMs=15000}){
   const localKey=`ClassScheduleData_${uid}`,deviceKey=`${DEVICE_KEY}_${uid}`;
   let queue=Promise.resolve();
   async function request(promise){
@@ -24,7 +24,7 @@ export function createScheduleCloud({Bmob,uid,storage,assertCurrent,now=()=>Date
   async function rows(){
     const found=[];
     for(let offset=0;offset<5000;offset+=100){
-      assertCurrent();const query=Bmob.Query('user_data');query.equalTo('userKey','==',uid);query.equalTo('key','==',SCHEDULE_CLOUD_KEY);query.order('createdAt','objectId');query.limit(100);query.skip(offset);
+      assertCurrent();const query=cloud.Query('user_data');query.equalTo('userKey','==',uid);query.equalTo('key','==',SCHEDULE_CLOUD_KEY);query.order('createdAt','objectId');query.limit(100);query.skip(offset);
       const batch=await request(query.find());assertCurrent();
       if(!Array.isArray(batch))throw Error('云端响应格式异常，未覆盖本机课表。');
       if(batch.some(row=>!row||!row.objectId||(row.userKey!=null&&row.userKey!==uid)||(row.key!=null&&row.key!==SCHEDULE_CLOUD_KEY)))throw Error('云端课表归属不匹配，已停止同步。');
@@ -53,7 +53,7 @@ export function createScheduleCloud({Bmob,uid,storage,assertCurrent,now=()=>Date
     assertCurrent();const id=deviceId(),{records,value}=await read(),merged=mergeSchedule(value,payload);
     const mine=records.find(row=>{const value=typeof row.value==='string'?JSON.parse(row.value):row.value;return value?._scheduleSync?.deviceId===id;});
     if(mine&&sameSchedule(merged,typeof mine.value==='string'?JSON.parse(mine.value):mine.value))return {ok:true,value:merged};
-    assertCurrent();const query=Bmob.Query('user_data');if(mine)query.set('id',mine.objectId);
+    assertCurrent();const query=cloud.Query('user_data');if(mine)query.set('id',mine.objectId);
     query.set('userKey',uid);query.set('key',SCHEDULE_CLOUD_KEY);query.set('value',JSON.stringify({...merged,_scheduleSync:{...merged._scheduleSync,deviceId:id}}));query.set('ACL',{[uid]:{read:true,write:true}});
     const result=await request(query.save());assertCurrent();
     if(!result||result.error||result.code||(!result.objectId&&!result.updatedAt&&!result.createdAt))throw normalError(result||Error('云端未确认保存，本机课表已保留。'));

@@ -45,8 +45,8 @@ export function useAuth() {
   return useContext(AuthCtx);
 }
 
-/* 旧设备会话（Bmob 时代签发、仍有效）第一次进入新数据库时，补一个密码即可把
-   原 uid 与原云端数据一起保留下来，不用重新注册。 */
+/* 升级前签发、仍然有效的旧设备会话：第一次进入新数据库时补一个密码，
+   即可沿用原 uid 继续使用，不用重新注册。 */
 function ClaimModal({ session, onSuccess, onClose }) {
   const [password, setPassword] = useState('');
   const [confirm, setConfirm] = useState('');
@@ -83,8 +83,8 @@ function ClaimModal({ session, onSuccess, onClose }) {
         </div>
         <div className="agm-body">
           <p className="agm-migrate-copy">
-            检测到这台设备还保留着旧站账号 <b>{session.username}</b>。设置一个密码即可把账号和云端数据
-            一起迁到新数据库，之后手机和电脑都能正常登录。
+            检测到这台设备还保留着升级前的登录状态 <b>{session.username}</b>。设置一个密码即可沿用原账号，
+            之后手机和电脑都能正常登录。
           </p>
           <div className="agm-field">
             <label className="agm-label" htmlFor="agm-new-pass">设置密码 <em>NEW PASSWORD</em></label>
@@ -132,12 +132,12 @@ export default function AuthGate({ children, variant = 'light' }) {
   const avatarUri = useMemo(() => avatarFor(username), [username]);
   useEffect(() => {
     const refresh = () => { const current = getSession(); setAuthed(Boolean(current)); setAuthIdentity(`${current?.uid || ''}:${current?.loginAt || ''}`); };
-    const changed = event => { if (event.key === 'voyra_session_v1' || event.key === 'bmob' || event.key == null) refresh(); };
+    const changed = event => { if (event.key === 'voyra_session_v1' || event.key == null) refresh(); };
     window.addEventListener('storage', changed); window.addEventListener('focus', refresh); window.addEventListener('pageshow', refresh);
     return () => { window.removeEventListener('storage', changed); window.removeEventListener('focus', refresh); window.removeEventListener('pageshow', refresh); };
   }, []);
 
-  /* 已登录但新库里还没有账号（Bmob 时代的旧设备会话）：提示补设密码，保留原 uid 与数据 */
+  /* 已登录但新库里还没有账号（升级前签发的旧设备会话）：提示补设密码，保留原 uid 与数据 */
   useEffect(() => {
     if (!authed) return undefined;
     const current = getSession();
@@ -584,7 +584,7 @@ function LoginModal({ onClose, onSuccess }) {
             </div>
             <div className="agm-note-row">
               <span className="agm-no">04</span>
-              <p>旧站账号第一次登录会自动迁入新数据库；若旧账号提示密码错误，说明旧云端已停服，请重新注册。</p>
+              <p>账号和云端数据都保存在 Cloudflare D1，换手机或电脑登录同一账号即可同步，不经过第三方服务。</p>
             </div>
           </div>
         </div>

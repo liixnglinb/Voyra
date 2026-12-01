@@ -25,25 +25,24 @@
 ## 点赞
 
 - `/likes` 用 `voyra_pelican_votes(file, voter)` 记录，主键天然去重。登录用户按 `u:<uid>` 计票，未登录按浏览器随机 `voter` 计票，一个浏览器对同一模型最多一票。
-- 旧的 Bmob 全局计数迁入 `voyra_pelican_legacy` 后叠加显示，历史票数不丢。
+- 计数与去重都在 `voyra_pelican_votes`，没有历史外部数据需要合并。
 
-## 旧 Bmob 数据迁移
+## 数据边界
 
-- 迁移只在“D1 里查不到该账号”时触发：用用户刚输入的账号密码向 Bmob 验证一次，成功则保留原 `objectId` 作为 uid、把 `user_data` 全量分页导入，并把密码重新哈希存进 D1。
-- 导入是幂等的（`INSERT OR IGNORE`），旧库不删除、不改写；第二次登录起完全离线于 Bmob。
-- Bmob 明确不可用（欠费 10007、停服、网络失败）时冷却 10 分钟，避免每次未知账号登录都去撞一次；此时用户会看到“账号或密码不正确”，需要重新注册。**只要 Bmob 仍可访问，老用户按原账号密码登录即可自动完成迁移。**
-- 迁移前已经登录、设备凭证仍有效的用户不必重新注册：`GET /auth` 带设备凭证会返回 `claim.needed`，前端弹出“继续使用旧账号”，设置密码后按原 uid 建立 D1 账号（`action=claim`），原云端数据与课表一并保留。该操作只对“新库里还没有这个 uid”的设备开放，重复调用返回 409。
+- 2026-12 起，站点不再读写 Bmob，也不再需要任何 Bmob 密钥；账号、`user_data`、课表、点赞的权威副本只有 D1 一份。
+- 升级前已经登录、设备凭证仍有效的设备可以继续使用：`GET /auth` 带设备凭证会返回 `claim.needed`，前端弹出“继续使用旧账号”，设置密码后按原 uid 建立 D1 账号（`action=claim`）。该操作只对“D1 里还没有这个 uid”的设备开放，重复调用返回 409。
+- 本机 `localStorage` 仍是离线兜底：断网或未登录时写入本机，登录后按既有逻辑合并上传。
 
 ## 部署
 
 - Pages 项目需要 D1 绑定，变量名必须是 `DB`（线上在控制台配置，本地 `wrangler.toml` 仅用于 `wrangler pages dev`）。
-- `VITE_BMOB_APPLICATION_ID` / `VITE_BMOB_REST_API_KEY` 仅在迁移期需要，Bmob 完全停服后可删除。
+- 不需要配置 Bmob 或任何第三方数据库变量。
 - 表在首次请求时自动 `CREATE TABLE IF NOT EXISTS`，不会迁移、重建或删除既有业务表。
 - D1 免费额度：每天 500 万行读、10 万行写、5GB 存储，对个人站足够。
 
 ## 验证
 
-- `npm run test:session:data`：真实处理函数 + 内存 SQLite，覆盖注册登录、密码哈希、双设备、单端退出、伪造/过期凭证、越权改删、分页边界、登录限流、旧账号迁移与点赞去重。
+- `npm run test:session:data`：真实处理函数 + 内存 SQLite，覆盖注册登录、密码哈希、双设备、单端退出、伪造/过期凭证、越权改删、分页边界、登录限流、旧设备补设密码与点赞去重。
 - `npm run test:schedule:sync:data`：课表历史版本、分页、合并与本机备份。
 - `node build-tools/verify-d1-backend.mjs`：需要先 `npm run build` 并启动 `npx wrangler pages dev dist --port 8788`，用真实浏览器走注册、写入、换设备登录、点赞与登录弹窗。
 - 线上验证应使用专门创建的临时账号与测试记录，完成后只清理该账号拥有的测试数据。
