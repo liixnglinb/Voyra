@@ -200,3 +200,34 @@
   .sc-card.sc-illustrated { border-color: CanvasText !important; }
   .sc-art-label { color: CanvasText; }
 }
+
+/* ══════════════ 06 · UniComp 竞赛日历：薄荷绿主题 ══════════════
+   01–05 是纯色柔光底，这一张用浅薄荷渐变区分学科竞赛；
+   强调色 #059669，插画底板 #E3F6ED，描边统一走 rgba(16,185,129,.16)。 */
+.sc-card[data-card-id="unicomp"] {
+  background: linear-gradient(135deg, #F3FBF7 0%, #EAF8F1 100%) !important;
+  border: 1px solid rgba(16, 185, 129, 0.16) !important;
+  border-radius: 24px !important;
+}
+.sc-card[data-card-id="unicomp"]:hover { border-color: rgba(16, 185, 129, 0.34) !important; }
+.sc-card[data-card-id="unicomp"] .sc-stage { background: #E3F6ED; }
+.sc-card[data-card-id="unicomp"] .sc-brand {
+  background: rgba(16, 185, 129, 0.10);
+  border-color: rgba(16, 185, 129, 0.18);
+  box-shadow: 0 4px 12px -4px rgba(16, 185, 129, 0.20);
+}
+.sc-card[data-card-id="unicomp"] .sc-title {
+  background-image: linear-gradient(120deg, rgba(167, 227, 200, 0.8), rgba(5, 150, 105, 0.14));
+}
+.sc-card[data-card-id="unicomp"] .sc-cta {
+  color: #0B5E45;
+  background: #E3F6ED;
+  border-color: rgba(16, 185, 129, 0.18);
+}
+.sc-card[data-card-id="unicomp"]:hover .sc-cta {
+  color: #FFFFFF;
+  background: #047857;
+  border-color: #047857;
+}
+.sc-card[data-card-id="unicomp"] > .sc-seq { -webkit-text-stroke-color: rgba(16, 185, 129, 0.28); }
+.sc-card[data-card-id="unicomp"]:hover > .sc-seq { -webkit-text-stroke-color: rgba(16, 185, 129, 0.52); }

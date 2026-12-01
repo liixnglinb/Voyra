@@ -168,9 +168,24 @@ export const SHOWCASE_CARDS = [
     stage: { kind: 'campus', title: 'HUHST · 二维校园导览' },
   },
   {
-    id: 'form-studio',
+    id: 'unicomp',
     seq: '06',
-    no: '06 / 运动指南',
+    no: '06 / 学科竞赛',
+    name: 'UniComp 竞赛日历',
+    desc: '收录 60 项中国大学生主流竞赛，覆盖高教学会白名单与八大学科，月历、赛事库与报名提醒一站查询。',
+    cta: '打开日历',
+    href: 'https://comp.lxlrwxs.top',
+    external: true,
+    family: 'core',
+    tone: 'paper',
+    layout: 'copy',
+    Icon: 'CalendarCheck',
+    stage: { kind: 'competition-lines', title: 'UNICOMP · 60 赛项' },
+  },
+  {
+    id: 'form-studio',
+    seq: '07',
+    no: '07 / 运动指南',
     name: 'FORM 动作馆',
     desc: '按肌群查找健身动作、器械与练前热身，学习每一次发力的动作要领。',
     cta: '探索动作库',
@@ -184,8 +199,8 @@ export const SHOWCASE_CARDS = [
   },
   {
     id: 'shiwei',
-    seq: '07',
-    no: '07 / 饮食管理',
+    seq: '08',
+    no: '08 / 饮食管理',
     name: '拾味 SHIWEI',
     desc: '记录每日饮食与热量，按身体数据规划减脂、增肌或维持目标。',
     cta: '记录今天的饮食',
@@ -688,7 +703,7 @@ export const SHOWCASE_CARDS = [
 
 /** 按 Tab 分组，首页仅展示当前保留的卡片；历史下载地址继续兼容。 */
 export const SHOWCASE_GROUPS = {
-  products: ['api', 'timetable', 'voyraai-mall', 'health', 'campus-roam', 'form-studio', 'shiwei'],
+  products: ['api', 'timetable', 'voyraai-mall', 'health', 'campus-roam', 'unicomp', 'form-studio', 'shiwei'],
   skills: ['mathmodel'],
   apps: ['checkin', 'toolbox', 'billtrace'],
 };

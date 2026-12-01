@@ -1,6 +1,6 @@
 import React from 'react';
 import {
-  ArrowUpRight, Globe, CalendarRange, Film, Lightbulb, Shapes,
+  ArrowUpRight, Globe, CalendarRange, CalendarCheck, Film, Lightbulb, Shapes,
   Sparkles, Bot, Route, Milk, Dices, ClipboardCheck, Star, Workflow,
   Store, Ticket, HeartPulse, Map, Dumbbell, Utensils,
 } from 'lucide-react';
@@ -16,7 +16,7 @@ import { toHashUrl } from '../lib/hash-url';
    ========================================================================== */
 
 const ICONS = {
-  Globe, CalendarRange, Film, Lightbulb, Shapes, Sparkles, Bot,
+  Globe, CalendarRange, CalendarCheck, Film, Lightbulb, Shapes, Sparkles, Bot,
   Route, Milk, Dices, ClipboardCheck, Star, Workflow, Store, Ticket, HeartPulse, Map, Dumbbell, Utensils,
 };
 

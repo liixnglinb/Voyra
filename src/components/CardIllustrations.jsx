@@ -233,7 +233,44 @@ function Shiwei({ shadow }) {
   </>;
 }
 
-const SCENES = { api: Relay, timetable: Schedule, 'voyraai-mall': Mall, health: Health, 'campus-roam': Campus, 'form-studio': Movement, shiwei: Shiwei, mathmodel: MathModel, checkin: Checkin, toolbox: Toolbox, billtrace: BillTrace, token: Token, chronicle: Chronicle };
+function UniComp({ shadow }) {
+  const dots = { 2: '#F87171', 5: '#60A5FA', 7: 'var(--p-accent)', 11: '#F87171', 13: '#34B98A' };
+  return <>
+    <circle cx="180" cy="144" r="100" fill="white" fillOpacity=".34" />
+    <circle cx="180" cy="144" r="118" fill="none" stroke={C} strokeOpacity=".2" strokeDasharray="3 7" />
+    <g className="sc-art-main"><g transform="rotate(-3 170 140)" filter={shadow}>
+      <rect x="76" y="48" width="190" height="180" rx="17" fill="white" />
+      <path d="M76 65q0-17 17-17h156q17 0 17 17v29H76z" fill="var(--p-accent)" />
+      <Text x="92" y="83" size="10.5" fill="white" letterSpacing=".7">UNICOMP</Text>
+      <rect x="196" y="67" width="54" height="17" rx="8.5" fill="white" fillOpacity=".22" />
+      <Text x="223" y="79.5" size="8.5" fill="white" textAnchor="middle">60 赛项</Text>
+      {Array.from({ length: 15 }, (_, i) => {
+        const col = i % 5;
+        const row = Math.floor(i / 5);
+        const x = 91 + col * 33;
+        const y = 103 + row * 32;
+        return <g key={i}>
+          <rect x={x} y={y} width="28" height="26" rx="7" fill="#F7FAF9" />
+          <circle cx={x + 14} cy={y + 13} r={dots[i] ? 3.4 : 1.7} fill={dots[i] || '#DCE7E2'} />
+        </g>;
+      })}
+      <Text x="92" y="215" size="8.5" weight="400" fill={D} opacity=".66">月历 · 赛事库 · 报名提醒</Text>
+    </g></g>
+    <g className="sc-art-pop" filter={shadow} transform="rotate(4 283 36)">
+      <rect x="232" y="26" width="100" height="30" rx="15" fill="white" />
+      <circle cx="248" cy="41" r="3.4" fill="#F59E0B" />
+      <Text x="258" y="45" size="10">T0 / 白名单</Text>
+    </g>
+    <g filter={shadow}>
+      <rect x="160" y="232" width="180" height="34" rx="13" fill="white" />
+      <circle className="sc-status-pulse" cx="176" cy="249" r="4.2" fill="var(--p-accent)" />
+      <Text x="188" y="253" size="10">每日可报 · 一键导历</Text>
+    </g>
+    <Spark x={48} y={112} size={8} /><Spark x={308} y={157} size={7} />
+  </>;
+}
+
+const SCENES = { api: Relay, timetable: Schedule, 'voyraai-mall': Mall, health: Health, 'campus-roam': Campus, unicomp: UniComp, 'form-studio': Movement, shiwei: Shiwei, mathmodel: MathModel, checkin: Checkin, toolbox: Toolbox, billtrace: BillTrace, token: Token, chronicle: Chronicle };
 
 /** Local vector artwork stays sharp on mobile and adds no image downloads or animation runtime. */
 export function CardIllustration({ card }) {
