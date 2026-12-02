@@ -270,7 +270,41 @@ function UniComp({ shadow }) {
   </>;
 }
 
-const SCENES = { api: Relay, timetable: Schedule, 'voyraai-mall': Mall, health: Health, 'campus-roam': Campus, unicomp: UniComp, 'form-studio': Movement, shiwei: Shiwei, mathmodel: MathModel, checkin: Checkin, toolbox: Toolbox, billtrace: BillTrace, token: Token, chronicle: Chronicle };
+function Editorial({ shadow }) {
+  const zh = [74, 58, 78, 46];
+  const en = [76, 84, 58, 70];
+  return <>
+    <circle cx="180" cy="144" r="100" fill="white" fillOpacity=".32" />
+    <circle cx="180" cy="144" r="118" fill="none" stroke={C} strokeOpacity=".18" strokeDasharray="3 7" />
+    <g className="sc-art-main"><g transform="rotate(-3 168 140)" filter={shadow}>
+      <rect x="62" y="46" width="208" height="186" rx="16" fill="white" />
+      <path d="M62 62q0-16 16-16h176q16 0 16 16v26H62z" fill="var(--p-accent)" />
+      <Text x="80" y="80" size="10" fill="white" letterSpacing=".6">EDITORIAL · 中译英</Text>
+      <rect x="196" y="64" width="58" height="16" rx="8" fill="white" fillOpacity=".2" />
+      <Text x="225" y="75.5" size="8" fill="white" textAnchor="middle">ZH → EN</Text>
+      <Text x="80" y="107" size="8.5" weight="700" fill={D} opacity=".55" letterSpacing=".5">SOURCE · 中文</Text>
+      {zh.map((w, i) => <rect key={i} x="80" y={118 + i * 15} width={w} height="6" rx="3" fill={L} opacity=".9" />)}
+      <path d="M166 104v112" stroke={L} strokeWidth="1.5" strokeDasharray="4 5" />
+      <Text x="182" y="107" size="8.5" weight="700" fill={D} opacity=".55" letterSpacing=".5">TARGET · EN</Text>
+      {en.map((w, i) => <rect key={i} x="182" y={118 + i * 15} width={w} height="6" rx="3" fill={i === 2 ? C : L} opacity={i === 2 ? .9 : .8} />)}
+      <path d="M182 181h58" stroke={C} strokeWidth="2.5" strokeLinecap="round" />
+      <Text x="80" y="219" size="8.5" weight="400" fill={D} opacity=".6">初译 · 母语编辑 · 事实回核</Text>
+    </g></g>
+    <g className="sc-art-pop" filter={shadow} transform="rotate(4 286 35)">
+      <rect x="228" y="20" width="102" height="30" rx="15" fill="white" />
+      <circle cx="244" cy="35" r="3.4" fill="var(--p-accent)" />
+      <Text x="254" y="39" size="10">去 AI 腔</Text>
+    </g>
+    <g filter={shadow}>
+      <rect x="148" y="232" width="192" height="34" rx="13" fill="white" />
+      <circle className="sc-status-pulse" cx="164" cy="249" r="4.2" fill="var(--p-accent)" />
+      <Text x="176" y="253" size="10">外刊语感 · 事实回核</Text>
+    </g>
+    <Spark x={44} y={116} size={8} /><Spark x={310} y={158} size={7} />
+  </>;
+}
+
+const SCENES = { api: Relay, timetable: Schedule, 'voyraai-mall': Mall, health: Health, 'campus-roam': Campus, unicomp: UniComp, 'form-studio': Movement, shiwei: Shiwei, mathmodel: MathModel, editorial: Editorial, checkin: Checkin, toolbox: Toolbox, billtrace: BillTrace, token: Token, chronicle: Chronicle };
 
 /** Local vector artwork stays sharp on mobile and adds no image downloads or animation runtime. */
 export function CardIllustration({ card }) {

@@ -9,6 +9,7 @@ export const CARD_ILLUSTRATIONS = {
   unicomp: { accent: '#059669', ink: '#0B5E45', canvas: '#E3F6ED', soft: '#F6FCF9', color: '#34B98A', light: '#A7E3C8', label: 'NEVER MISS A DEADLINE' },
   shiwei: { accent: '#1E4D3B', ink: '#1E4D3B', canvas: '#E0EDE2', soft: '#F4F7F4', color: '#6B9878', light: '#BDD7BC', label: 'A LITTLE BETTER, EVERY DAY' },
   mathmodel: { accent: '#16765D', ink: '#165643', canvas: '#DFF3E9', soft: '#F5FCF8', color: '#55AF8C', light: '#AFE0C6', label: 'THINK. MODEL. SOLVE.' },
+  editorial: { accent: '#8A5A2B', ink: '#5E3D1C', canvas: '#F6EADB', soft: '#FCF7F0', color: '#B9803F', light: '#E9CFAE', label: 'SOUND LIKE A NATIVE EDITOR' },
   checkin: { accent: '#526E1D', ink: '#3C521B', canvas: '#EEF4D8', soft: '#FBFCF4', color: '#9AB84E', light: '#D5E7A4', label: 'ONE LESS THING TO DO' },
   toolbox: { accent: '#94600D', ink: '#6F4A16', canvas: '#FFF1CA', soft: '#FFFDF4', color: '#E3B548', light: '#F8DD8B', label: 'ROOM FOR WHAT MATTERS' },
   billtrace: { accent: '#8A43A1', ink: '#673079', canvas: '#F5E6FA', soft: '#FEF8FF', color: '#C389D4', light: '#E5BCEC', label: 'EVERY LITTLE COUNTS' },

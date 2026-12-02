@@ -502,6 +502,21 @@ export const SHOWCASE_CARDS = [
       ],
     },
   },
+  {
+    id: 'editorial',
+    seq: '02',
+    no: 'SKILL / 外刊翻译',
+    name: 'Editorial 中译英',
+    desc: '把中文译成外刊母语编辑笔下的英文：保真初译、去 AI 腔、事实回核，也能给英文初稿去翻译腔。',
+    cta: '打开 Skill 仓库',
+    href: 'https://github.com/liixnglinb/editorial-zh-en-translation',
+    external: true,
+    family: 'learn',
+    tone: 'paper',
+    layout: 'copy',
+    Icon: 'Languages',
+    stage: { kind: 'paper-build', title: 'EDITORIAL · 中译英' },
+  },
 
   /* ══════════════ 应用 ══════════════ */
   {
@@ -704,7 +719,7 @@ export const SHOWCASE_CARDS = [
 /** 按 Tab 分组，首页仅展示当前保留的卡片；历史下载地址继续兼容。 */
 export const SHOWCASE_GROUPS = {
   products: ['api', 'timetable', 'voyraai-mall', 'health', 'campus-roam', 'unicomp', 'form-studio', 'shiwei'],
-  skills: ['mathmodel'],
+  skills: ['mathmodel', 'editorial'],
   apps: ['checkin', 'toolbox', 'billtrace'],
 };
 
