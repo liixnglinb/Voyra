@@ -295,13 +295,14 @@ h2{margin:8px 0 0;font-size:clamp(24px,3.2vw,32px);line-height:1.2;font-weight:7
     toastEl.hidden = false;
     setTimeout(() => { toastEl.hidden = true; }, 4200);
   };
-  // 点下载按钮：文件照常开始下载，点星引导同时弹出来（每次进页面只弹一次）
-  document.querySelectorAll('[data-download-kind]').forEach((a) => {
-    a.addEventListener('click', () => {
-      try { sessionStorage.setItem(KEY, String(Date.now())); } catch (e) { /* 隐私模式下存不了：只影响补弹 */ }
-      show();
-    });
-  });
+  // 点下载按钮：文件照常开始下载，点星引导同时弹出来（每次进页面只弹一次）。
+  // 监听挂在 document 的捕获阶段：点击落在链接里的图标 / 文字上都收得到，也不依赖事件冒泡
+  document.addEventListener('click', (ev) => {
+    const hit = ev.target instanceof Element ? ev.target.closest('[data-download-kind]') : null;
+    if (!hit) return;
+    try { sessionStorage.setItem(KEY, String(Date.now())); } catch (e) { /* 隐私模式下存不了：只影响补弹 */ }
+    show();
+  }, true);
   document.getElementById('starTipClose').addEventListener('click', () => { tip.hidden = true; });
   // 30 秒内刚点过下载、页面又被重新加载：直接补弹
   try {
