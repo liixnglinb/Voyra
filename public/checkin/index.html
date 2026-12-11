@@ -281,22 +281,34 @@ h2{margin:8px 0 0;font-size:clamp(24px,3.2vw,32px);line-height:1.2;font-weight:7
 (() => {
   const tip = document.getElementById('starTip');
   const toastEl = document.querySelector('.dp-toast');
+  // 记下「刚点过下载」：有的浏览器会把下载当成一次跳转，页面被带走又回来时靠它补弹
+  const KEY = 'checkin-star-tip';
   let shown = false;
+  const show = () => {
+    if (shown) return;
+    shown = true;
+    tip.hidden = false;
+  };
   const toast = (msg) => {
     if (!toastEl) return;
     toastEl.textContent = msg;
     toastEl.hidden = false;
     setTimeout(() => { toastEl.hidden = true; }, 4200);
   };
-  // 点下载按钮：文件照常开始下载，晚一点把点星引导弹出来（每次进页面只弹一次）
+  // 点下载按钮：文件照常开始下载，点星引导同时弹出来（每次进页面只弹一次）
   document.querySelectorAll('[data-download-kind]').forEach((a) => {
     a.addEventListener('click', () => {
-      if (shown) return;
-      shown = true;
-      setTimeout(() => { tip.hidden = false; }, 700);
+      try { sessionStorage.setItem(KEY, String(Date.now())); } catch (e) { /* 隐私模式下存不了：只影响补弹 */ }
+      show();
     });
   });
   document.getElementById('starTipClose').addEventListener('click', () => { tip.hidden = true; });
+  // 30 秒内刚点过下载、页面又被重新加载：直接补弹
+  try {
+    const at = Number(sessionStorage.getItem(KEY) || 0);
+    sessionStorage.removeItem(KEY);
+    if (at && Date.now() - at < 30000) show();
+  } catch (e) { /* 读不到就当没点过 */ }
   // 从 GitHub 授权回来：/checkin/?starred=ok|fail
   const starred = new URLSearchParams(location.search).get('starred');
   if (starred) {
