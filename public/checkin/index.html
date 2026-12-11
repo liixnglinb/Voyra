@@ -145,6 +145,22 @@ h2{margin:8px 0 0;font-size:clamp(24px,3.2vw,32px);line-height:1.2;font-weight:7
 .foot-top p{margin:0}
 .foot-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 
+/* 下载后的点星引导：右下角小卡片，点一下去 GitHub 授权，授权后由 /checkin-star/callback 自动点星 */
+.star-tip{position:fixed;right:20px;bottom:20px;z-index:70;display:flex;align-items:stretch;max-width:min(380px,calc(100% - 32px));border:1px solid var(--line);border-radius:var(--r);background:var(--card);box-shadow:var(--shadow);animation:star-tip-in .32s cubic-bezier(.2,0,0,1) both}
+.star-tip[hidden]{display:none}
+.star-tip-main{display:flex;flex:1;min-width:0;align-items:center;gap:12px;padding:12px 4px 12px 14px}
+.star-tip-ico{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:12px;background:var(--accent-soft);color:var(--accent);transition:transform .2s ease}
+.star-tip-ico svg{width:22px;height:22px;fill:currentColor}
+.star-tip-main:hover .star-tip-ico{transform:scale(1.08)}
+.star-tip-text{display:flex;flex-direction:column;gap:1px;min-width:0}
+.star-tip-text b{font-size:14px;font-weight:600}
+.star-tip-text small{color:var(--ink-2);font-size:12.5px}
+.star-tip-close{flex:none;align-self:flex-start;width:32px;height:32px;margin:6px 6px 0 0;border:0;border-radius:var(--r-pill);background:none;color:var(--ink-3);font-size:18px;line-height:1;cursor:pointer}
+.star-tip-close:hover{background:var(--card-2);color:var(--ink)}
+@keyframes star-tip-in{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+/* 窄屏：通栏贴底（往上抬一点，别压住底部的轻提示） */
+@media (max-width:900px){.star-tip{left:16px;right:16px;bottom:76px;max-width:none}}
+
 /* 轻提示（download-pages.js 用） */
 .dp-toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:60;padding:10px 16px;border-radius:var(--r-pill);background:var(--card);border:1px solid var(--line);color:var(--ink);font-size:13px;box-shadow:var(--shadow)}
 .dp-toast[hidden]{display:none}
@@ -254,4 +270,39 @@ h2{margin:8px 0 0;font-size:clamp(24px,3.2vw,32px);line-height:1.2;font-weight:7
 </div></footer>
 <div class="dp-toast" role="status" aria-live="polite" hidden></div>
 <script type="application/json" id="download-config">{"id":"checkin","name":"学习通自动签到助手","repo":"liixnglinb/Superstar-checkin","version":"3.21.11","endpoints":["https://api.github.com/repos/liixnglinb/Superstar-checkin/releases/latest"],"assets":[{"kind":"setup","label":"Windows 安装版","note":"日常使用推荐 · 安装后从桌面打开","file":"SuperstarCheckin-Setup.exe","pattern":"SuperstarCheckin.*\\.exe$","size":111392443,"url":"https://github.com/liixnglinb/Superstar-checkin/releases/latest/download/SuperstarCheckin-Setup.exe"},{"kind":"apk","label":"Android 安装包","note":"手机独立运行 · 位置签到自动完成，二维码签到扫码","file":"SuperstarCheckin-stable-android.apk","pattern":"^SuperstarCheckin-stable-android\\.apk$","size":3128243,"url":"https://github.com/liixnglinb/Superstar-checkin/releases/latest/download/SuperstarCheckin-stable-android.apk"}],"autoSource":false,"probeBytes":2097152}</script>
+<div class="star-tip" id="starTip" hidden>
+  <a class="star-tip-main" href="/checkin-star/login" aria-label="去 GitHub 点星（会先跳到 GitHub 授权）">
+    <span class="star-tip-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4 6.2 20.5l1.1-6.5L2.6 9.4l6.5-.9z"/></svg></span>
+    <span class="star-tip-text"><b>如果这个软件帮助到了你</b><small>去 GitHub 点个 Star，支持一下作者</small></span>
+  </a>
+  <button class="star-tip-close" type="button" id="starTipClose" aria-label="关闭">×</button>
+</div>
+<script>
+(() => {
+  const tip = document.getElementById('starTip');
+  const toastEl = document.querySelector('.dp-toast');
+  let shown = false;
+  const toast = (msg) => {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.hidden = false;
+    setTimeout(() => { toastEl.hidden = true; }, 4200);
+  };
+  // 点下载按钮：文件照常开始下载，晚一点把点星引导弹出来（每次进页面只弹一次）
+  document.querySelectorAll('[data-download-kind]').forEach((a) => {
+    a.addEventListener('click', () => {
+      if (shown) return;
+      shown = true;
+      setTimeout(() => { tip.hidden = false; }, 700);
+    });
+  });
+  document.getElementById('starTipClose').addEventListener('click', () => { tip.hidden = true; });
+  // 从 GitHub 授权回来：/checkin/?starred=ok|fail
+  const starred = new URLSearchParams(location.search).get('starred');
+  if (starred) {
+    history.replaceState(null, '', location.pathname + location.hash);
+    toast(starred === 'ok' ? '已为你点星，谢谢支持 ⭐' : '自动点星没成功，可以打开仓库页手动点一下');
+  }
+})();
+</script>
 </body></html>
