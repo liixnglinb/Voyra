@@ -4,6 +4,8 @@
 
 ## 交付文件
 
+- [首屏缩略图](../src/assets/home/) 使用原图等比例缩小，经典人物缩略图按原有图层顺序合成。每张小于 4 KiB，构建时由 Vite 内联。在完整图加载前显示，弱网下不会露出未拼齐的人物图层。
+
 - [横版日景](../public/hero/coast-day.webp) 和 [横版夜景](../public/hero/coast-night.webp)
 - [竖版日景](../public/hero/coast-day-mobile.webp) 和 [竖版夜景](../public/hero/coast-night-mobile.webp)
 - [透明封面](../public/hero/objects/) 每张 512 × 512，文件名与卡片 ID 相同。第一组为 api、timetable、voyraai-mall、health，第二组为 shiwei、mathmodel、editorial、checkin。顺序为左上、右上、左下、右下。

@@ -27,7 +27,7 @@ export function chooseStyle(style) {
   homeStyle = apply({ style, manual: true });
 }
 
-export const classicLayers = [
+const classicLayers = [
   '/hero/voyra-person-skin-v3.webp',
   '/hero/voyra-person-body-v2.webp',
   '/hero/voyra-person-hair-v2.webp',

@@ -13,7 +13,7 @@ import { PELICAN_MODEL_COUNT } from '../data/pelican-models';
 import useCardEffects from '../hooks/useCardEffects';
 import { ProductCard, SHOWCASE_GROUPS, CARD_BY_ID } from '../components/ShowcaseCards';
 import { toHashUrl } from '../lib/hash-url';
-import { classicLayers as HERO_LAYERS } from '../lib/home-style';
+import classicPreview from '../assets/home/classic.webp';
 import cards from '../styles/dashboard-cards.css?inline';
 import scenes from '../styles/stage-scenes.css?inline';
 import shots from '../styles/product-shots.css?inline';
@@ -62,30 +62,6 @@ const MATHMODEL_SKILL = {
 };
 /* 十阶段：既是右侧演示面板的流程节点，也是这张卡的正文内容（桌面/手机一字不差） */
 const MATHMODEL_STEPS = ['题意', '假设', '变量', '建模', '求解', '检验', '评价', '图表', '论文', '提交'];
-
-function preloadHeroLayer(src) {
-  return new Promise((resolve) => {
-    const image = new Image();
-    let settled = false;
-    const finish = () => {
-      if (settled) return;
-      settled = true;
-      clearTimeout(timer);
-      resolve();
-    };
-    // 图片请求停滞时兜底：单张最多等 3 秒，不能让人物永远不出现
-    const timer = setTimeout(finish, 3000);
-    const done = () => {
-      // decode 仅用于首帧平滑，自身也可能挂起，限时 1.5 秒
-      const decoding = image.decode ? image.decode().catch(() => undefined) : Promise.resolve();
-      Promise.race([decoding, new Promise((resolve) => setTimeout(resolve, 1500))]).then(finish, finish);
-    };
-    image.addEventListener('load', done, { once: true });
-    image.addEventListener('error', finish, { once: true });
-    image.src = src;
-    if (image.complete) done();
-  });
-}
 
 /* 「关于我」的经历卡。2026-10 按用户「现在的范围内容不太合理」重做：
    旧的三条是 Voyra 个人站 / Cloudflare Pages / Bmob 云后端 —— 后两条是
@@ -1089,13 +1065,18 @@ export default function Dashboard({ stylePicker, restoreScroll = true }) {
     return () => io.disconnect();
   }, []);
 
+  // Keep the complete thumbnail until all four real layers are available.
+  // A fixed timeout can reveal fragments of the portrait on a slow connection.
   useEffect(() => {
-    let cancelled = false;
-    const show = () => { if (!cancelled) setPersonReady(true); };
-    Promise.all(HERO_LAYERS.map(preloadHeroLayer)).then(show);
-    // 保底：任何情况下（请求停滞/后台标签页等）人物最迟 3.5 秒出现，不依赖 rAF
-    const failsafe = setTimeout(show, 3500);
-    return () => { cancelled = true; clearTimeout(failsafe); };
+    const layers = [...rootRef.current.querySelectorAll('.vr-person-motion img')];
+    const check = () => {
+      if (layers.length && layers.every(img => img.complete && img.naturalWidth > 0)) {
+        setPersonReady(true);
+      }
+    };
+    layers.forEach(img => img.addEventListener('load', check));
+    check();
+    return () => layers.forEach(img => img.removeEventListener('load', check));
   }, []);
 
   useEffect(() => {
@@ -1314,8 +1295,12 @@ export default function Dashboard({ stylePicker, restoreScroll = true }) {
       .vr-home .vr-scroll-cue { margin-top: 24px; }
       .vr-home .vr-person-stage { position: relative; z-index: 1; align-self: end; width: 282px; height: 699px; min-height: 0; overflow: visible; }
       .vr-home .vr-person-stage::after { content: ""; position: absolute; right: -5%; bottom: 3%; width: 88%; height: 14px; border-radius: 50%; background: rgba(27,27,27,.11); filter: blur(9px); transform: rotate(-4deg); }
-      .vr-home .vr-person-frame { position: absolute; right: 0; bottom: 0; z-index: 1; width: 282px; opacity: 0; transform: translate3d(0, 18px, 0); transition: opacity .62s ease-out, transform .94s cubic-bezier(.16,1,.3,1); will-change: opacity, transform; }
-      .vr-home .vr-person-frame.is-ready { opacity: 1; transform: translate3d(0, 0, 0); }
+      .vr-home .vr-person-frame { position: absolute; right: 0; bottom: 0; z-index: 1; width: 282px; }
+      .vr-home .vr-person-frame:not(.is-ready) .vr-person-motion {
+        aspect-ratio: 480 / 1189;
+        background: var(--portrait-preview) center / contain no-repeat;
+      }
+      .vr-home .vr-person-frame:not(.is-ready) img { visibility: hidden; }
       .vr-home .vr-person-motion { position: relative; transform: translateY(0) rotate(1deg); transform-origin: 51% 94%; }
       .vr-home .vr-person-frame.is-ready .vr-person-motion { animation: vr-person-breathe 5.4s ease-in-out .72s infinite; }
       .vr-home .vr-hero-shell.is-out :is(.vr-person-motion, .vr-person-hair, .vr-scroll-cue) { animation-play-state: paused !important; }
@@ -1686,7 +1671,7 @@ export default function Dashboard({ stylePicker, restoreScroll = true }) {
     `}</style>
     <div className="vr-rail" aria-hidden="true"><div className="vr-rail-line" style={{ '--rail-y': `${Math.max(0, (progress / 100) * 86)}px` }} /><span>{String(progress).padStart(2, '0')}</span></div><span className="vr-progress-label">阅读进度 {progress}%</span>
     <header className="vr-top"><span className="vr-brand">VOYRA<sup>®</sup></span>{stylePicker}<a aria-label="GitHub" className="vr-github" href="https://github.com/liixnglinb" target="_blank" rel="noreferrer"><Github size={15} /><span>github.com/liixnglinb</span></a></header>
-    <main><section className="vr-hero-shell"><div className="vr-hero" data-roll><div className="vr-hero-copy"><h1><span>Voyra</span><span>makes</span><span className="vr-hero-outline">ideas</span><span>useful.</span></h1><div className="vr-hero-meta"><span className="vr-hero-badge">2026 EDITION</span><strong>帅帅你阿历</strong><span>PERSONAL TOOLS / AI / OPEN-SOURCE</span></div><div className="vr-scroll-cue"><ChevronDown size={16} /> 向下探索</div></div><div className="vr-person-stage" aria-hidden="true"><div className={`vr-person-frame${personReady ? ' is-ready' : ''}`}><div className="vr-person-motion"><img className="vr-person-skin" src="/hero/voyra-person-skin-v3.webp" alt="" decoding="async" /><img className="vr-person-body" src="/hero/voyra-person-body-v2.webp" alt="" decoding="async" /* 必须小写：React 18 不识别 fetchPriority，会整个丢掉该属性（19 才支持） */ fetchpriority="high" /><img className="vr-person-hair" src="/hero/voyra-person-hair-v2.webp" alt="" decoding="async" /><img className="vr-person-collar" src="/hero/voyra-person-collar-v2.webp" alt="" decoding="async" /></div></div></div></div></section><section className="vr-stage vr-tab-zone" data-active-work={activeTab} aria-label="内容分类"><TabReel activeTab={activeTab} /><HomeTabs activeTab={activeTab} onChange={changeTab} /><div className="vr-panels">{TABS.map(([id, label]) => <div className="vr-panel" ref={(node) => { panelRefs.current[id] = node; }} id={`panel-${id}`} role="tabpanel" aria-labelledby={`work-tab-${id}`} aria-label={label} aria-hidden={activeTab !== id} hidden={activeTab !== id} key={id}>{panels[id]}</div>)}</div></section></main>
+    <main><section className="vr-hero-shell"><div className="vr-hero" data-roll><div className="vr-hero-copy"><h1><span>Voyra</span><span>makes</span><span className="vr-hero-outline">ideas</span><span>useful.</span></h1><div className="vr-hero-meta"><span className="vr-hero-badge">2026 EDITION</span><strong>帅帅你阿历</strong><span>PERSONAL TOOLS / AI / OPEN-SOURCE</span></div><div className="vr-scroll-cue"><ChevronDown size={16} /> 向下探索</div></div><div className="vr-person-stage" aria-hidden="true" style={{ '--portrait-preview': 'url(' + classicPreview + ')' }}><div className={`vr-person-frame${personReady ? ' is-ready' : ''}`}><div className="vr-person-motion"><img className="vr-person-skin" src="/hero/voyra-person-skin-v3.webp" alt="" decoding="async" /><img className="vr-person-body" src="/hero/voyra-person-body-v2.webp" alt="" decoding="async" /* 必须小写：React 18 不识别 fetchPriority，会整个丢掉该属性（19 才支持） */ fetchpriority="high" /><img className="vr-person-hair" src="/hero/voyra-person-hair-v2.webp" alt="" decoding="async" /><img className="vr-person-collar" src="/hero/voyra-person-collar-v2.webp" alt="" decoding="async" /></div></div></div></div></section><section className="vr-stage vr-tab-zone" data-active-work={activeTab} aria-label="内容分类"><TabReel activeTab={activeTab} /><HomeTabs activeTab={activeTab} onChange={changeTab} /><div className="vr-panels">{TABS.map(([id, label]) => <div className="vr-panel" ref={(node) => { panelRefs.current[id] = node; }} id={`panel-${id}`} role="tabpanel" aria-labelledby={`work-tab-${id}`} aria-label={label} aria-hidden={activeTab !== id} hidden={activeTab !== id} key={id}>{panels[id]}</div>)}</div></section></main>
     <footer className="vr-footer" data-roll><span>© 2026 Voyra®</span><span style={{ marginLeft: 14, color: '#bbb' }}>Based on <a href="https://www.oiloil.org" target="_blank" rel="noopener noreferrer" style={{ color: 'inherit', textDecoration: 'underline', textDecorationColor: '#ddd', textUnderlineOffset: 3 }} onMouseOver={(e) => { e.currentTarget.style.color = '#666'; }} onMouseOut={(e) => { e.currentTarget.style.color = 'inherit'; }}>oiloil.org</a></span></footer>
   </div>;
 }

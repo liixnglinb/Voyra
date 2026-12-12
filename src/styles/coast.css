@@ -79,6 +79,7 @@
 }
 .vr-coast { opacity: 0; z-index: -2; transition: opacity .52s ease-out; }
 .vr-coast img { object-fit: cover; object-position: 50% 37%; }
+.vr-coast.vr-coast-preview { opacity: 1; z-index: -3; }
 .vr-coast.is-ready { opacity: 1; }
 .vr-hero-shell::after {
   content: "";

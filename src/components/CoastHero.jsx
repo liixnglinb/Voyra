@@ -1,5 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowDown, ArrowUpRight, Github, Moon, Sun } from 'lucide-react';
+import day from '../assets/home/coast-day.webp';
+import nightSky from '../assets/home/coast-night.webp';
+import dayMobile from '../assets/home/coast-day-mobile.webp';
+import nightMobile from '../assets/home/coast-night-mobile.webp';
 
 export function VoyraMark() {
   return <svg className="vr-mark" aria-hidden="true" width="40" height="34" viewBox="0 0 44 36" fill="currentColor">
@@ -90,8 +94,12 @@ export default function CoastHero({ stylePicker, night, onTheme, onExplore, onHo
   const scene = night ? 'night' : 'day';
   const themeLabel = night ? '切换到日景' : '切换到夜景';
   return <section className="vr-hero-shell" aria-label="Voyra">
+    <picture className="vr-coast vr-coast-preview" aria-hidden="true">
+      <source media="(max-width: 640px)" srcSet={night ? nightMobile : dayMobile} />
+      <img src={night ? nightSky : day} alt="" draggable="false" />
+    </picture>
     {['day', 'night'].map(name => (name === scene || ready[name]) &&
-      <Panorama key={name} scene={name} active={ready[name] && (name === scene || !ready[scene])}
+      <Panorama key={name} scene={name} active={ready[name] && name === scene}
         onReady={() => setReady(prev => ({ ...prev, [name]: true }))} />
     )}
     <div className="vr-hero-inner vr-container">

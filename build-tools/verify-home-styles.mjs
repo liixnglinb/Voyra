@@ -50,6 +50,20 @@ try {
       await button(first).click()
       await check(first)
     }
+    if (width === 390) {
+      // With the remote hero files unavailable, the small bundled pictures stay visible.
+      await page.route('**/hero/*.webp', r => r.abort())
+      await page.goto(base + '?low')
+      await page.locator('.vr-person-motion').waitFor()
+      assert.ok(await page.locator('.vr-person-motion').evaluate(el =>
+        getComputedStyle(el).backgroundImage.includes('data:image/webp') &&
+        [...el.querySelectorAll('img')].every(i => getComputedStyle(i).visibility === 'hidden')))
+      await page.getByRole('button', { name: '海岸' }).click()
+      await page.waitForFunction(() => {
+        const preview = document.querySelector('.vr-coast-preview img')
+        return preview?.currentSrc.startsWith('data:image/webp') && preview.naturalWidth > 0
+      })
+    }
     assert.deepEqual(errors, [])
     console.log(width + 'px passed both entries, switching, tab state and reload')
     await page.close()
