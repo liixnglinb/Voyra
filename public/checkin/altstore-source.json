@@ -1,0 +1,22 @@
+{
+  "name": "学习通签到助手",
+  "identifier": "com.liixnglinb.chaoxingcheckin",
+  "apps": [
+    {
+      "name": "学习通签到助手",
+      "bundleIdentifier": "com.liixnglinb.chaoxingcheckin",
+      "developerName": "liixnglinb",
+      "iconURL": "https://lxlrwxs.top/checkin/favicon.png",
+      "tintColor": "E8622A",
+      "category": "education",
+      "versions": [
+        {
+          "version": "3.21.16",
+          "date": "2026-12-12",
+          "downloadURL": "https://github.com/liixnglinb/Superstar-checkin/releases/download/v3.21.16/SuperstarCheckin-3.21.16-stable-ios.ipa",
+          "size": 1715878
+        }
+      ]
+    }
+  ]
+}
