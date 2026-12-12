@@ -80,6 +80,7 @@ code.inline{padding:1px 6px;border-radius:6px;background:var(--bg-soft);border:1
   </div>
 
   <h2>常见问题</h2>
+  <details open><summary>iOS 版是测试版吗？</summary><p>是。iOS 版目前是测试版，功能是否可用尚未在真机上完整验证，可能有部分功能不可用；它同时是未签名 IPA，需要你用自己的 Apple ID 自签安装。</p></details>
   <details open><summary>为什么不能像安卓那样直接装？</summary><p>安卓允许安装 APK（未知来源），iOS 只允许装经过签名的 App。苹果没有「任意 App 直接安装」的通道，所以必须签名一次。</p></details>
   <details><summary>为什么 App 不能自己续签？</summary><p>续签的本质是用你的 Apple ID 重新签一次，这一步只能由签名工具（或持有你 Apple ID 的服务器）完成，App 自己没有这个权限。所以续签在 AltStore / SideStore 里自动完成，App 里只做提醒。</p></details>
   <details><summary>7 天到期怎么办？续签失败怎么手动刷新？</summary><p>签名工具会在到期前自动刷新（AltStore 需要电脑上的 AltServer 在线且手机同 Wi‑Fi；SideStore 可后台刷新）。如果没刷上、App 打不开或提示「无法验证应用」，打开签名工具点「刷新 / Refresh」即可，不用重装。</p></details>
