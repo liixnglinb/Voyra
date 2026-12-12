@@ -11,6 +11,12 @@
       "category": "education",
       "versions": [
         {
+          "version": "3.21.17",
+          "date": "2026-12-12",
+          "downloadURL": "https://github.com/liixnglinb/Superstar-checkin/releases/download/v3.21.17/SuperstarCheckin-3.21.17-stable-ios.ipa",
+          "size": 1716781
+        },
+        {
           "version": "3.21.16",
           "date": "2026-12-12",
           "downloadURL": "https://github.com/liixnglinb/Superstar-checkin/releases/download/v3.21.16/SuperstarCheckin-3.21.16-stable-ios.ipa",
