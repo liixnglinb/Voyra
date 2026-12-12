@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>学习通自动签到助手 · 签到这件小事，少一点操心。 — Voyra</title>
-<meta name="description" content="后台监听课程活动，集中处理普通、位置与二维码签到。Windows 与 Android 两个独立客户端，运行状态、课程和历史记录放在一起，不用来回切换查看。"><link rel="icon" href="/checkin/favicon.png">
+<meta name="description" content="装在手机上后台监听课程活动：位置签到自动完成，二维码签到用手机扫码。Android 独立运行，不需要电脑。"><link rel="icon" href="/checkin/favicon.png">
 <script defer src="/design-system/download-pages.js?v=20261022"></script>
 <style>
 :root{
@@ -183,17 +183,16 @@ h2{margin:8px 0 0;font-size:clamp(24px,3.2vw,32px);line-height:1.2;font-weight:7
   <div>
     <div class="eyebrow"><i></i>SUPERSTAR CHECK-IN<span>BY VOYRA</span></div>
     <h1>签到这件小事，<br><em>少一点操心。</em></h1>
-    <p class="lead">后台监听课程活动，集中处理普通、位置与二维码签到。Windows 装在电脑上，Android 装在手机上，各自独立运行；运行状态、课程和历史记录放在一起，不用来回切换查看。</p>
+    <p class="lead">装在手机上后台监听课程活动：位置签到自动完成，二维码签到用手机扫码；普通、拍照与手势签到不代签，留给你自己在学习通里完成。Android 独立运行，不需要电脑。</p>
     <div class="hero-actions">
-      <a class="btn btn-accent" href="https://gh-proxy.com/https://github.com/liixnglinb/Superstar-checkin/releases/latest/download/SuperstarCheckin-Setup.exe" data-download-kind="setup"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4"/></svg>下载 Windows 安装版</a>
-      <a class="btn" href="https://github.com/liixnglinb/Superstar-checkin/releases/latest/download/SuperstarCheckin-stable-android.apk" data-download-kind="apk"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2h10v20H7zM10 18h4"/></svg>下载 Android 版</a>
+      <a class="btn btn-accent" href="https://github.com/liixnglinb/Superstar-checkin/releases/latest/download/SuperstarCheckin-stable-android.apk" data-download-kind="apk"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2h10v20H7zM10 18h4"/></svg>下载 Android 版</a>
       <a class="link" href="#features">先看看功能 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
     </div>
-    <p class="release-line"><b data-version>v3.21.15</b><span>Windows 10 / 11 · 64 位</span><span>Android 8.0 及以上</span></p>
+    <p class="release-line"><b data-version>v3.21.15</b><span>Android 8.0 及以上</span></p>
     <div class="promises">
       <span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>后台监听</span>
       <span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>三种签到方式</span>
-      <span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Windows + Android 双平台</span>
+      <span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>手机独立运行</span>
     </div>
   </div>
   <div class="panel" aria-label="软件界面示意">
@@ -214,38 +213,31 @@ h2{margin:8px 0 0;font-size:clamp(24px,3.2vw,32px);line-height:1.2;font-weight:7
 <section class="section" id="features"><div class="wrap">
   <div class="section-head"><div><span class="kicker">DESIGNED FOR THE EVERYDAY</span><h2>把零散的签到，变成清楚的日常。</h2></div><p>让该看见的信息清楚一点，<br>让每天的操作轻一点。</p></div>
   <div class="cards">
-    <article class="card"><div class="card-top"><span class="card-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9M12 7a5 5 0 1 0 5 5M12 12l8-8"/></svg></span><span class="card-no">01</span></div><h3>后台有在工作，看得见</h3><p>Windows 常驻系统托盘，Android 以前台服务常驻通知；实时通道与轮询配合监听。账号状态、课程监听和处理结果都有明确反馈。</p></article>
-    <article class="card"><div class="card-top"><span class="card-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5M7 12h10"/></svg></span><span class="card-no">02</span></div><h3>不同签到，集中处理</h3><p>普通、位置与二维码签到分别处理。Windows 端把二维码图片拖进来识别，Android 端直接扫码；需要人工操作时会提醒。</p></article>
-    <article class="card"><div class="card-top"><span class="card-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2h10v20H7zM10 18h4"/></svg></span><span class="card-no">03</span></div><h3>两个平台，各自独立</h3><p>Windows 装在电脑上，Android 装在手机上，都是独立运行的客户端。电脑上的控制台也可以用手机浏览器连接查看。</p></article>
+    <article class="card"><div class="card-top"><span class="card-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9M12 7a5 5 0 1 0 5 5M12 12l8-8"/></svg></span><span class="card-no">01</span></div><h3>后台有在工作，看得见</h3><p>Android 以后台常驻通知 + IM 实时推送监听，老师一发布签到手机就收到。账号状态、课程监听和处理结果都有明确反馈。</p></article>
+    <article class="card"><div class="card-top"><span class="card-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5M7 12h10"/></svg></span><span class="card-no">02</span></div><h3>不同签到，集中处理</h3><p>位置签到自动完成，二维码签到用手机扫码或从相册选图；普通、拍照与手势签到不代签，需要你自己在学习通里完成。</p></article>
+    <article class="card"><div class="card-top"><span class="card-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2h10v20H7zM10 18h4"/></svg></span><span class="card-no">03</span></div><h3>手机独立运行</h3><p>装在手机上自己监听，不需要电脑；每门课在地图上选一次签到位置，扫码签到可以只签指定账号。</p></article>
   </div>
 </div></section>
 
 <section class="section" id="start"><div class="wrap">
   <div class="section-head"><div><span class="kicker">A SIMPLE START</span><h2>三步，进入日常。</h2></div><p>先把第一次使用理顺，<br>接下来交给自己的节奏。<br><a class="link" href="/checkin/intro.html">查看完整使用介绍 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></p></div>
   <div class="steps">
-    <div class="step"><span>01</span><div><h3>安装并登录</h3><p>Windows 装客户端，Android 装 APK（系统会提示允许安装未知应用），登录学习通账号。</p></div></div>
-    <div class="step"><span>02</span><div><h3>选择课程</h3><p>检查课程列表，开启需要监听的课程；Android 端可以给每门课设好预设位置。</p></div></div>
+    <div class="step"><span>01</span><div><h3>安装并登录</h3><p>Android 装 APK（系统会提示允许安装未知应用），登录学习通账号。</p></div></div>
+    <div class="step"><span>02</span><div><h3>选择课程</h3><p>检查课程列表，开启需要监听的课程；给每门课设好预设位置。</p></div></div>
     <div class="step"><span>03</span><div><h3>确认监听状态</h3><p>保持联网运行，按提示处理需要人工完成的事项（如二维码签到）。</p></div></div>
   </div>
 </div></section>
 
 <section class="section" id="download"><div class="wrap download">
-  <div class="dl-intro"><span class="kicker">MAKE IT YOURS</span><img src="/checkin/favicon.png" width="52" height="52" alt=""><h2>准备好，少操一份心。</h2><p>Windows 10 / 11（64 位），最低 4 GB 内存，推荐 8 GB；Android 8.0 及以上，安装时需要允许「安装未知应用」。运行监听时需要稳定网络。</p><div class="dl-meta"><span class="ver" data-version>v3.21.15</span><span data-release-state>正在读取发布信息</span></div><p style="margin-top:16px"><a class="link" href="https://github.com/liixnglinb/Superstar-checkin/releases" target="_blank" rel="noopener noreferrer">查看更新记录 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></p></div>
+  <div class="dl-intro"><span class="kicker">MAKE IT YOURS</span><img src="/checkin/favicon.png" width="52" height="52" alt=""><h2>准备好，少操一份心。</h2><p>Android 8.0 及以上，安装时需要允许「安装未知应用」。运行监听时需要稳定网络，并允许应用后台运行。</p><div class="dl-meta"><span class="ver" data-version>v3.21.15</span><span data-release-state>正在读取发布信息</span></div><p style="margin-top:16px"><a class="link" href="https://github.com/liixnglinb/Superstar-checkin/releases" target="_blank" rel="noopener noreferrer">查看更新记录 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></p></div>
   <div class="dl-main">
     <div class="src-head"><span>下载线路</span><span data-source-status aria-live="polite">国内镜像</span></div>
     <div class="srcs" role="group" aria-label="选择下载线路"><button type="button" data-source="mirror" aria-pressed="true">国内镜像</button><button type="button" data-source="backup" aria-pressed="false">备用镜像</button><button type="button" data-source="direct" aria-pressed="false">官方直连</button></div>
     <article class="opt">
-      <div class="opt-head"><h3>Windows 安装版</h3><span>推荐</span></div>
-      <p>日常使用推荐 · 安装后从桌面打开</p>
-      <div class="file-meta"><span data-size="setup">106 MB</span><span>EXE</span></div>
-      <a class="btn btn-accent" data-download-kind="setup" href="https://gh-proxy.com/https://github.com/liixnglinb/Superstar-checkin/releases/latest/download/SuperstarCheckin-Setup.exe"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4"/></svg>下载安装版</a>
-      <div class="opt-links"><button type="button" data-copy-kind="setup"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8h13v13H8zM16 8V3H3v13h5"/></svg>复制链接</button><a href="https://github.com/liixnglinb/Superstar-checkin/releases/latest/download/SuperstarCheckin-Setup.exe" data-download-kind="setup" data-fixed-source="direct">GitHub 直连 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div>
-    </article>
-    <article class="opt">
       <div class="opt-head"><h3>Android 安装包</h3><span>手机独立运行</span></div>
       <p>装在手机上自己监听 · 位置签到自动完成，二维码签到用手机扫码</p>
       <div class="file-meta"><span data-size="apk">3.0 MB</span><span>APK</span></div>
-      <a class="btn" data-download-kind="apk" href="https://github.com/liixnglinb/Superstar-checkin/releases/latest/download/SuperstarCheckin-stable-android.apk"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4"/></svg>下载 APK</a>
+      <a class="btn btn-accent" data-download-kind="apk" href="https://github.com/liixnglinb/Superstar-checkin/releases/latest/download/SuperstarCheckin-stable-android.apk"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4"/></svg>下载 APK</a>
       <div class="opt-links"><button type="button" data-copy-kind="apk"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8h13v13H8zM16 8V3H3v13h5"/></svg>复制链接</button><a href="https://github.com/liixnglinb/Superstar-checkin/releases/latest/download/SuperstarCheckin-stable-android.apk" data-download-kind="apk" data-fixed-source="direct">GitHub 直连 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div>
     </article>
     <div class="dp-checksum" hidden><span>SHA-256</span><code data-sha></code><button type="button" data-copy-sha>复制校验值</button></div>
@@ -256,9 +248,9 @@ h2{margin:8px 0 0;font-size:clamp(24px,3.2vw,32px);line-height:1.2;font-weight:7
 <section class="section" id="faq"><div class="wrap faq">
   <div><span class="kicker">GOOD TO KNOW</span><h2>开始之前，<br>你可能还想知道。</h2><p style="margin-top:14px"><a class="link" href="https://github.com/liixnglinb/Superstar-checkin/issues" target="_blank" rel="noopener noreferrer">还有问题？去 GitHub 反馈 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></p></div>
   <div>
-    <details><summary>有独立的手机版吗？<span aria-hidden="true">+</span></summary><p>有。下载区提供 Android 安装包（APK），是独立运行的 App：装在手机上自己监听签到，位置签到自动完成，二维码签到用手机扫码。Windows 版仍然是电脑端，它的控制台也可以用手机浏览器连接查看，但引擎跑在电脑上。</p></details>
-    <details><summary>二维码签到需要做什么？<span aria-hidden="true">+</span></summary><p>Windows 端把有效的签到二维码图片拖入客户端识别；Android 端在软件里点「扫码签到」对准屏幕。二维码刷新后需要用新的，具体结果取决于活动状态与有效期。</p></details>
-    <details><summary>需要一直开着电脑吗？<span aria-hidden="true">+</span></summary><p>Windows 版需要：后台监听依赖正在运行的电脑和网络连接，关闭电脑、退出客户端或账号失效都会影响监听。Android 版装在手机上，不需要电脑，手机保持联网并允许后台运行即可。</p></details>
+    <details><summary>有独立的手机版吗？<span aria-hidden="true">+</span></summary><p>有。下载区提供 Android 安装包（APK），是独立运行的 App：装在手机上自己监听签到，位置签到自动完成，二维码签到用手机扫码。Windows 版已停止发布，历史版本仍可在 GitHub Releases 里下载。</p></details>
+    <details><summary>二维码签到需要做什么？<span aria-hidden="true">+</span></summary><p>在软件里点「扫码签到」对准屏幕，或从相册选图，识别后确认签到。二维码刷新后需要用新的，具体结果取决于活动状态与有效期。</p></details>
+    <details><summary>需要一直开着吗？<span aria-hidden="true">+</span></summary><p>App 需要保持运行：手机联网并允许后台运行（关闭电池优化）即可；退出 App 或账号失效都会影响监听。</p></details>
     <details><summary>使用前需要了解什么？<span aria-hidden="true">+</span></summary><p>本工具用于个人学习和自动化技术研究，与学习通官方无关联。请遵守所在学校的考勤要求，不用于作弊或代签。</p></details>
   </div>
 </div></section>
@@ -269,7 +261,7 @@ h2{margin:8px 0 0;font-size:clamp(24px,3.2vw,32px);line-height:1.2;font-weight:7
   <div class="foot-bottom"><span>© 2026 Voyra · 独立开发的小工具</span><a href="https://github.com/liixnglinb/Superstar-checkin" target="_blank" rel="noopener noreferrer">liixnglinb/Superstar-checkin ↗</a></div>
 </div></footer>
 <div class="dp-toast" role="status" aria-live="polite" hidden></div>
-<script type="application/json" id="download-config">{"id":"checkin","name":"学习通自动签到助手","repo":"liixnglinb/Superstar-checkin","version":"3.21.15","endpoints":["https://api.github.com/repos/liixnglinb/Superstar-checkin/releases/latest"],"assets":[{"kind":"setup","label":"Windows 安装版","note":"日常使用推荐 · 安装后从桌面打开","file":"SuperstarCheckin-Setup.exe","pattern":"SuperstarCheckin.*\\.exe$","size":111392387,"url":"https://github.com/liixnglinb/Superstar-checkin/releases/latest/download/SuperstarCheckin-Setup.exe"},{"kind":"apk","label":"Android 安装包","note":"手机独立运行 · 位置签到自动完成，二维码签到扫码","file":"SuperstarCheckin-stable-android.apk","pattern":"^SuperstarCheckin-stable-android\\.apk$","size":3129825,"url":"https://github.com/liixnglinb/Superstar-checkin/releases/latest/download/SuperstarCheckin-stable-android.apk"}],"autoSource":false,"probeBytes":2097152}</script>
+<script type="application/json" id="download-config">{"id":"checkin","name":"学习通自动签到助手","repo":"liixnglinb/Superstar-checkin","version":"3.21.15","endpoints":["https://api.github.com/repos/liixnglinb/Superstar-checkin/releases/latest"],"assets":[{"kind":"apk","label":"Android 安装包","note":"手机独立运行 · 位置签到自动完成，二维码签到扫码","file":"SuperstarCheckin-stable-android.apk","pattern":"^SuperstarCheckin-stable-android\\.apk$","size":3129825,"url":"https://github.com/liixnglinb/Superstar-checkin/releases/latest/download/SuperstarCheckin-stable-android.apk"}],"autoSource":false,"probeBytes":2097152}</script>
 <div class="star-tip" id="starTip" hidden>
   <a class="star-tip-main" href="/checkin-star/login" aria-label="去 GitHub 点星（会先跳到 GitHub 授权）">
     <span class="star-tip-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4 6.2 20.5l1.1-6.5L2.6 9.4l6.5-.9z"/></svg></span>
