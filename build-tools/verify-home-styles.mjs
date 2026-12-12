@@ -1,0 +1,60 @@
+// Run after npm run build. Test both sides of the random choice without relying on chance.
+import assert from 'node:assert/strict'
+import { chromium } from 'playwright-core'
+import { preview } from 'vite'
+
+const server = await preview({ preview: { host: '127.0.0.1', port: 0 } })
+const base = 'http://127.0.0.1:' + server.httpServer.address().port + '/'
+let browser
+try {
+  browser = await chromium.launch({ channel: process.env.CHROME_CHANNEL || 'chrome' })
+  for (const width of [320, 390, 768, 1440]) {
+    const mobile = width < 640
+    const page = await browser.newPage({
+      viewport: { width, height: 880 }, isMobile: mobile, hasTouch: mobile,
+      serviceWorkers: 'block', reducedMotion: 'reduce',
+    })
+    const errors = []
+    page.on('pageerror', err => errors.push(err.message))
+    await page.route('**/*', route => {
+      const r = route.request()
+      return r.url().startsWith(base) && r.method() === 'GET' ? route.continue() : route.abort()
+    })
+    // Test only on our ephemeral local server. Reload gets the same draw, so a
+    // manual switch to the other theme must survive it via session state.
+    await page.addInitScript(() => {
+      Math.random = () => location.search === '?low' ? 0.1 : 0.9
+    })
+    for (const [query, first, other] of [['low', '经典', '海岸'], ['high', '海岸', '经典']]) {
+      await page.goto(base + '?' + query + '#/?tab=skills')
+      const picker = page.getByRole('group', { name: '首页风格' })
+      const button = name => picker.getByRole('button', { name })
+      async function check(name) {
+        await page.locator(name === '经典' ? '.vr-person-frame.is-ready' : '.vr-coast.is-ready').waitFor()
+        assert.equal(await button(name).getAttribute('aria-pressed'), 'true')
+        assert.equal(await page.locator('.vr-tab.is-active').getAttribute('id'), 'work-tab-skills')
+        const bounds = await page.evaluate(() => {
+          const rect = s => document.querySelector(s).getBoundingClientRect()
+          const { left, right } = rect('.home-switch')
+          return left >= rect('.vr-brand').right && right <= rect('.vr-actions,.vr-github').left &&
+            Math.abs(left + right - innerWidth) <= 2
+        })
+        assert.ok(bounds, name + ' header at ' + width)
+      }
+      await check(first)
+      await button(other).focus()
+      await page.keyboard.press('Enter')
+      await check(other)
+      await page.reload()
+      await check(other)
+      await button(first).click()
+      await check(first)
+    }
+    assert.deepEqual(errors, [])
+    console.log(width + 'px passed both entries, switching, tab state and reload')
+    await page.close()
+  }
+} finally {
+  await browser?.close()
+  server.httpServer.close()
+}

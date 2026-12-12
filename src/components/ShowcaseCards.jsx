@@ -107,10 +107,9 @@ function illustrationVars(theme) {
 /**
  * 单张产品卡。
  * @param {object} card      showcase-cards.js 里的一条数据
- * @param {boolean} isMobile 移动端：描述换成短文案（沿用既有约定）
- * @param {string} shortDesc 移动端短文案
+ * @param {boolean} gallery 插画视图使用封面，列表视图展示产品操作动画
  */
-export function ProductCard({ card, isMobile = false, shortDesc }) {
+export function ProductCard({ card, isMobile = false, shortDesc, coast = false, gallery = false }) {
   const Icon = resolveIcon(card.Icon, card.family);
   const Stage = STAGES[card.stage?.kind];
   const linkProps = card.external ? { target: '_blank', rel: 'noopener noreferrer' } : {};
@@ -119,17 +118,18 @@ export function ProductCard({ card, isMobile = false, shortDesc }) {
     : card.staticPage
       ? card.href
       : toHashUrl(card.href);
-  const desc = (isMobile && shortDesc) || card.desc;
+  const desc = (gallery && card.summary) || (isMobile && shortDesc) || card.desc;
   const seq = /^\d{1,2}$/.test(card.seq ?? '') ? card.seq : null;
   const layout = card.layout || 'copy';
   const tone = TONES[card.tone] ? card.tone : TONE_FALLBACK;
   const illustration = CARD_ILLUSTRATIONS[card.id];
+  const cover = gallery && card.cover;
 
   return (
     <a
       href={href}
       {...linkProps}
-      className={`sc-card st-${card.family} tone-${tone} layout-${layout}${illustration ? ' sc-illustrated' : ''}`}
+      className={`sc-card st-${card.family} tone-${tone} layout-${layout}${cover ? ' sc-cover' : illustration ? ' sc-illustrated' : ''}`}
       data-voyra-card
       data-card-id={card.id}
       data-tone={tone}
@@ -141,16 +141,16 @@ export function ProductCard({ card, isMobile = false, shortDesc }) {
         <div className="sc-copy">
           {card.no ? (
             <div className="sc-eyebrow" aria-hidden="true">
-              <i className="sc-eyebrow-dot" />
-              <span>{card.no}</span>
+              {coast ? seq && <span className="sc-number">{seq}</span> : <i className="sc-eyebrow-dot" />}
+              <span>{coast ? card.no.split('/').at(-1).trim() : card.no}</span>
             </div>
           ) : null}
           <div className="sc-title-row">
-            <span className={`sc-brand${card.logo ? ' has-logo' : ''}`} aria-hidden="true">
+            {!cover && <span className={`sc-brand${card.logo ? ' has-logo' : ''}`} aria-hidden="true">
               {card.logo
                 ? <img src={card.logo} alt="" width="40" height="40" loading="lazy" decoding="async" />
                 : <Icon size={20} strokeWidth={1.9} />}
-            </span>
+            </span>}
             <h3 className="sc-title">{card.name}</h3>
           </div>
           <p className="sc-desc" title={card.desc}>{desc}</p>
@@ -162,13 +162,15 @@ export function ProductCard({ card, isMobile = false, shortDesc }) {
         </div>
 
         <div className="sc-stage" aria-hidden="true">
-          {illustration ? <>
+          {cover ? (
+            <img src={card.cover} alt="" width="512" height="512" loading="lazy" decoding="async" />
+          ) : illustration ? <>
             <span className="sc-art-label">{illustration.label}</span>
             <CardIllustration card={card} />
           </> : Stage ? <Stage card={card} stage={card.stage} /> : null}
         </div>
       </div>
-      {seq ? <span className="sc-seq" aria-hidden="true">{seq}</span> : null}
+      {!coast && seq ? <span className="sc-seq" aria-hidden="true">{seq}</span> : null}
     </a>
   );
 }

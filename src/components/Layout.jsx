@@ -1,5 +1,7 @@
 import React from 'react';
 import { useLocation } from 'react-router-dom';
+import { homeStyle } from '../lib/home-style';
+import coastWorkspace from '../styles/workspaces.css?inline';
 import {
   ArrowLeft, Lightbulb, BookOpen, Baby, CalendarRange, Bot, Dices, GitBranch, Sparkles, Film,
   ClipboardCheck,
@@ -59,6 +61,7 @@ function getMeta(pathname) {
 
 export default function Layout({ children }) {
   const { pathname } = useLocation();
+  const coast = homeStyle === 'coast';
   // '/' 精确匹配首页；其余子路径按前缀匹配，避免 '/' 误伤所有工具页
   const isFullscreen = FULLSCREEN_PATHS.some(
     (p) => p === '/' ? pathname === '/' : (pathname === p || pathname.startsWith(p + '/'))
@@ -98,25 +101,27 @@ export default function Layout({ children }) {
         {/* 页头：白卡片 */}
         {!isPromptWorkspace && meta && (() => {
           const { label, sub, Icon, accent } = meta;
+          const calendarArt = coast && isScheduleWorkspace;
           return (
             <header className="tool-head">
               <div className="tool-head-left">
                 <a className="tool-back" href="#/" aria-label="返回主页" title="返回主页"><ArrowLeft size={16} /></a>
-                <div className="tool-icon" style={{ color: accent, background: '#fff', border: `1px solid ${accent}33` }}>
-                  <Icon size={24} strokeWidth={1.8} />
+                <div className="tool-icon" style={coast ? { '--tool-accent': accent } : { color: accent, background: '#fff', border: `1px solid ${accent}33` }}>
+                  {calendarArt ? <img src="/hero/objects/timetable.webp" alt="" width="50" height="50" />
+                    : <Icon size={coast ? 22 : 24} strokeWidth={1.8} />}
                 </div>
                 <div className="tool-head-copy">
                   <h1 className="tool-title">{label}</h1>
-                  <p className="tool-sub">{sub}</p>
+                  <p className="tool-sub">{calendarArt ? '查看课程、日程与作业' : sub}</p>
                 </div>
               </div>
               <div className="tool-head-actions">
                 {/* 工具页可通过 portal 向页头注入操作区（如日程中心的视图切换） */}
                 <div id="tool-head-slot" />
-                <div className="tool-head-right">
+                {!coast && <div className="tool-head-right">
                   <span className="tool-dot" />
                   <span>数据服务可用</span>
-                </div>
+                </div>}
               </div>
             </header>
           );
@@ -613,6 +618,7 @@ export default function Layout({ children }) {
           }
         }
       `}</style>
+      {coast && <style>{coastWorkspace}</style>}
     </div>
   );
 }

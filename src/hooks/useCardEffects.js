@@ -144,14 +144,17 @@ export default function useCardEffects(rootRef, dependency) {
     };
 
     /* 卡片可见性：只有进入视口的卡才跑入场/舞台动画，
-       离开视口的暂停（IntersectionObserver，见 CSS 里的 animation-play-state）。 */
+       离开视口的暂停（IntersectionObserver，见 CSS 里的 animation-play-state）。
+       data-card-entered 只在首次相交时写入且不再移除 —— 插画入场只播一次，
+       卡片在视口边缘来回进出时不会反复重播。 */
     const observer =
       'IntersectionObserver' in window
         ? new IntersectionObserver(
             (entries) => {
-              entries.forEach(({ target, isIntersecting }) =>
-                target.toggleAttribute('data-card-visible', isIntersecting),
-              );
+              entries.forEach(({ target, isIntersecting }) => {
+                target.toggleAttribute('data-card-visible', isIntersecting);
+                if (isIntersecting) target.setAttribute('data-card-entered', '');
+              });
             },
             { root: null, rootMargin: '80px' },
           )
@@ -159,7 +162,10 @@ export default function useCardEffects(rootRef, dependency) {
 
     cards.forEach((card) => {
       card.setAttribute('data-card-visible', '');
-      observer?.observe(card);
+      if (observer) observer.observe(card);
+      /* 没有 IntersectionObserver 就没有入场触发点，直接标成已入场，
+         否则插画会停在「入场前不可见」的状态里。 */
+      else card.setAttribute('data-card-entered', '');
     });
 
     const onVisibility = () => root.toggleAttribute('data-page-hidden', document.hidden);

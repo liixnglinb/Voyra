@@ -1001,3 +1001,11 @@ svg.lucide, svg[class*=lucide] { stroke-width: 1.6; }
     transform: none !important;
   }
 }
+
+[data-voyra-style=coast] .vr-article-page {
+  color: #14233c;
+  background: linear-gradient(#ebf4ff, #fff 540px);
+  font-family: 'Voyra Sans', var(--font-sans);
+  user-select: text;
+}
+[data-voyra-style=coast] .vr-article-detail-cover-wrap { border-radius: 22px; }

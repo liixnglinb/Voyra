@@ -3,7 +3,7 @@
 // 只预缓存"首屏必需 + 每次构建都会换名"的文件：
 //   - index.html（含内联样式）
 //   - Vite 在 index.html 里引用的入口分包（index / vendor / lucide 及其 modulepreload）
-//   - 首页 Hero 分层图（4 张 webp）
+//   - 首页共用字标。各风格的插图和字体由 /hero/ 在实际访问时缓存。
 // 业务功能分包（ScheduleHub、PromptLibrary 等）按需运行时缓存，不占安装带宽。
 //
 // manifest 里的 version 由入口文件名派生：只要重新构建，名字就会变，
@@ -21,12 +21,7 @@ for (const m of html.matchAll(/(?:src|href)="(\.?\/assets\/[^"]+)"/g)) {
   refs.add(m[1].replace(/^\./, ''))
 }
 
-const heroImages = [
-  '/hero/voyra-person-skin-v3.webp',
-  '/hero/voyra-person-body-v2.webp',
-  '/hero/voyra-person-hair-v2.webp',
-  '/hero/voyra-person-collar-v2.webp',
-]
+const heroImages = ['/hero/voyra.svg']
 
 const files = ['/index.html', ...refs]
 for (const img of heroImages) {

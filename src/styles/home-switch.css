@@ -1,0 +1,77 @@
+/* A single centered control, independent of the widths of the logo and actions. */
+.vr-home .vr-top .home-switch {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 99px;
+  border: 1px solid #ffffff69;
+  background: #052e727a;
+  color: white;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  z-index: 2;
+}
+.vr-home .vr-top .home-switch button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 34px;
+  min-width: 78px;
+  padding: 0 13px;
+  border-radius: 99px;
+  background: transparent;
+  color: inherit;
+  font: 600 14px/1 'PingFang SC', 'Microsoft YaHei UI', sans-serif;
+  letter-spacing: .03em;
+  white-space: nowrap;
+  touch-action: manipulation;
+  transition: background-color .18s ease, color .18s ease;
+}
+.vr-home .vr-top .home-switch button[aria-pressed=true] {
+  color: #1049a8;
+  background: #fff;
+  box-shadow: 0 2px 6px #051e521f;
+}
+.vr-home.vr-classic .vr-top .home-switch {
+  border-color: #26221b20;
+  background: #f5f4eff2;
+  color: #615d55;
+}
+.vr-home.vr-classic .home-switch button[aria-pressed=true] {
+  background: #24231f;
+  color: #ffe394;
+}
+.vr-home .vr-top .home-switch button:focus-visible { outline-offset: 1px; }
+@media (hover:hover) {
+  .vr-home .vr-top .home-switch button[aria-pressed=false]:hover { background: #ffffff27; }
+  .vr-home.vr-classic .home-switch button[aria-pressed=false]:hover { background: #eae7dc; }
+}
+@media (min-width:641px) and (max-width:850px) {
+  .vr-home[data-scene] .vr-top .home-switch { margin-top: 18px; }
+}
+@media (max-width:720px) {
+  .vr-home.vr-classic header.vr-top { padding-top: 16px; padding-inline: 0; min-height: 58px; }
+  .vr-home.vr-classic .vr-github > span { display: none; }
+  .vr-home.vr-classic .vr-top .vr-github { height: 40px; width: 40px; justify-content: center; }
+  .vr-home.vr-classic .vr-top .vr-github svg { width: 21px; height: 21px; }
+}
+@media (max-width:510px) {
+  .vr-home .vr-top .home-switch { padding: 2px; }
+  .vr-home .vr-top .home-switch button { min-width: 49px; height: 33px; font-size: 13px; padding-inline: 8px; }
+  .vr-home .vr-top .home-switch svg { display: none; }
+  .vr-home .vr-top .vr-actions { gap: 0; margin-right: -10px; }
+  .vr-home .vr-top .vr-actions > * { width: clamp(32px,9.85vw,44px); min-width: 0 !important; }
+}
+@media (max-width:360px) {
+  .vr-home .vr-top .home-switch button { min-width: 43px; padding-inline: 6px; font-size: 12px; }
+  .vr-home .vr-top .vr-brand { font-size: 19px; }
+  .vr-home.vr-classic .vr-top .vr-brand { font-size: 11px; gap: 3px; }
+  .vr-home .vr-top .vr-brand .vr-mark { width: 23px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .vr-home .vr-top .home-switch button { transition: none; }
+}

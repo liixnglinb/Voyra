@@ -4,7 +4,7 @@ import Layout from './components/Layout'
 import ErrorBoundary from './components/ErrorBoundary'
 import AuthGate from './components/AuthGate'
 import RouteLoader from './components/RouteLoader'
-import Dashboard from './pages/Dashboard'
+import Dashboard from './pages/Home'
 import ArticleDetail from './pages/ArticleDetail'
 import { installIntentPrefetch, loadPromptLibrary } from './lib/route-prefetch'
 

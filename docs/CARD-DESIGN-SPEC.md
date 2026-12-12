@@ -1,8 +1,8 @@
 ---
-name: Voyra 展示卡设计规范 v2
+name: Voyra 展示卡设计规范 v6
 description: 首页「产品 / Skills / 应用」三区展示卡的完整设计与实现提示词。任何 AI 或人改动这套卡之前必须先读这份文件。
-version: 5.0
-date: 2026-10-22
+version: 6.0
+date: 2026-12-12
 sources:
   - component-taste.md（Gustavosilveira23/claude-design-skills）
   - vercel.com DESIGN.md（educlopez/design-bites）
@@ -11,7 +11,21 @@ sources:
   - reference site: oiloil.org（上一轮的比对基准）
 ---
 
-# Voyra 展示卡设计规范 v5 · 多彩产品橱窗
+# Voyra 展示卡设计规范 v6 · 经典与海岸双风格
+
+首页保留英文标题、人物和五个分区。经典版沿用黑白人物和动态卡片，海岸版提供日景与夜景。产品、Skills 和应用共用一份数据，可在插画卡片和动态演示列表之间切换。
+
+- `src/pages/Home.jsx` 在经典版 `Dashboard.jsx` 和海岸版 `CoastDashboard.jsx` 之间切换，选择器在两个页头正中间。新的独立访问等概率选择一个版本。手动选择仅在当前标签页保留，刷新和从工具页返回均保留，新的外部访问重新抽取。
+- `src/lib/home-style.js` 只给当前版本预加载首屏图，主题样式随对应首页挂载，避免相互影响。
+
+- `src/data/showcase-cards.js` 的 `SHOWCASE_GROUPS` 控制成员与顺序。目前展示 5 个产品、2 个 Skills 和 1 个应用。每个条目的 `cover` 与 `summary` 用于插画，完整说明和 `stage` 用于动态演示。两种视图共用链接、编号与操作文字。
+- `src/components/CoastHero.jsx` 用 `picture` 切换横竖构图。640px 以下含 640px 使用竖版，断点须和 `src/lib/home-style.js`、`src/styles/coast.css` 同步。日夜切换仅影响首页，海浪声由点击启动，页面隐藏即停止。
+- `src/styles/coast.css` 管理卡片、分区和响应式布局。大屏插画视图为两列，末尾单张可跨列，820px 及以下改为单列。动态列表沿用 `CardIllustrations.jsx`、`showcase-cards.css` 和 `useCardEffects.js`，动效响应系统减少动态效果设置。
+- 图片、字体、许可和生成提示词见 [海岸主题素材记录](voyra-coast-art.md)。修改后需检查日景和夜景、两种视图、五个分区、键盘导航与手机返回位置，尤其注意 320px 宽时最后一张卡片的排版。
+
+---
+
+# 历史记录 · Voyra 展示卡设计规范 v5 · 多彩产品橱窗
 
 > 当前方向以用户 2026-10-22 的选择「活泼多彩：每张卡有独立配色和插画感」为准。
 > 下方 v2–v4 内容保留作历史记录，其中「不可新增色相」、复刻 oiloil.org、
@@ -19,20 +33,21 @@ sources:
 
 ## 当前展示范围
 
-首页共 10 张卡片，成员、顺序、标题、说明和链接仍由 src/data/showcase-cards.js 管理。
+首页共 11 张卡片，成员、顺序、标题、说明和链接由 `src/data/showcase-cards.js` 管理。
 
 | 分组 | 卡片 | 专属画面 |
 |---|---|---|
-| 产品 | Voyra Relay API | 靛蓝网络立方体与模型节点 |
-| 产品 | 日程中心 | 杏橙周历与课程提醒 |
-| 产品 | VoyraAI 商城 | 薰衣草紫购物袋与订阅卡 |
+| 产品 | Voyra Relay API | 靛蓝网关与沿弧线换位的 Codex、Gemini 节点 |
+| 产品 | 日程中心 | 杏橙周历与同步轮换的课程提醒 |
+| 产品 | VoyraAI 商城 | 薰衣草紫购物袋与进出袋口的订阅卡 |
 | 产品 | 血压记录 | 玫红测量仪与心电线 |
+| 产品 | UniComp 竞赛日历 | 薄荷月历、报名节点与导历提示 |
+| 产品 | FORM 动作馆 | 陶橙动作插画与三步要领 |
+| 产品 | 拾味 SHIWEI | 浅绿餐盘与逐条出现的饮食记录 |
 | Skills | 数学建模 Skill | 薄荷绿建模笔记与几何体 |
+| Skills | Editorial 中译英 | 暖金双栏编辑稿 |
 | 应用 | 学习通自动签到助手 | 青柠绿签到板与指针 |
 | 应用 | 磁盘清理助手 | 奶油黄文件夹与清扫工具 |
-| 应用 | 账迹 BillTrace | 兰紫手机账本与收据 |
-| 应用 | Token Monitor | 天蓝用量曲线与缓存仪表 |
-| 应用 | AI 轨迹 | 陶粉工作日志与代码卡 |
 
 ## 实现约定
 
@@ -52,7 +67,7 @@ sources:
 - useCardEffects 以浏览器视口观察可见性，离屏与后台页面暂停；直接在实际首页原位替换卡片，旧总览链接跳回首页。
 - 保留键盘聚焦轮廓及强制颜色模式中的显式边框。正文、分类和 CTA 对所在底色的对比度均须 ≥ 4.5:1。
 
-## 本次验证
+## v5 初版验证
 
 - npm run build：通过。
 - npm run test:ui：10/10 通过。
