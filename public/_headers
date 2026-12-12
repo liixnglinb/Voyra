@@ -4,11 +4,7 @@
 # 该方式无法设置 frame-ancestors（meta 中该指令被忽略），也没有 HSTS，
 # 因此改为在此统一下发。index.html 中的 meta CSP 已同步移除，避免两处漂移。
 #
-# 关于 script-src：已移除 'unsafe-inline'，首屏 Hero 预加载的内联脚本外置为
-# public/hero-preload.js，因此无需再为内联脚本开绿灯。
-# 关于 style-src：仍保留 'unsafe-inline'。CSS 注入的危害远低于脚本注入，且本页
-# 有内联启动动画样式与 <noscript> 内的兜底样式；React 运行期通过 CSSOM 写的行内
-# 样式不受 CSP 约束。待这两处内联样式外置后可一并去掉。
+# 脚本从同源资源加载，构建时内联首屏样式。
 #
 # ⚠ 本条 CSP 的生效范围是 /*，包含 public/ 下 7 个"单文件自包含"的产品下载页。
 #   这些页面原本把 reveal、版本号拉取、镜像测速全写在页内 <script> 里，
@@ -41,18 +37,13 @@
 /cloud-data
   Cache-Control: no-store
 
-# Service Worker 本体与预缓存清单必须每次校验，否则新版本无法下发。
+# 旧访客通过原脚本地址退出 Service Worker，不再缓存入口页面。
 /sw.js
-  Cache-Control: no-cache
+  Cache-Control: no-store
   Service-Worker-Allowed: /
 
-/sw-manifest.json
-  Cache-Control: no-cache
-
-# HTML 壳交给边缘缓存 10 分钟（stale-while-revalidate 兜底一天）。
-# 大陆直连时 TTFB 的一半花在跨境回源上，命中边缘可直接省掉这一段。
 /
-  Cache-Control: public, max-age=0, s-maxage=600, stale-while-revalidate=86400
+  Cache-Control: no-store
 
 /index.html
-  Cache-Control: public, max-age=0, s-maxage=600, stale-while-revalidate=86400
+  Cache-Control: no-store

@@ -819,7 +819,7 @@ export const SHOWCASE_CARDS = [
 
 /** 按 Tab 分组，首页仅展示当前保留的卡片；历史下载地址继续兼容。 */
 export const SHOWCASE_GROUPS = {
-  products: ['api', 'timetable', 'voyraai-mall', 'health', 'shiwei'],
+  products: ['api', 'timetable', 'voyraai-mall', 'health'],
   skills: ['mathmodel', 'editorial'],
   apps: ['checkin'],
 };

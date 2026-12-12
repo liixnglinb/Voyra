@@ -8,11 +8,11 @@ const base = 'http://127.0.0.1:' + server.httpServer.address().port + '/'
 let browser
 try {
   browser = await chromium.launch({ channel: process.env.CHROME_CHANNEL || 'chrome' })
-  for (const width of [320, 390, 768, 1440]) {
+  for (const width of [320, 390, 768, 1440, 1895]) {
     const mobile = width < 640
     const page = await browser.newPage({
-      viewport: { width, height: 880 }, isMobile: mobile, hasTouch: mobile,
-      serviceWorkers: 'block', reducedMotion: 'reduce',
+      viewport: { width, height: width === 1895 ? 999 : 880 }, isMobile: mobile, hasTouch: mobile,
+      serviceWorkers: 'allow', reducedMotion: 'reduce',
     })
     const errors = []
     page.on('pageerror', err => errors.push(err.message))
@@ -50,6 +50,26 @@ try {
       await button(first).click()
       await check(first)
     }
+    // The two layouts and both coast views must expose the same four destinations.
+    await page.goto(base + '?low')
+    const products = ['api', 'timetable', 'voyraai-mall', 'health']
+    const visibleProducts = () => page.locator('#panel-products [data-card-id]').evaluateAll(cards => cards.map(c => c.dataset.cardId))
+    await page.waitForSelector('.vr-person-frame.is-ready')
+    assert.deepEqual(await visibleProducts(), products)
+    if (width === 1895) {
+      const [text, portrait, selector] = await Promise.all(
+        ['.vr-hero h1', '.vr-person-frame', '.home-switch'].map(s => page.locator(s).boundingBox()))
+      assert.ok(text.y > selector.y + selector.height + 35 && text.y < 210)
+      assert.ok(Math.abs(text.y - portrait.y) < 8 && portrait.y + portrait.height < 825)
+    }
+    await page.getByRole('button', { name: '海岸' }).click()
+    await page.waitForSelector('.vr-gallery')
+    assert.deepEqual(await visibleProducts(), products)
+    await page.getByRole('button', { name: '动态演示列表' }).click()
+    await page.waitForSelector('.vr-demo')
+    assert.deepEqual(await visibleProducts(), products)
+    assert.equal(await page.locator('.voyra-boot').count(), 0)
+    assert.equal(await page.evaluate(async () => (await navigator.serviceWorker.getRegistrations()).length), 0)
     if (width === 390) {
       // With the remote hero files unavailable, the small bundled pictures stay visible.
       await page.route('**/hero/*.webp', r => r.abort())

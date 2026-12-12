@@ -6,24 +6,11 @@
     <!-- CSP 与 HSTS 改由 public/_headers 下发（meta 方式无法设置 frame-ancestors） -->
     <link rel="icon" type="image/svg+xml" href="/hero/voyra.svg" />
     <title>Voyra · 帅帅你阿历的个人工具站</title>
-    <meta name="description" content="我是帅帅你阿历。这里收录了我做的日程中心、拾味、AI 工具、开源 Skills 和桌面应用。" />
-    <style>
-      .voyra-boot { position:fixed; inset:0; display:grid; place-content:center; gap:20px; justify-items:center; background:#f7fbff; }
-      .voyra-boot > img { width:52px; border-radius:14px; box-shadow:0 12px 28px #0c5dc524; }
-      .voyra-boot-bar { width:92px; height:3px; border-radius:99px; background:#dce8fa; overflow:hidden; }
-      .voyra-boot-bar i { display:block; width:48%; height:100%; background:#196add; animation:vb-sweep .85s ease-in-out alternate infinite; }
-      @keyframes vb-sweep { to { transform:translateX(110%); } }
-      @media (prefers-reduced-motion:reduce) { .voyra-boot-bar i { width:100%; animation:none; } }
-    </style>
+    <meta name="description" content="我是帅帅你阿历。这里收录了我做的日程中心、健康记录、AI 工具、开源 Skills 和桌面应用。" />
   </head>
   <body>
-    <div id="root">
-      <div class="voyra-boot" aria-hidden="true">
-        <img src="/hero/voyra.svg" alt="" width="52" height="52" />
-        <div class="voyra-boot-bar"><i></i></div>
-      </div>
-    </div>
-    <noscript><style>.voyra-boot { display: none; }</style></noscript>
+    <div id="root"></div>
+    <noscript>请启用 JavaScript 以访问 Voyra。</noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
