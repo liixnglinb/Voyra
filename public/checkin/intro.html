@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>软件介绍 · 学习通自动签到助手</title>
-<meta name="description" content="学习通自动签到助手详细功能介绍：三种签到类型、智能防风控、多账号管理、数据可视化、签到二次核对等全部功能详解。">
+<title>软件介绍 · 学习通签到助手</title>
+<meta name="description" content="学习通签到助手安卓版功能介绍：位置签到自动完成、二维码扫码签到、IM 实时推送、多账号、课程课表、地图选点、主题外观与应用内更新。">
 <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/liixnglinb/Superstar-checkin/main/assets/app-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -202,11 +202,11 @@ img{display:block;max-width:100%}
     </div>
     <div class="nav-links">
       <a href="#checkin">签到类型</a>
-      <a href="#smart">智能防风控</a>
+      <a href="#smart">检测方式</a>
       <a href="#features">全部功能</a>
       <a href="index.html">返回首页</a>
     </div>
-    <a href="https://github.com/liixnglinb/Superstar-checkin/releases/latest/download/SuperstarCheckin-Setup.exe" class="nav-dl">
+    <a href="https://github.com/liixnglinb/Superstar-checkin/releases/latest/download/SuperstarCheckin-stable-android.apk" class="nav-dl">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
       立即下载
     </a>
@@ -220,78 +220,33 @@ img{display:block;max-width:100%}
       <a href="index.html">首页</a><span>/</span><span>软件介绍</span>
     </div>
     <h1>深入了解<span class="brand-text">签到助手</span><br>的全部能力</h1>
-    <p>从自动签到到智能防风控，从多账号管理到数据可视化，学习通自动签到助手为你提供完整的课程签到管理体验。</p>
+    <p>装在手机上后台监听课程签到：位置签到自动完成，二维码签到扫码完成；普通、拍照与手势签到不代签，留给你自己在学习通里完成。</p>
     <div class="intro-meta">
-      <div class="intro-meta-item"><b>3+</b><span>签到类型</span></div>
-      <div class="intro-meta-item"><b>15+</b><span>实用功能</span></div>
+      <div class="intro-meta-item"><b>IM</b><span>实时推送</span></div>
+      <div class="intro-meta-item"><b>2</b><span>种自动签到</span></div>
       <div class="intro-meta-item"><b>100%</b><span>免费开源</span></div>
-      <div class="intro-meta-item"><b>v3.11.2</b><span>当前版本</span></div>
+      <div class="intro-meta-item"><b>Android</b><span>8.0 及以上</span></div>
     </div>
   </div>
 </section>
 
-<!-- 三种签到类型 -->
+<!-- 签到类型 -->
 <section class="section" id="checkin">
   <div class="section-head">
     <div class="section-kicker">CHECKIN TYPES</div>
-    <h2 class="section-title">三种签到类型，全覆盖</h2>
-    <p class="section-desc">学习通最常用的三种签到方式，软件全部支持自动化处理</p>
-  </div>
-
-  <!-- 普通签到 -->
-  <div class="feature-row">
-    <div class="feature-copy">
-      <h3><span class="num">01</span>普通签到</h3>
-      <p>检测到签到活动后自动提交，无需任何手动操作。老师发布签到，软件在后台静默完成，你甚至不需要打开学习通 APP。</p>
-      <div class="feature-points">
-        <div class="feature-point"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></i>全自动完成，零操作</div>
-        <div class="feature-point"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></i>IM 实时通道 + 轮询兜底</div>
-        <div class="feature-point"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></i>签到结果实时推送通知</div>
-      </div>
-    </div>
-    <div class="feature-visual">
-      <div class="visual-card">
-        <div class="visual-card-titlebar">
-          <span class="visual-dot r"></span><span class="visual-dot y"></span><span class="visual-dot g"></span>
-          <span class="visual-card-title">签到助手 · 普通签到</span>
-        </div>
-        <div class="visual-card-body">
-          <div class="v-section">检测到签到活动</div>
-          <div class="v-list">
-            <div class="v-item">
-              <div class="v-item-info">
-                <div class="v-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/></svg></div>
-                <div class="v-item-name">自动控制原理 · 普通签到</div>
-              </div>
-              <span class="v-item-status done">已签到</span>
-            </div>
-            <div class="v-item">
-              <div class="v-item-info">
-                <div class="v-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/></svg></div>
-                <div class="v-item-name">电力电子技术 · 普通签到</div>
-              </div>
-              <span class="v-item-status done">已签到</span>
-            </div>
-          </div>
-          <div class="v-section" style="margin-top:14px">签到结果推送</div>
-          <div style="background:#e8f5e9;border-radius:8px;padding:10px 12px;font-size:11px;color:#28a745;font-weight:600;display:flex;align-items:center;gap:8px">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px"><polyline points="20 6 9 17 4 12"/></svg>
-            签到成功！自动控制原理 · 普通签到
-          </div>
-        </div>
-      </div>
-    </div>
+    <h2 class="section-title">位置自动签，二维码扫码签</h2>
+    <p class="section-desc">老师一发布签到，手机就收到推送；能自动的自动，需要你动手的只动一下</p>
   </div>
 
   <!-- 位置签到 -->
-  <div class="feature-row reverse">
+  <div class="feature-row">
     <div class="feature-copy">
-      <h3><span class="num">02</span>位置签到</h3>
-      <p>自动读取老师发布的坐标，以老师位置为中心 10 米半径内生成签到点，模拟真实位置提交。你在宿舍也能完成教室的位置签到。</p>
+      <h3><span class="num">01</span>位置签到</h3>
+      <p>给每门课在地图上选一次签到位置，之后老师发布位置签到就自动完成：按老师发布的坐标，在 10 米半径内生成签到点提交，每次都带随机漂移，不会固定在同一个点。</p>
       <div class="feature-points">
-        <div class="feature-point"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></i>自动读取老师发布坐标</div>
-        <div class="feature-point"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></i>10 米精度范围内生成签到点</div>
-        <div class="feature-point"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></i>常用位置一键收藏切换</div>
+        <div class="feature-point"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></i>全自动完成，零操作</div>
+        <div class="feature-point"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></i>每门课单独设位置，也可以用「常用位置」兜底</div>
+        <div class="feature-point"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></i>没设位置时会提醒你去地图上选，选完自动补签</div>
       </div>
     </div>
     <div class="feature-visual">
@@ -301,287 +256,172 @@ img{display:block;max-width:100%}
           <span class="visual-card-title">签到助手 · 位置签到</span>
         </div>
         <div class="visual-card-body">
-          <div class="v-section">老师发布位置</div>
-          <div style="background:#f0faf5;border-radius:8px;padding:10px 12px;margin-bottom:12px">
-            <div style="font-size:10px;color:#999;margin-bottom:4px">签到位置</div>
-            <div style="font-size:12px;font-weight:700;color:#333">湖南人文科技学院 · 致远楼 312</div>
-            <div style="font-size:10px;color:#999;margin-top:4px;font-family:var(--en)">27.7128°N, 111.9970°E</div>
+          <div class="v-section">今日签到</div>
+          <div class="v-list">
+            <div class="v-item">
+              <div class="v-item-info">
+                <div class="v-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+                <div class="v-item-name">高等数学 · 位置签到 · 08:20</div>
+              </div>
+              <span class="v-item-status monitoring">已签到</span>
+            </div>
+            <div class="v-item">
+              <div class="v-item-info">
+                <div class="v-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+                <div class="v-item-name">大学英语 · 位置签到 · 10:15</div>
+              </div>
+              <span class="v-item-status monitoring">已签到</span>
+            </div>
+            <div class="v-item">
+              <div class="v-item-info">
+                <div class="v-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+                <div class="v-item-name">线性代数 · 位置签到 · 14:05</div>
+              </div>
+              <span class="v-item-status done">签到中</span>
+            </div>
           </div>
-          <div class="v-section">自动生成签到点（10米范围内）</div>
-          <div style="position:relative;height:100px;background:linear-gradient(135deg,#e8f8f0,#f0faf5);border-radius:8px;overflow:hidden;margin-bottom:10px">
-            <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:60px;height:60px;border-radius:50%;border:2px dashed #7dd8ad;opacity:.5"></div>
-            <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:10px;height:10px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 4px rgba(255,107,53,.3)"></div>
-            <div style="position:absolute;top:30%;left:60%;width:8px;height:8px;border-radius:50%;background:#7dd8ad"></div>
-            <div style="position:absolute;bottom:25%;left:35%;width:6px;height:6px;border-radius:50%;background:#7dd8ad"></div>
-          </div>
-          <div style="background:#e8f5e9;border-radius:8px;padding:8px 12px;font-size:11px;color:#28a745;font-weight:600;text-align:center">位置签到成功</div>
         </div>
       </div>
     </div>
   </div>
 
   <!-- 二维码签到 -->
-  <div class="feature-row">
+  <div class="feature-row reverse">
     <div class="feature-copy">
-      <h3><span class="num">03</span>二维码签到</h3>
-      <p>把任意签到二维码图片直接拖入软件窗口，自动识别 enc 参数并完成签到。二维码会随时间更新，更新后拖入新码即可，一张图就能搞定。</p>
+      <h3><span class="num">02</span>二维码签到</h3>
+      <p>收到二维码签到会先挂起并通知你。打开扫码页拍屏幕上的二维码，或从相册选图，识别后弹出确认卡，勾选要签的账号再提交。</p>
       <div class="feature-points">
-        <div class="feature-point"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></i>拖拽图片即签，无需手动输入</div>
-        <div class="feature-point"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></i>自动识别 enc 加密参数</div>
-        <div class="feature-point"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></i>二维码更新后拖入新码即可</div>
+        <div class="feature-point"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></i>打开即出画面，取景框带绿色扫描线</div>
+        <div class="feature-point"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></i>部分账号失败时凭证保留，可以换账号重试</div>
+        <div class="feature-point"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></i>二维码 10 分钟内有效，内容只在内存里暂存</div>
       </div>
     </div>
     <div class="feature-visual">
       <div class="visual-card">
         <div class="visual-card-titlebar">
           <span class="visual-dot r"></span><span class="visual-dot y"></span><span class="visual-dot g"></span>
-          <span class="visual-card-title">签到助手 · 二维码签到</span>
+          <span class="visual-card-title">签到助手 · 扫码签到</span>
         </div>
         <div class="visual-card-body">
-          <div class="v-section">拖拽二维码到此处</div>
-          <div style="border:2px dashed #ddd;border-radius:12px;padding:24px;text-align:center;margin-bottom:12px;transition:all .3s" id="dropZone">
-            <div style="width:48px;height:48px;margin:0 auto 10px;background:var(--brand-light);border-radius:12px;display:grid;place-items:center">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#FF6B35" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:24px;height:24px"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          <div class="v-section">待处理签到</div>
+          <div class="v-list">
+            <div class="v-item">
+              <div class="v-item-info">
+                <div class="v-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div>
+                <div class="v-item-name">概率论 · 二维码签到</div>
+              </div>
+              <span class="v-item-status done">待扫码</span>
             </div>
-            <div style="font-size:12px;font-weight:600;color:#333">将二维码图片拖入此处</div>
-            <div style="font-size:10px;color:#999;margin-top:4px">或点击右上角「二维码签到」上传</div>
           </div>
-          <div class="v-section">识别结果</div>
-          <div style="background:#f8f9fa;border-radius:8px;padding:10px 12px;margin-bottom:10px">
-            <div style="font-size:10px;color:#999;margin-bottom:4px">enc 参数</div>
-            <div style="font-size:11px;font-family:var(--en);color:#333;word-break:break-all">A7B3C9D2E8F1A4B6C0D5E9F2A1B8C7D4E6F0A3B5C9D1E8F2A4B7C0D6E9F1A5B8C3D0E7F2A6B9C4D1E8F0A3B7C5D2E9F1A4B8C6D0E3F7A2B5C9D1E6F0A8B4C7D3E5F1A9B2C6D0E4F8A1B5C3D7E2F6A0B9C4D8E1F5A3B7C2D6E0F4A8B1C5D9E3F7A2B6C0D4E8F1A5B9C3D7E2F6A0B4C8D1E5F9A3B7C2D6E0F4A8B1C5D9E3F7A2B6C0D4E8F1A5B9C3D7E2F6A0B4C8D1E5F9A3B7C2D6E0F4A8B1C5D9E3F7A2B6C0D4E8F1A5B9C3D7E2F6A0B4C8D1E5F9A3B7C2D6E0F4A8B1C5D9E3F7A2B6C0D4E8F1A5B9C3D7E2F6A0B4C8D1E5F9</div>
+          <div class="v-section" style="margin-top:14px">确认签到</div>
+          <div class="v-settings">
+            <div class="v-setting"><span class="v-setting-label">138****0001</span><span class="v-toggle"></span></div>
+            <div class="v-setting"><span class="v-setting-label">138****0002</span><span class="v-toggle"></span></div>
           </div>
-          <div style="background:#e8f5e9;border-radius:8px;padding:8px 12px;font-size:11px;color:#28a745;font-weight:600;text-align:center">二维码签到成功</div>
         </div>
       </div>
     </div>
   </div>
-</section>
 
-<!-- 智能防风控 -->
-<section class="section alt" id="smart">
-  <div class="section-head">
-    <div class="section-kicker">SMART ANTI-DETECTION</div>
-    <h2 class="section-title">智能防风控设计</h2>
-    <p class="section-desc">多层策略降低被检测风险，让签到行为更接近真实人类</p>
-  </div>
-  <div class="feature-grid">
-    <div class="feature-card">
-      <div class="feature-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
-      <h4>模拟人类延迟</h4>
-      <p>检测到签到后不立刻提交，随机等待 30~300 秒再签到，避免"老师刚发布你就秒签"被怀疑。</p>
-    </div>
-    <div class="feature-card">
-      <div class="feature-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
-      <h4>签到前确认</h4>
-      <p>检测到签到后先弹通知倒计时（默认 10 秒），可点击取消，超时自动签。灵活可控。</p>
-    </div>
-    <div class="feature-card">
-      <div class="feature-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg></div>
-      <h4>智能轮询间隔</h4>
-      <p>白天用短间隔轮询，夜间自动切换为 3 倍长间隔，减少无效请求和被风控概率。</p>
-    </div>
-    <div class="feature-card">
-      <div class="feature-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
-      <h4>签到二次核对</h4>
-      <p>提交成功后再次查询学习通平台确认已签到，避免"显示成功实际没签上"的尴尬。</p>
-    </div>
-    <div class="feature-card">
-      <div class="feature-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><path d="M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9c2.39 0 4.68.94 6.36 2.64L21 8"/></svg></div>
-      <h4>课前预检查</h4>
-      <p>每天早上自动检查所有账号 Cookie 有效性和网络连通性，有问题立即推送提醒。</p>
-    </div>
-    <div class="feature-card">
-      <div class="feature-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-      <h4>密码加密存储</h4>
-      <p>账号密码使用 Windows DPAPI 加密存储在本地，不上传任何服务器，隐私安全有保障。</p>
-    </div>
-  </div>
-</section>
-
-<!-- 全部功能 -->
-<section class="section" id="features">
-  <div class="section-head">
-    <div class="section-kicker">ALL FEATURES</div>
-    <h2 class="section-title">更多实用功能</h2>
-    <p class="section-desc">不止是自动签到，更是一套完整的课程签到管理工具</p>
-  </div>
-
-  <!-- 多账号 + 数据可视化 -->
+  <!-- 不代签的三种 -->
   <div class="feature-row">
     <div class="feature-copy">
-      <h3><span class="num">A</span>多账号管理</h3>
-      <p>支持多个学习通账号同时监控，各自独立登录、独立统计签到数据。和室友共用一台电脑也能各自签到。</p>
+      <h3><span class="num">03</span>普通 / 拍照 / 手势签到</h3>
+      <p>这三种本应用不代签：普通签到不提交也不打扰你；拍照签到需要本人到场拍摄，手势签到是轨迹类，都无法自动完成。请自己在学习通 App 里签。</p>
       <div class="feature-points">
-        <div class="feature-point"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></i>多账号同时监控签到</div>
-        <div class="feature-point"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></i>各账号独立统计数据</div>
-        <div class="feature-point"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></i>密码 DPAPI 加密存储</div>
+        <div class="feature-point"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></i>不替你做决定，也不刷无用的提醒</div>
+        <div class="feature-point"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></i>位置与二维码两类签到照常自动处理</div>
       </div>
     </div>
     <div class="feature-visual">
       <div class="visual-card">
         <div class="visual-card-titlebar">
           <span class="visual-dot r"></span><span class="visual-dot y"></span><span class="visual-dot g"></span>
-          <span class="visual-card-title">签到助手 · 多账号统计</span>
+          <span class="visual-card-title">签到助手 · 处理范围</span>
+        </div>
+        <div class="visual-card-body">
+          <div class="v-section">签到类型</div>
+          <div class="v-list">
+            <div class="v-item">
+              <div class="v-item-info">
+                <div class="v-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+                <div class="v-item-name">位置签到</div>
+              </div>
+              <span class="v-item-status monitoring">自动签</span>
+            </div>
+            <div class="v-item">
+              <div class="v-item-info">
+                <div class="v-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div>
+                <div class="v-item-name">二维码签到</div>
+              </div>
+              <span class="v-item-status done">扫码签</span>
+            </div>
+            <div class="v-item">
+              <div class="v-item-info">
+                <div class="v-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/></svg></div>
+                <div class="v-item-name">普通签到</div>
+              </div>
+              <span class="v-item-status" style="background:#f1f3f5;color:#666">不代签</span>
+            </div>
+            <div class="v-item">
+              <div class="v-item-info">
+                <div class="v-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div>
+                <div class="v-item-name">拍照 / 手势签到</div>
+              </div>
+              <span class="v-item-status" style="background:#f1f3f5;color:#666">不代签</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 检测方式 -->
+<section class="section alt" id="smart">
+  <div class="section-head">
+    <div class="section-kicker">IM PUSH</div>
+    <h2 class="section-title">老师一发布，手机就收到</h2>
+    <p class="section-desc">每个账号一条环信长连接，不靠定时轮询；登录态失效会自动尝试重新登录，仍失败时提醒你重新添加账号</p>
+  </div>
+  <div class="feature-row">
+    <div class="feature-copy">
+      <h3><span class="num">IM</span>实时推送</h3>
+      <p>App 直连学习通的 IM 通道，老师刚发布签到，手机立刻收到推送并开始处理。多账号各有一条独立连接，互不挤下线。</p>
+      <div class="feature-points">
+        <div class="feature-point"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></i>每个账号一条独立长连接</div>
+        <div class="feature-point"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></i>登录态失效自动恢复，失败才提醒你</div>
+        <div class="feature-point"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></i>「我的 → 重新连接」可手动重连全部账号</div>
+      </div>
+    </div>
+    <div class="feature-visual">
+      <div class="visual-card">
+        <div class="visual-card-titlebar">
+          <span class="visual-dot r"></span><span class="visual-dot y"></span><span class="visual-dot g"></span>
+          <span class="visual-card-title">签到助手 · 监听状态</span>
         </div>
         <div class="visual-card-body">
           <div class="v-stats">
-            <div class="v-stat"><div class="v-stat-label">账号1</div><div class="v-stat-value success">52</div></div>
-            <div class="v-stat"><div class="v-stat-label">账号2</div><div class="v-stat-value success">48</div></div>
-            <div class="v-stat"><div class="v-stat-label">账号3</div><div class="v-stat-value success">56</div></div>
-            <div class="v-stat"><div class="v-stat-label">总成功</div><div class="v-stat-value">156</div></div>
+            <div class="v-stat"><div class="v-stat-label">账号</div><div class="v-stat-value">2</div></div>
+            <div class="v-stat"><div class="v-stat-label">IM 连接</div><div class="v-stat-value success">2</div></div>
+            <div class="v-stat"><div class="v-stat-label">监听课程</div><div class="v-stat-value">8</div></div>
+            <div class="v-stat"><div class="v-stat-label">待处理</div><div class="v-stat-value warn">1</div></div>
           </div>
-          <div class="v-section">签到趋势（近14天）</div>
-          <div class="v-chart">
-            <div class="v-bar success" style="height:60%"><span class="v-bar-label">1</span></div>
-            <div class="v-bar success" style="height:80%"><span class="v-bar-label">3</span></div>
-            <div class="v-bar" style="height:45%"><span class="v-bar-label">5</span></div>
-            <div class="v-bar success" style="height:90%"><span class="v-bar-label">7</span></div>
-            <div class="v-bar success" style="height:70%"><span class="v-bar-label">9</span></div>
-            <div class="v-bar" style="height:55%"><span class="v-bar-label">11</span></div>
-            <div class="v-bar success" style="height:85%"><span class="v-bar-label">13</span></div>
-          </div>
-          <div style="display:flex;gap:16px;margin-top:20px;font-size:10px;color:#999">
-            <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:2px;background:linear-gradient(180deg,#7dd8ad,#5cc99a)"></span>成功</span>
-            <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:2px;background:linear-gradient(180deg,var(--brand),var(--brand-deep))"></span>失败</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 课表页 + 日历 -->
-  <div class="feature-row reverse">
-    <div class="feature-copy">
-      <h3><span class="num">B</span>课表与日历视图</h3>
-      <p>课程卡片网格展示，每门课显示老师、监听状态、签到统计。日历形式展示每天签到情况，绿色成功、红色失败，历史记录清晰可查。</p>
-      <div class="feature-points">
-        <div class="feature-point"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></i>课程卡片网格，一键切换监听</div>
-        <div class="feature-point"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></i>签到日历视图，一目了然</div>
-        <div class="feature-point"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></i>课程备注，记录老师特点</div>
-      </div>
-    </div>
-    <div class="feature-visual">
-      <div class="visual-card">
-        <div class="visual-card-titlebar">
-          <span class="visual-dot r"></span><span class="visual-dot y"></span><span class="visual-dot g"></span>
-          <span class="visual-card-title">签到助手 · 签到日历</span>
-        </div>
-        <div class="visual-card-body">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-            <div style="font-size:14px;font-weight:700;color:#333">2026年9月</div>
-            <div style="display:flex;gap:6px">
-              <div style="width:24px;height:24px;border-radius:6px;background:#f0f0f0;display:grid;place-items:center;font-size:12px;color:#666">‹</div>
-              <div style="width:24px;height:24px;border-radius:6px;background:#f0f0f0;display:grid;place-items:center;font-size:12px;color:#666">›</div>
+          <div class="v-section">账号连接</div>
+          <div class="v-list">
+            <div class="v-item">
+              <div class="v-item-info">
+                <div class="v-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+                <div class="v-item-name">138****0001 · 演示大学</div>
+              </div>
+              <span class="v-item-status monitoring">已连接</span>
             </div>
-          </div>
-          <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-bottom:6px">
-            <div style="text-align:center;font-size:9px;color:#999;padding:4px 0">一</div>
-            <div style="text-align:center;font-size:9px;color:#999;padding:4px 0">二</div>
-            <div style="text-align:center;font-size:9px;color:#999;padding:4px 0">三</div>
-            <div style="text-align:center;font-size:9px;color:#999;padding:4px 0">四</div>
-            <div style="text-align:center;font-size:9px;color:#999;padding:4px 0">五</div>
-            <div style="text-align:center;font-size:9px;color:#999;padding:4px 0">六</div>
-            <div style="text-align:center;font-size:9px;color:#999;padding:4px 0">日</div>
-          </div>
-          <div class="v-calendar">
-            <div class="v-cal-day"></div>
-            <div class="v-cal-day"></div>
-            <div class="v-cal-day success">1</div>
-            <div class="v-cal-day success">2</div>
-            <div class="v-cal-day success">3</div>
-            <div class="v-cal-day">4</div>
-            <div class="v-cal-day">5</div>
-            <div class="v-cal-day success">6</div>
-            <div class="v-cal-day success">7</div>
-            <div class="v-cal-day fail">8</div>
-            <div class="v-cal-day success">9</div>
-            <div class="v-cal-day success">10</div>
-            <div class="v-cal-day">11</div>
-            <div class="v-cal-day">12</div>
-            <div class="v-cal-day success">13</div>
-            <div class="v-cal-day success">14</div>
-            <div class="v-cal-day success">15</div>
-            <div class="v-cal-day today">16</div>
-            <div class="v-cal-day">17</div>
-            <div class="v-cal-day">18</div>
-            <div class="v-cal-day">19</div>
-            <div class="v-cal-day">20</div>
-            <div class="v-cal-day">21</div>
-            <div class="v-cal-day">22</div>
-            <div class="v-cal-day">23</div>
-            <div class="v-cal-day">24</div>
-            <div class="v-cal-day">25</div>
-            <div class="v-cal-day">26</div>
-            <div class="v-cal-day">27</div>
-            <div class="v-cal-day">28</div>
-            <div class="v-cal-day">29</div>
-            <div class="v-cal-day">30</div>
-          </div>
-          <div style="display:flex;gap:14px;margin-top:12px;font-size:10px;color:#999;justify-content:center">
-            <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:3px;background:#e8f5e9"></span>成功</span>
-            <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:3px;background:#ffebee"></span>失败</span>
-            <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:3px;border:2px solid var(--brand)"></span>今天</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 通知 + 设置 -->
-  <div class="feature-row">
-    <div class="feature-copy">
-      <h3><span class="num">C</span>通知推送与设置</h3>
-      <p>支持钉钉、Bark、PushPlus、邮件、桌面通知五种渠道，签到结果实时推送。丰富的设置项让软件完全按照你的习惯运行。</p>
-      <div class="feature-points">
-        <div class="feature-point"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></i>五种通知渠道可选</div>
-        <div class="feature-point"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></i>每日/每周签到报告</div>
-        <div class="feature-point"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></i>配置导入导出，一键迁移</div>
-      </div>
-    </div>
-    <div class="feature-visual">
-      <div class="visual-card">
-        <div class="visual-card-titlebar">
-          <span class="visual-dot r"></span><span class="visual-dot y"></span><span class="visual-dot g"></span>
-          <span class="visual-card-title">签到助手 · 设置</span>
-        </div>
-        <div class="visual-card-body">
-          <div class="v-section">智能防风控</div>
-          <div class="v-settings">
-            <div class="v-setting">
-              <span class="v-setting-label">模拟人类延迟</span>
-              <div class="v-toggle"></div>
-            </div>
-            <div class="v-setting">
-              <span class="v-setting-label">签到前确认（10秒）</span>
-              <div class="v-toggle"></div>
-            </div>
-            <div class="v-setting">
-              <span class="v-setting-label">签到后二次核对</span>
-              <div class="v-toggle"></div>
-            </div>
-            <div class="v-setting">
-              <span class="v-setting-label">智能轮询间隔</span>
-              <div class="v-toggle off"></div>
-            </div>
-            <div class="v-setting">
-              <span class="v-setting-label">课前预检查（7:00）</span>
-              <div class="v-toggle"></div>
-            </div>
-          </div>
-          <div class="v-section" style="margin-top:14px">通知推送</div>
-          <div class="v-settings">
-            <div class="v-setting">
-              <span class="v-setting-label">桌面通知</span>
-              <div class="v-toggle"></div>
-            </div>
-            <div class="v-setting">
-              <span class="v-setting-label">钉钉机器人</span>
-              <div class="v-toggle off"></div>
-            </div>
-            <div class="v-setting">
-              <span class="v-setting-label">每日签到报告（22:00）</span>
-              <div class="v-toggle"></div>
+            <div class="v-item">
+              <div class="v-item-info">
+                <div class="v-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+                <div class="v-item-name">138****0002 · 演示大学</div>
+              </div>
+              <span class="v-item-status monitoring">已连接</span>
             </div>
           </div>
         </div>
@@ -590,43 +430,58 @@ img{display:block;max-width:100%}
   </div>
 </section>
 
-<!-- Android 版 -->
-<section class="section alt" id="android">
+<!-- 更多功能 -->
+<section class="section" id="features">
   <div class="section-head">
-    <div class="section-kicker">ANDROID APP</div>
-    <h2 class="section-title">Android 版：装在手机上，自己跑</h2>
-    <p class="section-desc">Android 版是独立客户端，不需要电脑，直接在手机上通过推送监控签到。下载链接在<a href="/checkin/" style="color:var(--brand);font-weight:600">下载页</a>。</p>
+    <div class="section-kicker">MORE FEATURES</div>
+    <h2 class="section-title">更多实用功能</h2>
+    <p class="section-desc">多账号、课程课表、地图选点、通知与后台运行、主题外观、应用内更新，以及只存在手机里的数据</p>
   </div>
   <div class="feature-grid">
     <div class="feature-card">
-      <div class="feature-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
-      <h4>位置签到自动完成</h4>
-      <p>可给每门课设置预设位置，检测到位置签到后自动完成。</p>
+      <div class="feature-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+      <h4>多账号同时在线</h4>
+      <p>一台手机挂多个学习通账号，各自只签自己选的课，失败互不影响；可以给账号起别名方便区分。</p>
     </div>
     <div class="feature-card">
-      <div class="feature-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div>
-      <h4>二维码签到</h4>
-      <p>用手机扫描老师发布的二维码完成签到。</p>
+      <div class="feature-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+      <h4>课程课表</h4>
+      <p>「今日课表 / 全部课程」两段切换，课程封面、任课老师、班级群与签到记录一目了然。</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+      <h4>地图选点</h4>
+      <p>选点器内置高德地图，打开默认落在你当前位置，手机上全屏显示；没配 key 时自动回落免 key 瓦片。</p>
     </div>
     <div class="feature-card">
       <div class="feature-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
-      <h4>待处理签到提醒</h4>
-      <p>有签到待处理时推送提醒，点开即可处理。</p>
+      <h4>通知与后台运行</h4>
+      <p>签到结果与二维码提醒都会发系统通知；首次启动引导关闭电池优化，切到后台也能收到推送。</p>
     </div>
     <div class="feature-card">
       <div class="feature-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></div>
       <h4>主题与外观</h4>
-      <p>主题色、纯黑、液态玻璃、文本缩放均可调整。</p>
+      <p>深色 / 浅色 / 跟随系统、纯黑、主题色（可跟随系统强调色）、液态玻璃、字体与文本缩放均可调。</p>
     </div>
     <div class="feature-card">
-      <div class="feature-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></div>
-      <h4>底栏拖动排序</h4>
-      <p>长按底栏图标即可拖动调整顺序。</p>
+      <div class="feature-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></div>
+      <h4>应用内更新</h4>
+      <p>检查更新后自动测速选最快的镜像源，下载 APK 直接安装；校验值不对的包不会进入可安装状态。</p>
     </div>
     <div class="feature-card">
       <div class="feature-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
       <h4>签到记录详情</h4>
-      <p>签到记录点开即可查看详情。</p>
+      <p>每条签到记录都能点开，查看时间、类型、账号与结果；失败与成功一样可查。</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+      <h4>隐私安全</h4>
+      <p>账号密码在手机本地加密存储（密钥存在系统安全存储里），不上传任何服务器；卸载即清除。</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></div>
+      <h4>诊断信息</h4>
+      <p>「我的 → 诊断」可一键复制运行状态（不含账号密码），反馈问题时直接贴上即可。</p>
     </div>
   </div>
 </section>
@@ -635,12 +490,12 @@ img{display:block;max-width:100%}
 <section class="download-cta">
   <div class="download-cta-inner">
     <h2>立即开始使用签到助手</h2>
-    <p>免费开源 · Windows 10/11 与 Android 8.0 及以上 · 安装包约 106MB / 3MB<br>Windows 装在电脑上常驻托盘，Android 装在手机上后台运行</p>
-    <a href="https://github.com/liixnglinb/Superstar-checkin/releases/latest/download/SuperstarCheckin-Setup.exe" class="pill">
+    <p>免费开源 · Android 8.0 及以上 · 安装包约 3MB<br>装在手机上后台运行，不需要电脑；也可以从<a href="/checkin/" style="color:#fff;text-decoration:underline">下载页</a>选线路</p>
+    <a href="https://github.com/liixnglinb/Superstar-checkin/releases/latest/download/SuperstarCheckin-stable-android.apk" class="pill">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-      下载安装包 v3.11.2
+      下载安卓版
       <span class="psep"></span>
-      <span class="ptag">.exe · 106MB</span>
+      <span class="ptag">APK · 3MB</span>
     </a>
   </div>
 </section>
@@ -668,7 +523,7 @@ img{display:block;max-width:100%}
     <a href="https://github.com/liixnglinb/Superstar-checkin/releases" target="_blank" rel="noreferrer">Releases</a>
     <a href="https://lxlrwxs.top">返回 Voyra 主页</a>
   </div>
-  <p>© 2026 学习通自动签到助手 · 基于 Voyra 个人站分发 · 仅供学习研究使用</p>
+  <p>© 2026 学习通签到助手 · 基于 Voyra 个人站分发 · 仅供学习研究使用</p>
 </footer>
 
 </body>
