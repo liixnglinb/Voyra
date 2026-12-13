@@ -2,7 +2,7 @@
 name: Voyra 展示卡设计规范 v6
 description: 首页「产品 / Skills / 应用」三区展示卡的完整设计与实现提示词。任何 AI 或人改动这套卡之前必须先读这份文件。
 version: 6.0
-date: 2026-12-12
+date: 2026-12-13
 sources:
   - component-taste.md（Gustavosilveira23/claude-design-skills）
   - vercel.com DESIGN.md（educlopez/design-bites）
@@ -18,7 +18,9 @@ sources:
 - `src/pages/Home.jsx` 在经典版 `Dashboard.jsx` 和海岸版 `CoastDashboard.jsx` 之间切换，选择器在两个页头正中间。新的独立访问等概率选择一个版本。手动选择仅在当前标签页保留，刷新和从工具页返回均保留，新的外部访问重新抽取。
 - `src/lib/home-style.js` 只给当前版本预加载首屏图，主题样式随对应首页挂载，避免相互影响。
 
-- `src/data/showcase-cards.js` 的 `SHOWCASE_GROUPS` 控制成员与顺序。目前展示 4 个产品、2 个 Skills 和 1 个应用。每个条目的 `cover` 与 `summary` 用于插画，完整说明和 `stage` 用于动态演示。两种视图共用链接、编号与操作文字。
+- `src/data/showcase-cards.js` 的 `SHOWCASE_GROUPS` 控制成员与顺序。目前展示 4 个产品、2 个 Skills 和 1 个应用。三个视图共用链接、编号与操作文字。海岸版插画卡用 `cover` 与 `summary`，动态列表用完整说明和 `stage`。
+- 经典版使用 `ClassicCard.jsx`、`ClassicScene.jsx` 与 `classic-cards.css`。桌面图文交替，卡片容器窄于 600px 时插画在上。标题与说明不参与透视。每个产品按 ID 注册一幅矢量插画，新增卡片应同步补齐相应动效。
+- 经典版由 `useCardEffects` 管理可见性与指针位置，离开视口或隐藏标签页时暂停插画。开启减少动态效果时，静态画面也要完整表达功能。
 - `src/components/CoastHero.jsx` 用 `picture` 切换横竖构图。640px 以下含 640px 使用竖版，断点须和 `src/lib/home-style.js`、`src/styles/coast.css` 同步。日夜切换仅影响首页，海浪声由点击启动，页面隐藏即停止。
 - `src/styles/coast.css` 管理卡片、分区和响应式布局。大屏插画视图为两列，末尾单张可跨列，820px 及以下改为单列。动态列表沿用 `CardIllustrations.jsx`、`showcase-cards.css` 和 `useCardEffects.js`，动效响应系统减少动态效果设置。
 - 图片、字体、许可和生成提示词见 [海岸主题素材记录](voyra-coast-art.md)。修改后需检查日景和夜景、两种视图、五个分区、键盘导航与手机返回位置，尤其注意 320px 宽时最后一张卡片的排版。

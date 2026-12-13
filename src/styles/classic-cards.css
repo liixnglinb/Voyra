@@ -1,0 +1,277 @@
+/* Classic only. The slot follows the width of the existing work panels. */
+.vr-classic .vc-slot {
+  container: classic-card / inline-size;
+  min-width: 0;
+}
+.vr-classic .vc-card {
+  --ink: #181b23;
+  --accent: #3057d5;
+  --tint: #d8e5ff;
+  --shade: #aec8ff;
+  --ease: cubic-bezier(.2,.75,.23,1);
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  align-items: stretch;
+  isolation: isolate;
+  position: relative;
+  box-sizing: border-box;
+  padding: 14px;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid #e4e5e9;
+  border-radius: 24px;
+  text-decoration: none;
+  box-shadow: 0 2px 4px #14203c04, 0 9px 28px -12px #1a254219;
+  transition: transform .38s var(--ease), border-color .35s ease, box-shadow .38s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.vr-classic .vc-card[data-card-id="timetable"]    { --accent: #b54a14; --tint: #ffebcd; --shade: #ffca8c; }
+.vr-classic .vc-card[data-card-id="voyraai-mall"] { --accent: #6f37c9; --tint: #ece1ff; --shade: #d0b7ff; }
+.vr-classic .vc-card[data-card-id="health"]       { --accent: #c72e53; --tint: #ffe2e7; --shade: #ffbbcd; }
+.vr-classic .vc-card[data-card-id="mathmodel"]    { --accent: #007866; --tint: #d5f7ed; --shade: #8ce1d6; }
+.vr-classic .vc-card[data-card-id="editorial"]    { --accent: #955511; --tint: #fff2c6; --shade: #ffd971; }
+.vr-classic .vc-card[data-card-id="checkin"]      { --accent: #066ba8; --tint: #d1f4ff; --shade: #82d9f9; }
+
+.vr-classic .vc-card:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.vr-classic .vc-slot:nth-child(even) .vc-art { order: 1; }
+.vr-classic .vc-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 238px;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 15px;
+  color: var(--accent);
+  background:
+    radial-gradient(ellipse at 24% 6%, #ffffffb0, transparent 58%),
+    radial-gradient(ellipse at 85% 105%, var(--shade), transparent 77%),
+    var(--tint);
+}
+.vr-classic .vc-art::before, .vr-classic .vc-art::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+}
+.vr-classic .vc-art::before {
+  background: radial-gradient(currentColor .85px, transparent 1px) center / 13px 13px;
+  opacity: .16;
+  mask-image: linear-gradient(115deg, black, transparent 56%, black);
+}
+.vr-classic .vc-art::after {
+  background: radial-gradient(circle closest-side, #ffffffab, transparent);
+  inset: -55%;
+  opacity: 0;
+  transition: opacity .4s, transform .4s var(--ease);
+}
+.vr-classic .vc-art > svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  transition: transform .7s var(--ease);
+}
+.vr-classic .vc-copy {
+  align-self: center;
+  min-width: 0;
+  padding: 19px clamp(16px, 3cqi, 26px) 19px clamp(21px, 4.7cqi, 40px);
+  text-align: left;
+}
+.vr-classic .vc-slot:nth-child(even) .vc-copy { padding-inline: 3.3cqi 4.4cqi; }
+.vr-classic .vc-label, .vr-classic .vc-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--accent);
+  font-weight: 650;
+}
+.vr-classic .vc-label {
+  font-size: 12px;
+  line-height: 18px;
+  letter-spacing: .09em;
+}
+.vr-classic .vc-label span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 600 13px/18px "SFMono-Regular", Consolas, monospace;
+  letter-spacing: .03em;
+}
+.vr-classic .vc-label span::after {
+  content: "";
+  width: 23px;
+  height: 1px;
+  background: currentColor;
+  opacity: .6;
+}
+.vr-classic .vc-copy h2 {
+  margin: 10px 0 11px;
+  color: var(--ink);
+  font-size: clamp(23px, 3.96cqi, 32px);
+  line-height: 1.24;
+  letter-spacing: -.036em;
+  font-weight: 760;
+  text-wrap: balance;
+}
+.vr-classic .vc-copy p {
+  margin: 0;
+  color: #585e6a;
+  font-size: clamp(14px, 2.06cqi, 16px);
+  line-height: 1.78;
+  white-space: pre-line;
+  text-wrap: balance;
+  letter-spacing: .005em;
+}
+.vr-classic .vc-action {
+  margin-top: 21px;
+  height: 37px;
+  gap: 9px;
+  padding: 0 15px 0 17px;
+  font-size: 13px;
+  line-height: 1;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--tint) 63%, white);
+  border-radius: 100px;
+  transition: color .3s, background-color .3s;
+}
+.vr-classic .vc-action svg { transition: transform .35s var(--ease); }
+.vr-classic .vc-card:is(:focus-visible, :active) .vc-action { background: var(--accent); color: white; }
+
+@container classic-card (max-width: 599px) {
+  .vr-classic .vc-card { grid-template-columns: 1fr; padding: 10px; border-radius: 21px; }
+  .vr-classic .vc-slot:nth-child(even) .vc-art { order: 0; }
+  .vr-classic .vc-art { min-height: 0; height: clamp(162px, 57cqi, 253px); border-radius: 13px; }
+  .vr-classic .vc-copy, .vr-classic .vc-slot:nth-child(even) .vc-copy { padding: 20px 4cqi 13px; }
+  .vr-classic .vc-copy h2 { font-size: clamp(22px, 6.8cqi, 28px); margin: 7px 0 8px; }
+  .vr-classic .vc-copy p { font-size: 14px; line-height: 1.7; }
+  .vr-classic .vc-action { margin-top: 16px; height: 36px; }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .vr-classic .vc-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 36px -13px color-mix(in srgb, var(--accent) 25%, transparent), 0 3px 9px #19223105;
+    border-color: var(--shade);
+  }
+  .vr-classic .vc-card:hover .vc-action { background: var(--accent); color: white; }
+  .vr-classic .vc-card:hover .vc-action svg { transform: translateX(3px); }
+  .vr-classic .vc-card[target]:hover .vc-action svg { transform: translate(2px,-2px); }
+  .vr-classic .vc-card:hover .vc-art::after { opacity: .7; transform: translate(calc(var(--par-x,0px) * -15),calc(var(--par-y,0px) * -12)); }
+  .vr-classic .vc-card:hover .vc-art > svg {
+    transform: perspective(650px) rotateX(var(--tilt-x,0)) rotateY(var(--tilt-y,0))
+      translate(var(--par-x,0),var(--par-y,0)) scale(1.035);
+    transition-duration: .38s;
+  }
+}
+
+.vr-classic .vc-slot:has([data-card-entered]) {
+  animation: vc-arrive .55s cubic-bezier(.18,.8,.29,1) var(--vc-delay) backwards;
+}
+@keyframes vc-arrive { from { opacity: 0; transform: translateY(18px); } }
+
+.vc-glint { animation: vc-twinkle 3.6s ease-in-out infinite; }
+@keyframes vc-twinkle {
+  0%, 100% { opacity: .52; transform: scale(.62) rotate(-10deg); }
+  48% { opacity: 1; transform: scale(1.12) rotate(14deg); }
+}
+
+/* Feed packets through the stack, opening the layers slightly on each pass. */
+.vc-signal { animation: vc-flow 3.2s linear infinite; }
+.vc-server-lid { animation: vc-stack 3.2s ease-in-out infinite; --shift: -10px; }
+.vc-server-mid { animation: vc-stack 3.2s ease-in-out infinite; --shift: -5px; }
+.vc-node { animation: vc-stack 3.2s ease-in-out infinite; --shift: -5px; }
+@keyframes vc-flow { to { stroke-dashoffset: -100; } }
+@keyframes vc-stack { 46% { transform: translateY(var(--shift)); } }
+
+/* The minute hand goes around once while the next page turns. */
+.vc-minute { animation: vc-minute 5.8s cubic-bezier(.58,.02,.27,1) infinite; }
+.vc-hour { animation: vc-hour 5.8s ease-in-out infinite; }
+.vc-flip-day { transform-origin: 163px 82px; animation: vc-flip 5.8s ease-in-out infinite; }
+@keyframes vc-minute { 10% { transform: rotate(0); } 55%, 100% { transform: rotate(360deg); } }
+@keyframes vc-hour { 12%, 100% { transform: rotate(0); } 55%, 82% { transform: rotate(30deg); } }
+@keyframes vc-flip {
+  0%, 38%, 100% { transform: perspective(420px) rotateX(0); }
+  53%, 85% { transform: perspective(420px) rotateX(90deg); }
+}
+
+.vc-membership, .vc-gift { transform-origin: 180px 100px; animation: vc-shop 5.6s ease-in-out infinite; }
+.vc-membership { --turn: 14deg; }
+.vc-gift { --turn: -14deg; animation-delay: .32s; }
+.vc-hangtag { transform-origin: 200px 99px; animation: vc-swing 2.8s ease-in-out infinite; }
+@keyframes vc-shop {
+  0%, 25%, 100% { transform: translateY(0); }
+  45%, 65% { transform: translateY(60px) rotate(var(--turn)); }
+  89% { transform: translateY(-3px) rotate(-1deg); }
+}
+@keyframes vc-swing { 0%, 100% { transform: rotate(6deg); } 50% { transform: rotate(-9deg); } }
+
+.vc-heart { animation: vc-beat 2.3s ease-in-out infinite; }
+.vc-pulse { animation: vc-draw-pulse 2.3s linear infinite; }
+@keyframes vc-beat {
+  30%, 48%, 68% { transform: scale(1); }
+  40% { transform: scale(1.095); }
+  56% { transform: scale(1.045); }
+}
+@keyframes vc-draw-pulse {
+  0% { stroke-dashoffset: 100; }
+  77%, 88% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+.vc-surface { transform-origin: 180px 175px; animation: vc-plot 6s ease-in-out infinite; }
+.vc-probe { offset-distance: 50%; animation: vc-sample 6s ease-in-out infinite; }
+@keyframes vc-plot { 0%, 100% { transform: scaleY(.61); } 37%, 74% { transform: scaleY(1); } }
+@keyframes vc-sample { 0%, 100% { offset-distance: 3%; } 71% { offset-distance: 97%; } }
+
+.vc-source { animation: vc-paper 5.8s ease infinite; }
+.vc-highlight { animation: vc-read 5.8s ease infinite; }
+.vc-translation { animation: vc-translate 5.8s ease infinite; }
+.vc-writing { animation: vc-write 5.8s linear infinite; }
+.vc-underline { animation: vc-line 5.8s linear infinite; }
+@keyframes vc-paper { 12%, 36% { transform: translate(-5px,-6px); } 55% { transform: none; } }
+@keyframes vc-read { 0%, 88%, 100% { stroke-dashoffset: 100; } 25%, 67% { stroke-dashoffset: 0; } }
+@keyframes vc-translate { 0%, 10%, 100% { opacity: .25; transform: translateY(5px); } 32%, 85% { opacity: 1; transform: none; } }
+@keyframes vc-write {
+  0%, 22%, 100% { transform: translate(-74px,-12px); }
+  32% { transform: translate(-78px,0); }
+  47% { transform: translate(-39px,-4px); }
+  62% { transform: translate(0,0); }
+  69%, 80% { transform: translate(3px,-10px); }
+}
+@keyframes vc-line {
+  0%, 32%, 100% { stroke-dashoffset: 100; }
+  62%, 80% { stroke-dashoffset: 0; }
+}
+
+.vc-pin { animation: vc-locate 5s ease-in-out infinite; }
+.vc-scan { animation: vc-sweep 5s ease-in-out infinite; }
+.vc-confirm { animation: vc-success 5s ease-in-out infinite; }
+.vc-waiting { animation: vc-processing 5s ease-in-out infinite; }
+.vc-check { animation: vc-tick 5s ease-in-out infinite; }
+@keyframes vc-locate { 12%, 35% { transform: translateY(-10px); } 48% { transform: translateY(1px); } }
+@keyframes vc-sweep {
+  0%, 55%, 100% { opacity: 0; }
+  5% { opacity: 1; transform: translateY(-30px); }
+  44% { opacity: 1; transform: translateY(48px); }
+  55% { transform: translateY(48px); }
+}
+@keyframes vc-success {
+  0%, 38%, 100% { transform: scale(.58); }
+  53% { transform: scale(1.1); }
+  60%, 87% { transform: scale(1); }
+}
+@keyframes vc-processing { 0%, 35%, 100% { opacity: 1; } 45%, 93% { opacity: 0; } }
+@keyframes vc-tick { 0%, 44%, 100% { stroke-dashoffset: 100; } 57%, 88% { stroke-dashoffset: 0; } }
+
+.vr-classic .vc-card:not([data-card-visible]) .vc-art *,
+.vr-classic[data-page-hidden] .vc-art * { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) {
+  .vr-classic .vc-slot, .vr-classic .vc-card, .vr-classic .vc-card *,
+  .vr-classic .vc-art::after { animation: none !important; transition: none !important; }
+  .vr-classic .vc-card:hover, .vr-classic .vc-card:hover .vc-art > svg,
+  .vr-classic .vc-card:hover .vc-action svg { transform: none; }
+  .vr-classic .vc-scan, .vr-classic .vc-waiting { opacity: 0; }
+}
