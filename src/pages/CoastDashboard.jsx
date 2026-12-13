@@ -6,7 +6,6 @@ import {
 import CoastHero, { VoyraMark } from '../components/CoastHero';
 import { ProductCard, SHOWCASE_GROUPS, CARD_BY_ID } from '../components/ShowcaseCards';
 import useCardEffects from '../hooks/useCardEffects';
-import showcase from '../styles/showcase-cards.css?inline';
 import coast from '../styles/coast.css?inline';
 
 const TABS = [
@@ -244,7 +243,7 @@ export default function CoastDashboard({ stylePicker, restoreScroll }) {
   };
 
   return <div className="vr-home" data-scene={night ? 'night' : 'day'} ref={rootRef}>
-    <style>{showcase}</style><style>{coast}</style>
+    <style>{coast}</style>
     <main>
       <CoastHero stylePicker={stylePicker} night={night} onTheme={() => saveTheme(night ? 'day' : 'night')}
         onExplore={() => showTab('products', true)} github={CONTACTS.find(item => item.id === 'github').href}

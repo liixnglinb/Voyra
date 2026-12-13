@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import { SHOWCASE_CARDS, SHOWCASE_GROUPS, CARD_BY_ID } from '../data/showcase-cards';
 import { STAGES } from './stages';
+import ClassicScene from './ClassicScene';
 import { CardIllustration } from './CardIllustrations';
 import { CARD_ILLUSTRATIONS } from '../data/card-illustrations';
 import { toHashUrl } from '../lib/hash-url';
@@ -118,18 +119,19 @@ export function ProductCard({ card, isMobile = false, shortDesc, coast = false, 
     : card.staticPage
       ? card.href
       : toHashUrl(card.href);
-  const desc = (gallery && card.summary) || (isMobile && shortDesc) || card.desc;
+  const desc = ((gallery || coast) && card.summary) || (isMobile && shortDesc) || card.desc;
   const seq = /^\d{1,2}$/.test(card.seq ?? '') ? card.seq : null;
   const layout = card.layout || 'copy';
   const tone = TONES[card.tone] ? card.tone : TONE_FALLBACK;
   const illustration = CARD_ILLUSTRATIONS[card.id];
   const cover = gallery && card.cover;
+  const demo = coast && !gallery;
 
   return (
     <a
       href={href}
       {...linkProps}
-      className={`sc-card st-${card.family} tone-${tone} layout-${layout}${cover ? ' sc-cover' : illustration ? ' sc-illustrated' : ''}`}
+      className={`sc-card st-${card.family} tone-${tone} layout-${layout}${cover ? ' sc-cover' : !demo && illustration ? ' sc-illustrated' : ''}`}
       data-voyra-card
       data-card-id={card.id}
       data-tone={tone}
@@ -146,14 +148,16 @@ export function ProductCard({ card, isMobile = false, shortDesc, coast = false, 
             </div>
           ) : null}
           <div className="sc-title-row">
-            {!cover && <span className={`sc-brand${card.logo ? ' has-logo' : ''}`} aria-hidden="true">
+            {!cover && !demo && <span className={`sc-brand${card.logo ? ' has-logo' : ''}`} aria-hidden="true">
               {card.logo
                 ? <img src={card.logo} alt="" width="40" height="40" loading="lazy" decoding="async" />
                 : <Icon size={20} strokeWidth={1.9} />}
             </span>}
             <h3 className="sc-title">{card.name}</h3>
           </div>
-          <p className="sc-desc" title={card.desc}>{desc}</p>
+          <p className="sc-desc" title={card.desc}>
+            {demo ? desc.match(/[^，]+，?/g)?.map((phrase, i) => <span key={i}>{phrase}</span>) : desc}
+          </p>
           <div className="sc-foot">
             <span className="sc-cta">
               {card.cta} <ArrowUpRight size={15} />
@@ -164,7 +168,15 @@ export function ProductCard({ card, isMobile = false, shortDesc, coast = false, 
         <div className="sc-stage" aria-hidden="true">
           {cover ? (
             <img src={card.cover} alt="" width="512" height="512" loading="lazy" decoding="async" />
-          ) : illustration ? <>
+          ) : demo ? <>
+            <svg className="sc-tide" viewBox="0 0 800 220" preserveAspectRatio="none" fill="none" focusable="false">
+              {[0, 14, 30, 48, 68].map((dy) => (
+                <path key={dy} transform={'translate(0 ' + dy + ')'}
+                  d="M0 135C145 45 248 179 424 113S645 -6 800 35" />
+              ))}
+            </svg>
+            <ClassicScene card={card} />
+          </> : illustration ? <>
             <span className="sc-art-label">{illustration.label}</span>
             <CardIllustration card={card} />
           </> : Stage ? <Stage card={card} stage={card.stage} /> : null}

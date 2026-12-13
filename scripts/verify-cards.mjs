@@ -99,6 +99,32 @@ async function verify(width, reduced) {
       assert.deepEqual(await entries.evaluateAll(nodes =>
         nodes.map(n => [n.dataset.cardId, n.getAttribute('href'), n.target])),
         ids.map(id => [id, ...links[id]]), view + ' ' + tab);
+      if (view === '插画卡片') {
+        assert.equal(await entries.locator('.sc-stage > img').count(), ids.length);
+        continue;
+      }
+      for (const [index, id] of ids.entries()) {
+        const card = entries.nth(index);
+        await card.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+        await page.waitForSelector('.vr-demo [data-card-id="' + id + '"][data-card-visible]');
+        const state = await card.evaluate(el => {
+          const stage = el.querySelector('.sc-stage');
+          const scene = stage.querySelector('.vc-scene');
+          const copy = el.querySelector('.sc-copy').getBoundingClientRect();
+          const art = stage.getBoundingClientRect();
+          return {
+            visible: scene?.clientWidth > 150 && scene.clientHeight > 130 &&
+              stage.getAttribute('aria-hidden') === 'true' && el.scrollWidth <= el.clientWidth + 1,
+            stacked: art.bottom <= copy.top + 1,
+            beside: copy.right <= art.left + 1,
+            motion: scene?.getAnimations({ subtree: true }).map(a => a.playState),
+          };
+        });
+        const context = 'Coast ' + width + 'px ' + id;
+        assert.ok(state.visible && (mobile ? state.stacked : state.beside), context);
+        if (reduced) assert.deepEqual(state.motion, [], context);
+        else assert.ok(state.motion.length && state.motion.every(s => s === 'running'), context);
+      }
     }
   }
   assert.deepEqual(errors, []);

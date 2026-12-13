@@ -1,0 +1,102 @@
+/* The two home layouts share one timeline for each illustration. */
+.vc-scene { font-family: Inter, "Segoe UI", Arial, sans-serif; }
+.vc-glint { animation: vc-twinkle 3.6s ease-in-out infinite; }
+@keyframes vc-twinkle {
+  0%, 100% { opacity: .52; transform: scale(.62) rotate(-10deg); }
+  48% { opacity: 1; transform: scale(1.12) rotate(14deg); }
+}
+
+/* Feed packets through the stack, opening the layers slightly on each pass. */
+.vc-signal { animation: vc-flow 3.2s linear infinite; }
+.vc-server-lid { animation: vc-stack 3.2s ease-in-out infinite; --shift: -10px; }
+.vc-server-mid { animation: vc-stack 3.2s ease-in-out infinite; --shift: -5px; }
+.vc-node { animation: vc-stack 3.2s ease-in-out infinite; --shift: -5px; }
+@keyframes vc-flow { to { stroke-dashoffset: -100; } }
+@keyframes vc-stack { 46% { transform: translateY(var(--shift)); } }
+
+/* The minute hand goes around once while the next page turns. */
+.vc-minute { animation: vc-minute 5.8s cubic-bezier(.58,.02,.27,1) infinite; }
+.vc-hour { animation: vc-hour 5.8s ease-in-out infinite; }
+.vc-flip-day { transform-origin: 163px 82px; animation: vc-flip 5.8s ease-in-out infinite; }
+@keyframes vc-minute { 10% { transform: rotate(0); } 55%, 100% { transform: rotate(360deg); } }
+@keyframes vc-hour { 12%, 100% { transform: rotate(0); } 55%, 82% { transform: rotate(30deg); } }
+@keyframes vc-flip {
+  0%, 38%, 100% { transform: perspective(420px) rotateX(0); }
+  53%, 85% { transform: perspective(420px) rotateX(90deg); }
+}
+
+.vc-membership, .vc-gift { transform-origin: 180px 100px; animation: vc-shop 5.6s ease-in-out infinite; }
+.vc-membership { --turn: 14deg; }
+.vc-gift { --turn: -14deg; animation-delay: .32s; }
+.vc-hangtag { transform-origin: 200px 99px; animation: vc-swing 2.8s ease-in-out infinite; }
+@keyframes vc-shop {
+  0%, 25%, 100% { transform: translateY(0); }
+  45%, 65% { transform: translateY(60px) rotate(var(--turn)); }
+  89% { transform: translateY(-3px) rotate(-1deg); }
+}
+@keyframes vc-swing { 0%, 100% { transform: rotate(6deg); } 50% { transform: rotate(-9deg); } }
+
+.vc-heart { animation: vc-beat 2.3s ease-in-out infinite; }
+.vc-pulse { animation: vc-draw-pulse 2.3s linear infinite; }
+@keyframes vc-beat {
+  30%, 48%, 68% { transform: scale(1); }
+  40% { transform: scale(1.095); }
+  56% { transform: scale(1.045); }
+}
+@keyframes vc-draw-pulse {
+  0% { stroke-dashoffset: 100; }
+  77%, 88% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+.vc-surface { transform-origin: 180px 175px; animation: vc-plot 6s ease-in-out infinite; }
+.vc-probe { offset-distance: 50%; animation: vc-sample 6s ease-in-out infinite; }
+@keyframes vc-plot { 0%, 100% { transform: scaleY(.61); } 37%, 74% { transform: scaleY(1); } }
+@keyframes vc-sample { 0%, 100% { offset-distance: 3%; } 71% { offset-distance: 97%; } }
+
+.vc-source { animation: vc-paper 5.8s ease infinite; }
+.vc-highlight { animation: vc-read 5.8s ease infinite; }
+.vc-translation { animation: vc-translate 5.8s ease infinite; }
+.vc-writing { animation: vc-write 5.8s linear infinite; }
+.vc-underline { animation: vc-line 5.8s linear infinite; }
+@keyframes vc-paper { 12%, 36% { transform: translate(-5px,-6px); } 55% { transform: none; } }
+@keyframes vc-read { 0%, 88%, 100% { stroke-dashoffset: 100; } 25%, 67% { stroke-dashoffset: 0; } }
+@keyframes vc-translate { 0%, 10%, 100% { opacity: .25; transform: translateY(5px); } 32%, 85% { opacity: 1; transform: none; } }
+@keyframes vc-write {
+  0%, 22%, 100% { transform: translate(-74px,-12px); }
+  32% { transform: translate(-78px,0); }
+  47% { transform: translate(-39px,-4px); }
+  62% { transform: translate(0,0); }
+  69%, 80% { transform: translate(3px,-10px); }
+}
+@keyframes vc-line {
+  0%, 32%, 100% { stroke-dashoffset: 100; }
+  62%, 80% { stroke-dashoffset: 0; }
+}
+
+.vc-pin { animation: vc-locate 5s ease-in-out infinite; }
+.vc-scan { animation: vc-sweep 5s ease-in-out infinite; }
+.vc-confirm { animation: vc-success 5s ease-in-out infinite; }
+.vc-waiting { animation: vc-processing 5s ease-in-out infinite; }
+.vc-check { animation: vc-tick 5s ease-in-out infinite; }
+@keyframes vc-locate { 12%, 35% { transform: translateY(-10px); } 48% { transform: translateY(1px); } }
+@keyframes vc-sweep {
+  0%, 55%, 100% { opacity: 0; }
+  5% { opacity: 1; transform: translateY(-30px); }
+  44% { opacity: 1; transform: translateY(48px); }
+  55% { transform: translateY(48px); }
+}
+@keyframes vc-success {
+  0%, 38%, 100% { transform: scale(.58); }
+  53% { transform: scale(1.1); }
+  60%, 87% { transform: scale(1); }
+}
+@keyframes vc-processing { 0%, 35%, 100% { opacity: 1; } 45%, 93% { opacity: 0; } }
+@keyframes vc-tick { 0%, 44%, 100% { stroke-dashoffset: 100; } 57%, 88% { stroke-dashoffset: 0; } }
+
+[data-voyra-card]:not([data-card-visible]) .vc-scene *,
+.vr-home[data-page-hidden] .vc-scene * { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) {
+  .vc-scene * { animation: none !important; }
+  .vc-scene :is(.vc-scan, .vc-waiting) { opacity: 0; }
+}

@@ -1,6 +1,7 @@
 import React from 'react';
+import '../styles/card-scenes.css';
 
-/* Each classic card is mounted once. Prefix its SVG paint servers by scene so
+/* Only one home view is mounted at a time. Prefix its SVG paint servers by scene so
    switching panels never resolves a gradient from a different illustration. */
 function Tint({ id, stops, x1 = 0, x2 = 0, y2 = 1, ...props }) {
   return (
@@ -256,7 +257,7 @@ function Model() {
         </radialGradient>
       </defs>
       <Shadow y={201} />
-      <path d="M56 101 180 45 304 101 304 162 180 218 56 162Z" fill="white" opacity=".27" />
+      <path d="M56 101 180 45 304 101 304 162 180 218 56 162Z" fill="white" opacity="var(--graph-opacity, .27)" />
       <path d="M56 157 180 101 304 157 180 213Z" fill="url(#vc-graph)" stroke="#61c2bc" />
       <g stroke="#16958d" strokeWidth="1" fill="none" strokeLinejoin="round">
         {steps.filter((_, i) => i % 2 === 0).map(t => (
@@ -399,7 +400,7 @@ const scenes = {
 export default function ClassicScene({ card }) {
   const Scene = scenes[card.id];
   return (
-    <svg viewBox="0 0 360 236" fill="none" focusable="false" style={{ '--vc-shadow': 'url(#vc-shadow-' + card.id + ')' }}>
+    <svg className="vc-scene" viewBox="0 0 360 236" fill="none" focusable="false" style={{ '--vc-shadow': 'url(#vc-shadow-' + card.id + ')' }}>
       <defs>
         <radialGradient id={'vc-shadow-' + card.id}>
           <stop stopColor="currentColor" stopOpacity=".35" />
