@@ -16,6 +16,7 @@ let browser
 try {
   browser = await chromium.launch({ channel: process.env.CHROME_CHANNEL || 'chrome' })
   const page = await browser.newPage({ viewport: { width: 320, height: 640 }, isMobile: true, hasTouch: true })
+  if (!server) page.setDefaultTimeout(60000)
   page.on('pageerror', err => errors.push(err.message))
   page.on('request', req => {
     if (req.url().startsWith(gym + 'api/')) errors.push('Unexpected backend request ' + req.url())
@@ -39,6 +40,8 @@ try {
   await card.tap()
   await ready()
   assert.ok(page.url().startsWith(gym))
+  assert.ok(await page.locator('script[src^="./"], link[rel="modulepreload"], link[rel="stylesheet"]').count() <= 10,
+    'Avoid loading a separate script per shared module on phones')
   assert.equal(await count(), 0)
   await fits('Home')
   await tap('选择训练模板')
@@ -92,6 +95,10 @@ try {
   await ready()
   assert.equal(await count(), 1)
   await page.getByText(/自由训练（已完成）/).waitFor()
+  await tap('统计')
+  await page.getByRole('heading', { name: '统计', exact: true }).first().waitFor()
+  await tap('首页')
+  await ready()
   await page.context().setOffline(false)
   await page.getByRole('link', { name: '返回 Voyra 产品' }).tap()
   await card.waitFor()
