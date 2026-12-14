@@ -37,6 +37,7 @@ export const CARD_ILLUSTRATIONS = {
     label: 'HEALTH JOURNAL',
     ui: { paper: '#FFFEFA', ink: '#302E29', sub: '#77776E', line: '#E8E5DC', coral: '#B9614F', sage: '#557665', sageSoft: '#EEF0E6', sageInk: '#667451', track: '#F3E7E2' },
   },
+  opengym: { accent: '#37640A', ink: '#25470C', canvas: '#E6F7BE', soft: '#F8FDEB', color: '#8ACB2D', light: '#C5FA7E', label: 'OPENGYM' },
   'form-studio': { accent: '#AB482B', ink: '#7C3522', canvas: '#FCE7DD', soft: '#FFF8F4', color: '#E17B53', light: '#F6C5AD', label: 'EXERCISE LIBRARY' },
   unicomp: { accent: '#176B59', ink: '#164439', canvas: '#E1F1EB', soft: '#F5FBF8', color: '#419C84', light: '#B1DBCD', label: 'COMPETITION CALENDAR' },
   /* 拾味：今日能量环 + 宏量营养素 + 餐次（/shiwei/，色值取自 styles.css） */

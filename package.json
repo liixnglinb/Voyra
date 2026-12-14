@@ -5,9 +5,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "predev": "node build-tools/build-mindmap.mjs && node build-tools/build-education-helper.mjs",
+    "predev": "node build-tools/build-mindmap.mjs && node build-tools/build-education-helper.mjs && node build-tools/opengym/build.mjs",
     "dev": "vite",
-    "prebuild": "node build-tools/build-mindmap.mjs && node build-tools/build-education-helper.mjs",
+    "prebuild": "node build-tools/build-mindmap.mjs && node build-tools/build-education-helper.mjs && node build-tools/opengym/build.mjs",
+    "build:opengym": "node build-tools/opengym/build.mjs",
+    "test:opengym": "node build-tools/opengym/verify.mjs",
     "build": "vite build && node build-tools/inline-critical-css.mjs",
     "build:downloads": "node build-tools/build-download-pages.mjs",
     "test:downloads": "node build-tools/verify-download-pages.mjs",

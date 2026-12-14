@@ -49,6 +49,25 @@
   100% { stroke-dashoffset: 0; opacity: 0; }
 }
 
+.vc-gym-lift { animation: vc-gym-lift 5.4s ease-in-out infinite; }
+.vc-gym-ring { animation: vc-gym-progress 5.4s ease-in-out infinite; }
+.vc-gym-set { animation: vc-gym-done 5.4s steps(1,end) infinite; }
+.vc-gym-set-1 { animation-name: vc-gym-two; }
+.vc-gym-set-2 { animation-name: vc-gym-three; }
+@keyframes vc-gym-lift {
+  0%, 28%, 54%, 80%, 100% { transform: translateY(7px); }
+  14%, 40%, 66% { transform: translateY(-16px); }
+}
+@keyframes vc-gym-progress {
+  0%, 100% { stroke-dashoffset: 100; }
+  14%, 28% { stroke-dashoffset: 67; }
+  40%, 54% { stroke-dashoffset: 33; }
+  66%, 92% { stroke-dashoffset: 0; }
+}
+@keyframes vc-gym-done  { 0%, 96%, 100% { opacity: 0; } 14% { opacity: 1; } }
+@keyframes vc-gym-two   { 0%, 96%, 100% { opacity: 0; } 40% { opacity: 1; } }
+@keyframes vc-gym-three { 0%, 96%, 100% { opacity: 0; } 66% { opacity: 1; } }
+
 .vc-surface { transform-origin: 180px 175px; animation: vc-plot 6s ease-in-out infinite; }
 .vc-probe { offset-distance: 50%; animation: vc-sample 6s ease-in-out infinite; }
 @keyframes vc-plot { 0%, 100% { transform: scaleY(.61); } 37%, 74% { transform: scaleY(1); } }

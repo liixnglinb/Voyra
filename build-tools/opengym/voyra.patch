@@ -1,0 +1,788 @@
+diff --git a/frontend/index.html b/frontend/index.html
+index 97ded2c..e6b0286 100644
+--- a/frontend/index.html
++++ b/frontend/index.html
+@@ -1,69 +1,11 @@
+ <!DOCTYPE html>
+-<html lang="en">
++<html lang="zh-CN">
+ <head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+-<script>
+-  // Set direction before first paint so an RTL profile never flashes as LTR.
+-  // The app re-applies this on every language change (lib/i18n.js setLang).
+-  // i18n-core RTL_LANGS is the runtime source of truth — keep this list in sync.
+-  try {
+-    var s = JSON.parse(localStorage.getItem('gym_state_v1') || '{}');
+-    var browserLang = (navigator.language || '').slice(0, 2).toLowerCase().replace('iw', 'he');
+-    var l = s.lang || (browserLang === 'ar' || browserLang === 'fa' || browserLang === 'he' ? browserLang : 'en');
+-    document.documentElement.lang = l;
+-    document.documentElement.dir = l === 'ar' || l === 'fa' || l === 'he' ? 'rtl' : 'ltr';
+-  } catch (e) {}
+-  // Boot watchdog. A chunk this browser cannot parse (1.4.2's regex lookbehind on iOS 15.5 to
+-  // 16.3) kills the module graph before any of the app runs, and the logo lifted forever. Here,
+-  // outside the bundle and in plain old syntax, so it still runs then: a script that fails to
+-  // load or parse, or no app after 10 s, puts the reason and a Reload button where the logo was.
+-  // English only, as the packs are in the bundle that did not load. lib/boot.js removes #boot
+-  // (message included) once the app draws, so a slow start that gets there still gets there.
+-  (function () {
+-    var shown = false, last = '';
+-    function fail(title, detail) {
+-      var b = document.getElementById('boot');
+-      // Too early for the boot screen (a script in <head>): say it once the page is there.
+-      if (!b && document.readyState === 'loading') return document.addEventListener('DOMContentLoaded', function () { fail(title, detail); });
+-      if (shown || !b || b.getAttribute('data-leaving')) return;
+-      shown = true;
+-      b.className = 'fail';
+-      b.removeAttribute('aria-hidden');
+-      b.setAttribute('role', 'alert');
+-      b.setAttribute('dir', 'ltr');
+-      b.innerHTML = '';
+-      var box = document.createElement('div'), h = document.createElement('p'), p = document.createElement('p');
+-      h.className = 'h';
+-      h.textContent = title;
+-      p.textContent = 'Reloading often helps. If it keeps happening, please send us this:';
+-      var c = document.createElement('code');
+-      c.textContent = (detail || 'No error, it just never finished loading.') + ' (' + navigator.userAgent + ')';
+-      var r = document.createElement('button');
+-      r.type = 'button';
+-      r.textContent = 'Reload';
+-      r.onclick = function () { location.reload(); };
+-      box.appendChild(h); box.appendChild(p); box.appendChild(c); box.appendChild(r);
+-      b.appendChild(box);
+-    }
+-    window.addEventListener('error', function (e) {
+-      var t = e && e.target;
+-      if (t && t.tagName === 'SCRIPT') return fail('openGym could not start on this browser.', 'Could not load ' + (t.src || 'a script'));
+-      if (!e || !e.message) return;
+-      last = e.message + (e.filename ? ' at ' + e.filename.split('/').pop() + ':' + e.lineno : '');
+-      if (/SyntaxError|Unexpected|Invalid regular expression/i.test(e.message)) fail('openGym could not start on this browser.', last);
+-    }, true);
+-    window.addEventListener('unhandledrejection', function (e) {
+-      var r = e && e.reason;
+-      if (r) last = String((r && r.message) || r);
+-    });
+-    setTimeout(function () {
+-      fail(last ? 'openGym could not start on this browser.' : 'openGym is taking too long to start.', last);
+-    }, 10000);
+-  })();
+-</script>
+-<title>openGym</title>
+-<meta name="description" content="Personal gym & body weight tracker">
++<script src="./voyra-boot.js" vite-ignore></script>
++<title>openGym · 健身训练 | Voyra</title>
++<meta name="description" content="编排训练计划、查看动作示范，逐组记录训练和休息时间。">
+ <meta name="theme-color" content="#0c0e12">
+ <meta name="apple-mobile-web-app-capable" content="yes">
+ <meta name="mobile-web-app-capable" content="yes">
+diff --git a/frontend/public/manifest.json b/frontend/public/manifest.json
+index 62f9dfe..f84880c 100644
+--- a/frontend/public/manifest.json
++++ b/frontend/public/manifest.json
+@@ -1,7 +1,7 @@
+ {
+   "name": "openGym",
+   "short_name": "openGym",
+-  "description": "Personal gym & body weight tracker",
++  "description": "训练计划、动作示范与逐组记录",
+   "start_url": "./",
+   "scope": "./",
+   "display": "standalone",
+diff --git a/frontend/public/sw.js b/frontend/public/sw.js
+index a023ab3..8b08597 100644
+--- a/frontend/public/sw.js
++++ b/frontend/public/sw.js
+@@ -46,7 +46,8 @@ const lazyAssets = () => { try { const a = JSON.parse(LAZY); return Array.isArra
+ // manifest that would go stale the first time a chunk is renamed.
+ async function precache() {
+   const c = await caches.open(CACHE)
+-  const res = await fetch('index.html', { cache: 'no-cache' })
++  // Pages redirects index.html to the directory URL.
++  const res = await fetch('./', { cache: 'no-cache' })
+   // Whatever came back is not the shell: the server was restarting mid-deploy (5xx), or the
+   // request was answered by something else after a redirect — an auth proxy in front (Authelia,
+   // Cloudflare Access; docs/SELF_HOSTING.md) sends its login page once the session there expires.
+@@ -100,7 +101,7 @@ self.addEventListener('activate', e => {
+     if (await c.match('index.html')) {
+       // DEVICE_CACHE holds this browser's device id (the push re-register below needs it): not a
+       // build, so an update never sweeps it.
+-      const old = (await caches.keys()).filter(k => k !== CACHE && k !== MEDIA && k !== DEVICE_CACHE)
++      const old = (await caches.keys()).filter(k => k.startsWith('opengym-rt-') && k !== CACHE)
+       // A build from before MEDIA existed kept its media in its own cache: move it across first,
+       // so the first update to this worker does not cost what the device already had offline.
+       await Promise.all(old.map(k => adoptMedia(k).catch(() => {})))
+@@ -257,7 +258,9 @@ const NET_WAIT_MS = 3000
+ // the content does, so a copy in this build's cache is the file, and a start serves them from
+ // here instead of asking the network about each of them again (40-odd round trips before Home).
+ const isHashedAsset = p => /\/assets\/[^/]+-[A-Za-z0-9_-]{8}\.(?:js|css)$/.test(p)
+-const cacheFirst = e => caches.match(e.request, { ignoreSearch: true }).then(hit => hit || fetch(e.request).then(res => {
++// The page's modulepreloads and install-time fetches send different Origin headers.
++// Only content-hashed same-origin files inside this app are independent of Vary.
++const cacheFirst = e => caches.match(e.request, { ignoreSearch: true, ignoreVary: true }).then(hit => hit || fetch(e.request).then(res => {
+   // Only a real answer is kept: an auth proxy's login page would otherwise stand in for the chunk
+   // for the rest of this build.
+   if (res.ok && !res.redirected) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)).catch(() => {}) }
+@@ -266,7 +269,8 @@ const cacheFirst = e => caches.match(e.request, { ignoreSearch: true }).then(hit
+ 
+ self.addEventListener('fetch', e => {
+   const url = new URL(e.request.url)
+-  if (e.request.method !== 'GET' || url.origin !== location.origin) return
++  if (e.request.method !== 'GET' || !url.href.startsWith(self.registration.scope)) return
++  if (url.pathname.endsWith('/source.tar.gz')) return
+   if (url.pathname.startsWith('/api/') || url.pathname.startsWith(API)) return    // never cache auth/data
+ 
+   if (isMediaPath(url.pathname)) {
+diff --git a/frontend/public/voyra-boot.js b/frontend/public/voyra-boot.js
+new file mode 100644
+index 0000000..08470e1
+--- /dev/null
++++ b/frontend/public/voyra-boot.js
+@@ -0,0 +1,56 @@
++  // Set direction before first paint so an RTL profile never flashes as LTR.
++  // The app re-applies this on every language change (lib/i18n.js setLang).
++  // i18n-core RTL_LANGS is the runtime source of truth — keep this list in sync.
++  try {
++    var s = JSON.parse(localStorage.getItem('gym_state_v1') || '{}');
++    var l = s.lang || 'zh';
++    document.documentElement.lang = l;
++    document.documentElement.dir = l === 'ar' || l === 'fa' || l === 'he' ? 'rtl' : 'ltr';
++  } catch (e) {}
++  // Boot watchdog. A chunk this browser cannot parse (1.4.2's regex lookbehind on iOS 15.5 to
++  // 16.3) kills the module graph before any of the app runs, and the logo lifted forever. Here,
++  // outside the bundle and in plain old syntax, so it still runs then: a script that fails to
++  // load or parse, or no app after 10 s, puts the reason and a Reload button where the logo was.
++  // The language packs are in the bundle that did not load. lib/boot.js removes #boot
++  // (message included) once the app draws, so a slow start that gets there still gets there.
++  (function () {
++    var shown = false, last = '';
++    function fail(title, detail) {
++      var b = document.getElementById('boot');
++      // Too early for the boot screen (a script in <head>): say it once the page is there.
++      if (!b && document.readyState === 'loading') return document.addEventListener('DOMContentLoaded', function () { fail(title, detail); });
++      if (shown || !b || b.getAttribute('data-leaving')) return;
++      shown = true;
++      b.className = 'fail';
++      b.removeAttribute('aria-hidden');
++      b.setAttribute('role', 'alert');
++      b.setAttribute('dir', 'ltr');
++      b.innerHTML = '';
++      var box = document.createElement('div'), h = document.createElement('p'), p = document.createElement('p');
++      h.className = 'h';
++      h.textContent = title;
++      p.textContent = '请检查网络后重新加载。';
++      var c = document.createElement('code');
++      c.textContent = (detail || '等待资源响应超时。') + ' (' + navigator.userAgent + ')';
++      var r = document.createElement('button');
++      r.type = 'button';
++      r.textContent = '重新加载';
++      r.onclick = function () { location.reload(); };
++      box.appendChild(h); box.appendChild(p); box.appendChild(c); box.appendChild(r);
++      b.appendChild(box);
++    }
++    window.addEventListener('error', function (e) {
++      var t = e && e.target;
++      if (t && t.tagName === 'SCRIPT') return fail('openGym 暂时无法启动。', 'Could not load ' + (t.src || 'a script'));
++      if (!e || !e.message) return;
++      last = e.message + (e.filename ? ' at ' + e.filename.split('/').pop() + ':' + e.lineno : '');
++      if (/SyntaxError|Unexpected|Invalid regular expression/i.test(e.message)) fail('openGym 暂时无法启动。', last);
++    }, true);
++    window.addEventListener('unhandledrejection', function (e) {
++      var r = e && e.reason;
++      if (r) last = String((r && r.message) || r);
++    });
++    setTimeout(function () {
++      fail(last ? 'openGym 暂时无法启动。' : 'openGym 启动时间较长。', last);
++    }, 10000);
++  })();
+diff --git a/frontend/scripts/sw-stamp.mjs b/frontend/scripts/sw-stamp.mjs
+index 9d435ec..9b86b6c 100644
+--- a/frontend/scripts/sw-stamp.mjs
++++ b/frontend/scripts/sw-stamp.mjs
+@@ -6,12 +6,10 @@
+ // and loaded on demand (the photo and video ingest, the QR reader, the local Coach) is small,
+ // and offline it was simply missing until the page had needed it once with a network: the first
+ // photo after an update, added at the gym, failed.
+-const PACK = /[\\/]src[\\/](?:locales|instr|exercise-names)[\\/]/
+-// …except the English steps: every language falls back to them, they are no longer in the main
+-// bundle (i18n.js loads them on the first exercise opened), and left out, a phone that had not
+-// opened one with a network showed no steps at all offline. exercise-desc/ is not a PACK and
+-// stays in the list, English descriptions included.
+-const KEEP = /[\\/]src[\\/]instr[\\/]en\.js$/
++const PACK = /[\\/]src[\\/](?:locales|instr|exercise-names|exercise-desc)[\\/]/
++// The initial language loaded before the first worker took control. Cache Chinese and
++// English fallbacks explicitly, with other translations kept only as requested.
++const KEEP = /[\\/](?:zh|en)\.js$/
+ 
+ /** The built files the worker fetches at install besides what index.html names: every chunk and
+  *  stylesheet but the packs, as './assets/…' the way index.html writes them. */
+diff --git a/frontend/src/components/TabBar.jsx b/frontend/src/components/TabBar.jsx
+index 3e65a7b..844d69b 100644
+--- a/frontend/src/components/TabBar.jsx
++++ b/frontend/src/components/TabBar.jsx
+@@ -83,7 +83,7 @@ export default function TabBar({ onStart, onPick }) {
+   const holdEnd = () => { if (hold.current !== 'fired') { clearTimeout(hold.current); hold.current = null } }
+ 
+   return (
+-    <nav id="tabbar">
++    <nav id="tabbar" aria-label="训练导航">
+       <Tab active={on('home')} icon="house" label={t('Home')} dot={trouble} onClick={() => switchTab('/home')} tour="tab-home" />
+       <Tab active={on('plan')} icon="calendar" label={t('Plan')} onClick={() => switchTab('/plan')} tour="tab-plan" />
+       {/* On the workout screen itself there is nothing to resume, so the button reads as the
+diff --git a/frontend/src/lib/build-caps.js b/frontend/src/lib/build-caps.js
+index 19caa56..e834d83 100644
+--- a/frontend/src/lib/build-caps.js
++++ b/frontend/src/lib/build-caps.js
+@@ -14,7 +14,7 @@
+ import { setUnavailableModules } from './modules.js'
+ 
+ // The modules that are nothing but network: off and out of Settings → Modules in this build.
+-export const OFFLINE_OFF_MODULES = ['coach', 'integrations', 'community']
++export const OFFLINE_OFF_MODULES = ['coach', 'integrations', 'community', 'watch']
+ // The Integrations cards (lib/integrations.js) that would need the network.
+ // opennutrition: the sister-app link (lib/sister-nutrition.js, gm-hooks) talks to another server.
+ export const OFFLINE_OFF_CARDS = ['hevy', 'strava', 'webdav', 'calendar', 'webhook', 'coach', 'mcp', 'opennutrition']
+diff --git a/frontend/src/lib/demo.js b/frontend/src/lib/demo.js
+index eee8e81..d91c5d0 100644
+--- a/frontend/src/lib/demo.js
++++ b/frontend/src/lib/demo.js
+@@ -1,14 +1,3 @@
+-// Demo build (VITE_DEMO=1) — what runs on the GitHub Pages deployment.
+-//
+-// Pages can only serve static files, so there is no API: passkey sign-in, per-profile sync
+-// and the admin dashboard all need the Node backend and are simply not part of a demo build.
+-// The app therefore stays in guest mode (everything in localStorage) and boots with a seeded
+-// example history (demoSeed.js), so the charts, heatmap, streaks and "last time you lifted…"
+-// pre-fills have something to show instead of an empty shell.
+-//
+-// Only these three constants are shared with normal builds: Vite replaces VITE_DEMO at build
+-// time, so the demo-only UI folds away and the seed generator — imported dynamically — never
+-// lands in a self-hosted bundle.
+-export const DEMO = import.meta.env.VITE_DEMO === '1'
+-export const DEMO_SEEDED = 'gym_demo_seeded_v1'
+-export const REPO = 'https://gitlab.com/DuarteSantos8/opengym'
++// This fork uses the static build's server guards with a real, empty local profile.
++export const DEMO = true
++export const REPO = 'https://github.com/DuarteSantos8/openGym'
+diff --git a/frontend/src/lib/i18n-core.ts b/frontend/src/lib/i18n-core.ts
+index e1037b4..287b130 100644
+--- a/frontend/src/lib/i18n-core.ts
++++ b/frontend/src/lib/i18n-core.ts
+@@ -214,11 +214,12 @@ export function _setDetailsLoader(fn: (() => void) | null): void { detailsLoader
+ // loaded for: switched away from while they loaded, they are not this language's and are not
+ // kept (the English packs are the same for every language). False then, and the caller loads
+ // the current language's own.
+-export function _setDetails(newEnInstr: Record<string, string[]> | null | undefined, newEnDescs: Record<string, string> | null | undefined, newDescs: Record<string, string> | null | undefined, forLang: string = lang): boolean {
++export function _setDetails(newEnInstr: Record<string, string[]> | null | undefined, newEnDescs: Record<string, string> | null | undefined, newDescs: Record<string, string> | null | undefined, forLang: string = lang, steps?: Record<string, string[]> | null): boolean {
+   enInstr = newEnInstr || enInstr
+   enDescs = newEnDescs || enDescs
+   if (enInstr && enDescs) clearRetry()
+   const current = forLang === lang
++  if (current && steps) instr = steps
+   if (current) descs = lang === 'en' ? null : (newDescs || null)
+   version++
+   return current
+diff --git a/frontend/src/lib/i18n.js b/frontend/src/lib/i18n.js
+index bc5291c..7f7241e 100644
+--- a/frontend/src/lib/i18n.js
++++ b/frontend/src/lib/i18n.js
+@@ -30,16 +30,17 @@ async function loadDetails() {
+   const l = getLang()
+   const base = baseLang(l)
+   const load = async (packs, key) => { try { return packs[key] ? (await packs[key]()).default : null } catch (e) { return null } }
+-  const [en, enDesc, desc] = await Promise.all([
++  const [en, enDesc, desc, steps] = await Promise.all([
+     load(instrPacks, '../instr/en.js'),
+     load(descPacks, '../exercise-desc/en.js'),
+     base === 'en' ? null : load(descPacks, '../exercise-desc/' + base + '.js'),
++    base === 'en' || !INSTR_LANGS.includes(base) ? null : load(instrPacks, '../instr/' + base + '.js'),
+   ])
+   // Either English pack missing is a failed load (both always exist): core asks again later.
+   if (en && enDesc) detailsLoaded = true
+   // The language changed while this loaded (setLang only reloads once a load has finished): the
+   // descriptions are the old language's, so the new one's are loaded instead.
+-  const current = _setDetails(en, enDesc, derivePack(l, desc), l)
++  const current = _setDetails(en, enDesc, derivePack(l, desc), l, derivePack(l, steps))
+   if (!en || !enDesc) _detailsFailed()
+   notify()
+   if (!current) return loadDetails()
+@@ -65,15 +66,13 @@ export async function setLang(l, showEn, enOnly) {
+   lastShowEn = show
+   lastEnOnly = only
+   const base = baseLang(l)
+-  // The three packs are fetched side by side: one after the other, a start in any language but
+-  // English waited three round trips before Home could draw.
++  // Home only needs UI strings and exercise names. Load instructions on the first detail.
+   const pack = async (packs, key, fallback) => { try { return (await packs[key]()).default } catch (e) { return fallback } }
+-  const [dict, instr, exerciseNames] = await Promise.all([
++  const [dict, exerciseNames] = await Promise.all([
+     base === 'en' ? {} : pack(localePacks, '../locales/' + base + '.js', {}),
+-    base === 'en' || !INSTR_LANGS.includes(base) ? null : pack(instrPacks, '../instr/' + base + '.js', null),
+     base === 'en' || !EXERCISE_NAME_LANGS.includes(base) ? null : pack(exerciseNamePacks, '../exercise-names/' + base + '.js', null),
+   ])
+-  _setLangState(l, derivePack(l, dict), derivePack(l, instr), derivePack(l, exerciseNames), show, only)
++  _setLangState(l, derivePack(l, dict), null, derivePack(l, exerciseNames), show, only)
+   if (detailsLoaded) loadDetails()
+   document.documentElement.lang = l
+   document.documentElement.dir = RTL_LANGS.has(l) ? 'rtl' : 'ltr'
+diff --git a/frontend/src/lib/tour-offer.js b/frontend/src/lib/tour-offer.js
+index 8e3d6b1..b52ac68 100644
+--- a/frontend/src/lib/tour-offer.js
++++ b/frontend/src/lib/tour-offer.js
+@@ -10,7 +10,7 @@
+ import { useEffect, useRef } from 'react'
+ import { useStore } from '../store/useStore.js'
+ import { useUI } from '../store/useUI.js'
+-import { tourState, openTour, readTour, shouldOffer, resumeAt } from './tour.js'
++import { tourState, openTour, readTour, resumeAt } from './tour.js'
+ 
+ /** After the first screen settles: the wait for someone who touches nothing. */
+ export const OFFER_SETTLE_MS = 1200
+@@ -27,8 +27,8 @@ export function offerDue(st = useStore.getState()) {
+   const rec = readTour()
+   const at = resumeAt(rec)
+   if (at) return { kind: 'resume', at }
+-  const synced = !st.user || (st.sync?.status === 'ok' && st.sync.lastSynced > 0)
+-  return shouldOffer(rec, st.S, { synced }) ? { kind: 'offer' } : null
++  // A new tour is available on Home and in Settings. Resume an unfinished one only.
++  return null
+ }
+ 
+ const inField = () => {
+diff --git a/frontend/src/main.jsx b/frontend/src/main.jsx
+index 1f04514..a01764c 100644
+--- a/frontend/src/main.jsx
++++ b/frontend/src/main.jsx
+@@ -11,6 +11,10 @@ import { registerDailyFormSource } from './lib/daily-form.js'
+ import './admin.css'
+ import './coach.css'
+ import './index.css'
++import './voyra.css'
++import { setOfflineBuild } from './lib/build-caps.js'
++import { setLang, baseLang } from './lib/i18n.js'
++import { effectiveLang } from './lib/default-lang.js'
+ import { hideBoot, handOverFromLaunchScreen } from './lib/boot.js'
+ import { guardFocusZoom } from './lib/viewport-zoom.js'
+ import { initBuildCaps } from './lib/channel.js'
+@@ -40,7 +44,13 @@ const render = () => createRoot(document.getElementById('root')).render(
+ // a sync button, not even for a frame. The answer is a few milliseconds; a shell that never
+ // answers still gets its app after a moment.
+ if (MOBILE) Promise.race([initBuildCaps().catch(() => {}), new Promise(r => setTimeout(r, 700))]).then(render)
+-else render()
++else {
++  // Resolve the local profile's language before the first paint.
++  setOfflineBuild(true)
++  const { S } = useStore.getState()
++  const lang = effectiveLang(S, null)
++  setLang(lang, S.enParens?.[baseLang(lang)] ?? true, S.enOnly?.[baseLang(lang)] === true).then(render, render)
++}
+ 
+ // The photos and videos of custom exercises, in every build (the phone and the demo included):
+ // uploads of what the server lacks, the local clean-up, and the plan's files kept offline.
+@@ -53,7 +63,7 @@ startNativeKeyboard()
+ registerDailyFormSource()
+ 
+ // Not in the mobile build: the native shell already serves everything from disk.
+-if (!MOBILE && 'serviceWorker' in navigator && location.protocol === 'https:') {
++if (!MOBILE && 'serviceWorker' in navigator && window.isSecureContext) {
+   navigator.serviceWorker.register('sw.js').catch(() => {})
+   // The plan's exercise media, kept by the worker for a workout opened without a network (#281).
+   // It only fetches ahead while the page runs as the installed app; a tab keeps what it has shown.
+diff --git a/frontend/src/sheets.jsx b/frontend/src/sheets.jsx
+index f3c4f81..376456e 100644
+--- a/frontend/src/sheets.jsx
++++ b/frontend/src/sheets.jsx
+@@ -2088,6 +2088,11 @@ function usageMap(st) {
+ const SAME = '≈'
+ function ExercisePicker({ onPick, title, close, like, actionIcon, backups, askCoach }) {
+   const st = useStore(s => s.S)
++  const initialLength = useRef(st.active?.entries?.length || 0)
++  const added = (st.active?.entries?.length || 0) - initialLength.current
++  const done = added > 0 && <div className="vg-save">
++    <Button variant="primary" onClick={close}>{t('Done')} · 已添加 {added} 个动作</Button>
++  </div>
+   const isSwap = !!like || title === t('Swap exercise') || title === t('Replace exercise') || title === 'Swap exercise' || title === 'Replace exercise'
+   const quickIcon = actionIcon || (isSwap ? 'swap' : 'plus')
+   const quickLabel = e => isSwap
+@@ -2187,6 +2192,7 @@ function ExercisePicker({ onPick, title, close, like, actionIcon, backups, askCo
+       <Button size="sm" variant="ghost" onClick={() => setByMuscle(false)}>{t('All')}</Button>
+     </div>
+     <MuscleExplorer onPick={onPick} pickIcon={quickIcon} />
++    {done}
+   </>
+ 
+   return <>
+@@ -2267,6 +2273,7 @@ function ExercisePicker({ onPick, title, close, like, actionIcon, backups, askCo
+       {similar.map(pickRow)}
+     </div>
+     {remaining.length > shown && <><div style={{ height: 8 }} /><Button ref={moreRef} onClick={() => setShown(s => s + 50)}>{t('Show more')}</Button></>}
++    {done}
+   </>
+ }
+ // `title` names what the pick is for when it is not an add — the routine editor's Replace (#110).
+@@ -3479,7 +3486,9 @@ function ExConfig({ ex, existing, onSave, onDelete, onReplace, close, routine, i
+     {/* What saving does, when it is neither of the two usual things: the routine editor's
+         Replace (#110) seeds this sheet with the slot it replaces, and saving puts the exercise
+         into that slot. */}
+-    <Button variant="primary" disabled={progressionStepInvalid} onClick={save}>{saveLabel || (keepOnClose ? t('Done') : existing ? t('Save') : t('Add to routine'))}</Button>
++    <div className="vg-save">
++      <Button variant="primary" disabled={progressionStepInvalid} onClick={save}>{saveLabel || (keepOnClose ? t('Done') : existing ? t('Save') : t('Add to routine'))}</Button>
++    </div>
+     {isCustomEx(ex) && <><div style={{ height: 8 }} /><Button icon="pencil" onClick={() => { done.current = true; close(); customExSheet(ex) }}>{t('Edit or delete this exercise')}</Button></>}
+     {/* The routine editor's counterpart to a workout's Swap (#110): another exercise in this
+         slot, with the slot's sets, reps, weight, rule and note kept (lib/routines.js). What was
+diff --git a/frontend/src/store/useStore.js b/frontend/src/store/useStore.js
+index 172ca8d..71045fb 100644
+--- a/frontend/src/store/useStore.js
++++ b/frontend/src/store/useStore.js
+@@ -5,7 +5,7 @@ import { localTZ } from '../lib/format.ts'
+ import { t } from '../lib/i18n.js'
+ import { registerCustom, healCustomEx } from '../lib/exercises.ts'
+ import { syncGymInventory } from '../lib/gym-inventory.ts'
+-import { DEMO, DEMO_SEEDED } from '../lib/demo.js'
++import { DEMO } from '../lib/demo.js'
+ import { rememberDefaultLang } from '../lib/default-lang.js'
+ import { guestAllowed } from '../lib/guest.js'
+ import { stateJson } from '../lib/state-json.js'
+@@ -345,18 +345,17 @@ const detectedLang = () => {
+ // merged under a saved copy it would claim that every existing profile never chose.
+ export function freshState() {
+   const s = clone(DEF)
+-  s.lang = detectedLang()
+-  s.langAuto = true
++  s.lang = 'zh'
++  s.langAuto = false
++  s.enParens = { zh: false }
++  s.modules = { seasonal: false, checkin: false }
+   s.weighIn = false
+   // Exercise animations: Small (v1.3.11), a thumbnail beside the exercise name that a tap opens,
+   // so the first set is on screen without scrolling. DEF stays 'full' for a profile saved before.
+   s.gifSize = 'mini'
+-  // The streak's freeze rule is asked once on Home (components/StreakRule.jsx). Only the ask is
+-  // set here, not a rule: a profile without S.streakRule counts as it always did (lib/streak-rule.js).
+-  s.streakRuleAsk = true
+-  // The first workout asks once how it should look, one exercise per page or the whole list
+-  // (components/LayoutPick.jsx). DEF has no mark: a profile from before never gets asked.
+-  s.layoutAsk = true
++  // Open the standard view directly. Layout and streak options stay in Settings.
++  s.streakRuleAsk = false
++  s.layoutAsk = false
+   // The brand's green (1.4.5). DEF stays on the old green, so only a copy made here gets this.
+   s.accent = NEW_ACCENT
+   return s
+@@ -2226,17 +2225,7 @@ export const useStore = create((set, get) => {
+       }
+     },
+ 
+-    // Demo build only: drop the seeded example profile back in (Settings → "Reset demo data").
+-    // Dynamic import so the generator never ships in a self-hosted bundle.
+-    async resetDemo() {
+-      const { buildDemoState } = await import('../lib/demoSeed.js')
+-      markOwed(false)
+-      persist(Object.assign(clone(DEF), { accent: NEW_ACCENT }, buildDemoState()), false)
+-      // The demo's photos and videos were only ever in this browser, and the reset takes them too.
+-      await mediaStore.clearAll().catch(() => {})
+-    },
+-
+-    // Boot: ask the server who we are, then pull.
++    // Boot the local profile. The native and server paths below are unused on Voyra.
+     async boot() {
+       // Mobile build: no backend by default — restore from the file mirror (the durable copy;
+       // localStorage may have been evicted since the last run) and go straight in. Unless this
+@@ -2313,12 +2302,8 @@ export const useStore = create((set, get) => {
+         finishBoot({ needsMobileOnboarding: !remote && !hasData(get().S) })
+         return
+       }
+-      // Demo build (GitHub Pages): no backend at all — seed once, stay in guest mode.
++      // Static web deployment. Keep the local state, including a workout in progress.
+       if (DEMO) {
+-        if (!localStorage.getItem(DEMO_SEEDED)) {
+-          localStorage.setItem(DEMO_SEEDED, '1')
+-          await get().resetDemo()
+-        }
+         get().setGuest(true)
+         finishBoot()
+         return
+diff --git a/frontend/src/views/Home.jsx b/frontend/src/views/Home.jsx
+index 1b5301e..87926e4 100644
+--- a/frontend/src/views/Home.jsx
++++ b/frontend/src/views/Home.jsx
+@@ -1,4 +1,5 @@
+ import TrainerNotice from '../components/TrainerNotice.jsx'
++import { startTour } from '../lib/tour.js'
+ import { lookOnStart } from '../components/WhatsNew.jsx'
+ import { useEffect, useMemo, useState } from 'react'
+ import { useNavigate } from 'react-router-dom'
+@@ -159,14 +160,15 @@ export default function Home() {
+     ? [...loggedToday].sort((a, b) => (a.start || 0) - (b.start || 0)) : null
+ 
+   return <div className="narrow">
+-    <div className="hdr">
++    <div className="hdr vg-head">
++      <a className="iconbtn vg-back" href="/#/?tab=products" aria-label="返回 Voyra 产品"><Icon name="chevronLeft" /></a>
+       <SeasonDeco spot="header-bats" />
+       <div><h1>{user ? t('Hi {0}', user.name) : 'openGym'}</h1><div className="sub">{today.toLocaleDateString(dateLocale(), { weekday: 'long', day: 'numeric', month: 'long' })}</div></div>
+       <button className="iconbtn" data-tour="settings-gear" onClick={() => nav('/settings')} aria-label={trouble ? t('Settings') + ', ' + t('Connection problem') : t('Settings')}><Icon name="gear" />{trouble && <span className="tab-dot" aria-hidden="true" />}</button>
+     </div>
+     <TrainerNotice />
+ 
+-    <div className="card">
++    <div className="card vg-week">
+       {/* A running programme (lib/programmes.js) wrote this week's plan: where it stands, one tap from its screen. */}
+       {progChip && <button type="button" className="chip ichip prog-chip" onClick={() => nav('/plan/programmes')}><Icon name="calendar" /><span>{progChip}</span></button>}
+       {/* A coach week runs by order, not by weekday, so its progress row stands in for the
+@@ -230,7 +232,7 @@ export default function Home() {
+             <div className="lbl2">{t('Today')}{todayOvr && routine && !doneToday ? ' · ' + t('rescheduled') : ''}</div>
+             <div className="ttl">{S.active ? (editingSaved ? S.active.name : t('{0} (in progress)', S.active.name))
+               : doneToday ? (doneToday.name ? t('{0} (done)', doneToday.name) : t('Workout done'))
+-              : routine ? todayName : t('Rest day')}</div>
++              : routine ? todayName : S.routines.length ? t('Rest day') : '安排今日训练'}</div>
+             {next && !doneToday && <div className="ss">{t('Next session: {0}, {1}', t(DAYN[next.weekday]), next.routine.name)}</div>}
+           </div>
+         </div>
+@@ -247,7 +249,8 @@ export default function Home() {
+           and your other routines) is only reachable on a day with nothing planned. The one other
+           way in, "Choose a different workout" on the weigh-in sheet, does not exist when the
+           weigh-in is switched off. This is that door, and it starts nothing on its own. */}
+-      {!S.active && <div style={{ display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: 4, marginTop: 4 }}>
++      {!S.active && !S.routines.length && <Button variant="primary" className="vg-go" icon="play" onClick={() => startOrPreview([])}>{t('Start workout')}</Button>}
++      {!S.active && !!S.routines.length && <div style={{ display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: 4, marginTop: 4 }}>
+         <Button size="sm" variant="ghost" className="dim" icon="swap" onClick={startPickerSheet}>
+           {t('Choose a different workout')}
+         </Button>
+@@ -267,10 +270,9 @@ export default function Home() {
+     {on('motivation') && <WrappedHomeCard S={S} />}
+ 
+     {!S.routines.length && !S.active && (
+-      <div className="card">
+-        <CardHead icon="calendar" title={t('Welcome!')} sub={t('Set up your weekly routine to get going, or grab a ready-made starter plan.')} />
+-        <Button variant="primary" icon="clipboard" onClick={starterPlanSheet}>{t('Load starter plan')}</Button>
+-        <div style={{ height: 8 }} /><Button onClick={() => nav('/plan')}>{t('Build my own plan')}</Button>
++      <div className="vg-starters">
++        <Button icon="clipboard" onClick={starterPlanSheet}>选择训练模板</Button>
++        <Button icon="plus" onClick={() => nav('/plan')}>自建计划</Button>
+       </div>
+     )}
+ 
+@@ -356,5 +358,11 @@ export default function Home() {
+       : S.homeMuscleSets === true && <div className="card wsets-solo"><WeeklySetsHomeLine S={S} onOpen={() => nav('/stats?section=lifts')} /></div> },
+     ]} />
+     <CustomizeLink page="home" />
++    <footer className="vg-foot">
++      <button onClick={() => startTour()}>使用导览</button>
++      <button onClick={() => nav('/settings/data')}>本机数据与备份</button>
++      <a href="./source.tar.gz" download>下载源码</a>
++      <a href="./NOTICE.txt" target="_blank" rel="noopener">开源声明</a>
++    </footer>
+   </div>
+ }
+diff --git a/frontend/src/views/Login.jsx b/frontend/src/views/Login.jsx
+index 4afe04d..ac35d8b 100644
+--- a/frontend/src/views/Login.jsx
++++ b/frontend/src/views/Login.jsx
+@@ -110,11 +110,7 @@ export default function Login() {
+   if (DEMO) return (
+     <div className="narrow" style={wrap}>
+       {head}
+-      <div className="muted" style={{ marginBottom: 30 }}>{t('Live demo. Everything stays in this browser.')}</div>
+-      <Button variant="primary" icon="play" onClick={() => setGuest(true)}>{t('Start the demo')}</Button>
+-      <div className="card small muted" style={{ textAlign: 'start', marginTop: 16 }}>
+-        {t('This demo runs entirely in your browser on example data. Nothing is sent anywhere. Passkey sign-in and sync across your devices come with the openGym server, which you get by self-hosting it.')}
+-      </div>
++      <Button variant="primary" icon="play" onClick={() => setGuest(true)}>{t('Start')}</Button>
+       <div className="dim small" style={{ marginTop: 22, lineHeight: 1.6 }}>
+         <a href={REPO} target="_blank" rel="noopener">{t('Self-host it in a minute →')}</a>
+       </div>
+diff --git a/frontend/src/views/Settings.jsx b/frontend/src/views/Settings.jsx
+index f939a8d..bccb90c 100644
+--- a/frontend/src/views/Settings.jsx
++++ b/frontend/src/views/Settings.jsx
+@@ -196,7 +196,7 @@ export default function Settings({ page = null, find = null, via = null, entryKe
+   const passkeys = usePasskeys(!!user && !DEMO && (page === 'account'))
+   const [credsV, setCredsV] = useState(0)
+   const credsChanged = () => { passkeys.load(); setCredsV(v => v + 1) }
+-  const { update, importConflict, importBackup, setUnit, resetEverything: resetAll, setUser, pullState, pushState, resetDemo } = useStore()
++  const { update, importConflict, importBackup, setUnit, resetEverything: resetAll, setUser, pullState, pushState } = useStore()
+   const toast = useUI(s => s.toast)
+   const fileRef = useRef(null)
+   const importRef = useRef(null)
+@@ -1273,6 +1273,7 @@ export default function Settings({ page = null, find = null, via = null, entryKe
+     </>,
+ 
+     data: () => <>
++      <p className="sect-f">记录仅保存在当前浏览器。清除网站数据或更换设备前，请先导出备份。</p>
+       <Section title={t('Back up')}>
+         <Row icon="share" iconTint="var(--blue)" title={t('Export backup (JSON)')} subtitle={hasMedia ? t('Without photos and videos') : undefined} accessory="chevron" onClick={doExport} tour="data-export" />
+         {hasMedia && <Row icon="share" iconTint="var(--blue)" title={t('Export with photos & videos (.zip)')} accessory="chevron" onClick={doExportZip} />}
+@@ -1323,7 +1324,7 @@ export default function Settings({ page = null, find = null, via = null, entryKe
+         {/* The sideloaded APK comes in three kinds that differ only in the animations built in
+             (lib/apk-variant.js): which one this is, so nobody has to guess from the file size. */}
+         <Row icon="info" iconTint="var(--grey)" title={t('Version')} value={'v' + __APP_VERSION__}
+-          subtitle={MOBILE && selfUpdate ? t('{0} APK, animations at {1} px', VARIANT_NAMES[APK_VARIANT], BUILTIN_PX) : offline ? t('openGym Offline, no internet permission') : undefined} />
++          subtitle={MOBILE && selfUpdate ? t('{0} APK, animations at {1} px', VARIANT_NAMES[APK_VARIANT], BUILTIN_PX) : offline ? 'Voyra · 本机记录版' : undefined} />
+         {MOBILE
+           ? selfUpdate && <Row icon="download" iconTint="var(--green)"
+               title={updateInfo?.hasUpdate ? t('Update to openGym v{0}', updateInfo.latestVersion) : t('Check for updates')}
+@@ -1430,7 +1431,7 @@ export default function Settings({ page = null, find = null, via = null, entryKe
+ 
+       {/* account (demo and mobile builds have nothing to sign in to) */}
+       {/* A local-only phone has no account to hand another device a code for (#551). */}
+-      {!(MOBILE && user) && <Section title={MOBILE ? t('Your data') : DEMO ? t('Demo') : t('Account')}
++      {!(MOBILE && user) && <Section title={MOBILE || DEMO ? t('Your data') : t('Account')}
+         footer={MOBILE ? (offline ? t('This is openGym Offline: Android doesn’t even let it on the internet. Want sync? The normal openGym app can do that, next to this one.') : t('Signing in on your computer too needs your own server. Connect this phone to it, and Add another device then gives the computer a code.')) : null}>
+         {MOBILE ? <>
+           <Row icon="lock" iconTint="var(--acc)" title={t('All data stays on this phone')} subtitle={t('No account, no cloud. Back it up anytime in Data & backup.')} />
+@@ -1439,10 +1440,9 @@ export default function Settings({ page = null, find = null, via = null, entryKe
+             onClick={connectServer} />}
+           <KeptChangesRows />
+         </> : DEMO ? <>
+-          <Row icon="info" iconTint="var(--acc)" title={t('You’re in the demo')} subtitle={t('Example data, stored only in this browser. Go wild and change anything you like.')} />
+-          <Row icon="reset" iconTint="var(--blue)" title={t('Reset demo data')} accessory="chevron"
+-            onClick={() => confirmSheet({ title: t('Reset demo data?'), message: t('Puts the example plan, workouts and weigh-ins back the way they started.'), confirmText: t('Reset'), onConfirm: () => { resetDemo(); nav('/home'); toast(t('Demo data reset')) } })} />
+-          <Row icon="rocket" iconTint="var(--indigo)" title={t('Self-host openGym')} subtitle={t('Passkey sign-in, sync across your devices, your own data.')} accessory="chevron"
++          <Row icon="lock" iconTint="var(--acc)" title="保存在当前浏览器" subtitle="清除网站数据或更换设备前，请先导出备份。" />
++          <Row icon="share" iconTint="var(--blue)" title={t('Data & backup')} accessory="chevron" onClick={() => nav('/settings/data')} />
++          <Row icon="rocket" iconTint="var(--indigo)" title={t('Self-host openGym')} accessory="chevron"
+             onClick={() => window.open(REPO, '_blank', 'noopener')} />
+         </> : user ? <>
+           {community && <Row icon="globe" iconTint="var(--blue)" title={t('Community')} subtitle={t('What people on this server shared')} accessory="chevron" onClick={() => nav('/community')} />}
+@@ -1520,7 +1520,7 @@ function SettingsRoot({ ctx, preview, open, user, sync, home, go, entryKey }) {
+   const set = v => { lastQuery = { q: v, key }; setQ(v) }
+   const hits = q.trim() ? searchSettings(q, ctx) : null
+   // The account card: who this is, and the one line that matters about it.
+-  const acct = DEMO ? { title: t('Demo'), sub: t('Example data, only in this browser.') }
++  const acct = DEMO ? { title: t('Your data'), sub: '保存在当前浏览器 · 导入与导出' }
+     : user ? {
+       title: user.name || t('Account'),
+       sub: sync && sync.status && sync.status !== 'ok' ? t('Sync needs a look') : MOBILE ? t('Synced with your server') : t('Account, devices and sync'),
+diff --git a/frontend/src/views/Workout.jsx b/frontend/src/views/Workout.jsx
+index ff73ba6..2038b42 100644
+--- a/frontend/src/views/Workout.jsx
++++ b/frontend/src/views/Workout.jsx
+@@ -3073,17 +3073,17 @@ function ActiveWorkout() {
+     </>) : <div className="empty"><div className="ico"><Icon name="shuffle" /></div>{t('Freestyle workout. Add your first exercise and off you go.')}</div>}
+ 
+     <div style={{ height: 12 }} />
+-    {!listMode && <div className="row">
++    {!listMode && units.length > 1 && <div className="row">
+       <Button icon="chevronLeft" disabled={unitIdx <= 0} onClick={() => navigateUnit(-1)}>{t('Prev')}</Button>
+       <Button trailingIcon="chevronRight" disabled={unitIdx < 0 || unitIdx >= units.length - 1} onClick={() => navigateUnit(1)}>{t('Next')}</Button>
+     </div>}
+-    {!listMode && <div style={{ height: 10 }} />}
++    {!listMode && units.length > 1 && <div style={{ height: 10 }} />}
+     {wc.exerciseButtons && listMode && A.entries.length > 0 && <div className="muted small" style={{ marginBottom: 6 }}>{t('Move, swap and remove below act on the exercise marked {0}.', t('Current'))}</div>}
+     {/* The end of the workout (redesign 1.4.5, P3): adding an exercise and the session's note are
+         one inset list of two rows, not two centred text buttons 40px apart, so the finish button
+         under them is the one thing that stands out. Wrapping up is when you know how the session
+         went, so the note sits here with the finish rather than in the header. */}
+-    <div className="sect-b wk-end">
++    <div className={'sect-b wk-end' + (!A.entries.length ? ' vg-empty-add' : '')}>
+       <button type="button" className="lrow tap wk-end-row acc" onClick={addExercise}>
+         <Icon name="plusCircle" className="wk-end-i" />
+         <span className="lrow-m"><span className="lrow-t">{t('Add exercise')}</span></span>
+diff --git a/frontend/src/views/settings-pages.js b/frontend/src/views/settings-pages.js
+index 5a1bf4d..f4229e2 100644
+--- a/frontend/src/views/settings-pages.js
++++ b/frontend/src/views/settings-pages.js
+@@ -391,7 +391,6 @@ export const SEARCH = [
+   { page: 'account', title: 'Sign in with passkey', icon: 'fingerprint', tint: 'var(--blue)', kw: 'login sign in log in passkey', when: c => !c.mobile && !c.demo && !c.user && c.webauthn },
+   { page: 'account', title: 'Sign in with password', icon: 'key', tint: 'var(--orange)', kw: 'login sign in log in password', when: c => !c.mobile && !c.demo && !c.user && c.pwOn },
+   { page: 'account', title: 'Create passkey profile', icon: 'plusCircle', tint: 'var(--acc)', kw: 'register account sign up create profile', when: c => !c.mobile && !c.demo && !c.user && c.webauthn },
+-  { page: 'account', title: 'Reset demo data', icon: 'reset', tint: 'var(--blue)', kw: 'demo reset example', when: c => c.demo },
+ ]
+ 
+ // Lower case, accents and other marks dropped, so "théme", "Thème" and "theme" meet.
+diff --git a/frontend/src/voyra.css b/frontend/src/voyra.css
+new file mode 100644
+index 0000000..4215770
+--- /dev/null
++++ b/frontend/src/voyra.css
+@@ -0,0 +1,76 @@
++/* Voyra · mobile web fork of openGym. Respect the app's theme and text-size settings. */
++:lang(zh) body {
++  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
++  letter-spacing: normal;
++}
++.vg-head { align-items: center; margin-block: 10px 18px; }
++.vg-head > div:not(.season) { flex: 1; }
++.vg-head .iconbtn {
++  flex: 0 0 44px;
++  width: 44px;
++  height: 44px;
++  background: var(--surface);
++  color: var(--label);
++  border-radius: 50%;
++  text-decoration: none;
++}
++.vg-head h1 { font-size: 1.8rem; }
++.vg-head .sub { font-size: var(--fs-footnote); }
++.vg-week {
++  padding-top: 9px;
++  background: radial-gradient(ellipse 90% 94% at 5% -20%, color-mix(in srgb,var(--acc) 17%,transparent),transparent),var(--surface);
++  box-shadow: inset 0 0 0 1px color-mix(in srgb,var(--acc) 10%,transparent);
++}
++.vg-week > .row.between .iconbtn { min-width: 44px; min-height: 44px; }
++.vg-week .week { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 2px; }
++.vg-week .wday { min-width: 0; padding-inline: 0; }
++.vg-week .wday .num { display: grid; place-items: center; height: 31px; margin: 2px auto; }
++.vg-week .wday.today .num { max-width: 100%; }
++.vg-week .vg-go { min-height: 52px; margin-top: 8px; }
++.vg-starters {
++  display: grid;
++  grid-template-columns: repeat(2, minmax(0, 1fr));
++  gap: 10px;
++  margin-bottom: 12px;
++}
++.vg-starters .btn { min-height: 54px; padding-inline: 6px; font-size: var(--fs-callout); background: var(--surface); }
++.vg-starters .icn { color: var(--acc-ink); }
++.vg-empty-add .wk-end-row.acc { background: var(--acc); min-height: 52px; }
++.vg-empty-add .wk-end-row.acc :is(.wk-end-i,.lrow-t) { color: var(--on-acc); font-weight: 650; }
++.vg-save {
++  position: sticky;
++  bottom: calc(-20px - var(--sab));
++  z-index: 3;
++  padding: 10px 0 calc(12px + var(--sab));
++  margin-bottom: calc(-12px - var(--sab));
++  background: var(--bg-el);
++}
++:root[data-theme="light"] .vg-save { background: var(--bg); }
++.sheet:has(.vg-save) { scroll-padding-bottom: calc(92px + var(--sab)); }
++body.no-tabbar:has(.sheet .vg-save) #toast { bottom: calc(86px + var(--sab)); }
++@media (max-height: 460px) {
++  .vg-save { position: static; }
++}
++.vg-foot { display: flex; align-items: center; justify-content: center; gap: 0 14px; flex-wrap: wrap; margin-block: 12px; }
++.vg-foot :is(button,a) {
++  display: inline-flex;
++  align-items: center;
++  min-height: 44px;
++  font-size: var(--fs-footnote);
++  text-decoration: none;
++  color: var(--label-2);
++}
++@media (max-width: 374px) {
++  :root { --pad: 12px; }
++  .vg-week { padding-inline: 10px; }
++  .vg-head { gap: 9px; }
++  .vg-starters .btn { font-size: var(--fs-subhead); }
++  .vg-foot { column-gap: 10px; }
++}
++@media (pointer: coarse) {
++  input[type=search], input[type=text], textarea { font-size: max(16px, 1rem); }
++  #tabbar button { touch-action: manipulation; }
++}
++@media (prefers-reduced-motion: reduce) {
++  .vg-week *, .vg-starters * { transition: none; }
++}
+diff --git a/frontend/vite.config.js b/frontend/vite.config.js
+index 4814e1e..38caac8 100644
+--- a/frontend/vite.config.js
++++ b/frontend/vite.config.js
+@@ -113,6 +113,7 @@ export default defineConfig({
+   define: { __APP_VERSION__: JSON.stringify(appVersion), __SEASON_CLOCK__: JSON.stringify(process.env.VITE_SEASON_CLOCK === '1') },
+   plugins: [react(), umami, flavor, swStamp, catalogueMedia],
+   base: './',
++  css: { postcss: { plugins: [] } },
+   server: {
+     // The Coach's core (payload, validator, prompts, HTTP adapters) lives in ../api/coach/core
+     // and is imported by the phone build. vite build and vitest already reach it; the dev

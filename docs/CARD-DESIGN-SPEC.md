@@ -18,7 +18,8 @@ sources:
 - `src/pages/Home.jsx` 在经典版 `Dashboard.jsx` 和海岸版 `CoastDashboard.jsx` 之间切换，选择器在两个页头正中间。新的独立访问等概率选择一个版本。手动选择仅在当前标签页保留，刷新和从工具页返回均保留，新的外部访问重新抽取。
 - `src/lib/home-style.js` 只给当前版本预加载首屏图，主题样式随对应首页挂载，避免相互影响。
 
-- `src/data/showcase-cards.js` 的 `SHOWCASE_GROUPS` 控制成员与顺序。目前展示 4 个产品、2 个 Skills 和 1 个应用。三个视图共用链接、编号与操作文字。海岸版两种视图都显示 `summary`，保留完整说明作为提示。插画卡用 `cover`，动态列表与经典版共用七幅动画。
+- `src/data/showcase-cards.js` 的 `SHOWCASE_GROUPS` 控制成员与顺序。目前展示 5 个产品、2 个 Skills 和 1 个应用。三个视图共用链接、编号与操作文字。海岸版两种视图都显示 `summary`，保留完整说明作为提示。插画卡用 `cover`，动态列表与经典版共用八幅动画。
+- 第 05 张产品卡 openGym 在当前标签页打开 `/opengym/`。哑铃每举起一次，下方亮起一个训练组标记。海岸插画视图复用同一张哑铃矢量图。
 - 经典版使用 `ClassicCard.jsx`、`ClassicScene.jsx` 与 `classic-cards.css`。桌面图文交替，卡片容器窄于 600px 时插画在上。标题与说明不参与透视。每个产品按 ID 注册一幅矢量插画，新增卡片应同步补齐相应动效。
 - 两版共用 `ClassicScene.jsx` 和 `card-scenes.css`，由 `useCardEffects` 管理可见性与指针位置，离开视口或隐藏标签页时暂停插画。开启减少动态效果时，静态画面也要完整表达功能。
 - `src/components/CoastHero.jsx` 用 `picture` 切换横竖构图。640px 以下含 640px 使用竖版，断点须和 `src/lib/home-style.js`、`src/styles/coast.css` 同步。日夜切换仅影响首页，海浪声由点击启动，页面隐藏即停止。

@@ -28,6 +28,7 @@
 .vr-classic .vc-card[data-card-id="timetable"]    { --accent: #b54a14; --tint: #ffebcd; --shade: #ffca8c; }
 .vr-classic .vc-card[data-card-id="voyraai-mall"] { --accent: #6f37c9; --tint: #ece1ff; --shade: #d0b7ff; }
 .vr-classic .vc-card[data-card-id="health"]       { --accent: #c72e53; --tint: #ffe2e7; --shade: #ffbbcd; }
+.vr-classic .vc-card[data-card-id="opengym"]     { --accent: #386408; --tint: #edfbcf; --shade: #c2ec76; }
 .vr-classic .vc-card[data-card-id="mathmodel"]    { --accent: #007866; --tint: #d5f7ed; --shade: #8ce1d6; }
 .vr-classic .vc-card[data-card-id="editorial"]    { --accent: #955511; --tint: #fff2c6; --shade: #ffd971; }
 .vr-classic .vc-card[data-card-id="checkin"]      { --accent: #066ba8; --tint: #d1f4ff; --shade: #82d9f9; }

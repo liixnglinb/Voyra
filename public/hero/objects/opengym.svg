@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" fill="none">
+  <defs>
+    <linearGradient id="steel" x2="0" y2="1">
+      <stop stop-color="#627880"/><stop offset=".18" stop-color="#faffff"/>
+      <stop offset=".34" stop-color="#d9edf2"/><stop offset=".58" stop-color="#9fb2be"/>
+      <stop offset=".78" stop-color="#51657a"/><stop offset="1" stop-color="#adbfcd"/>
+    </linearGradient>
+    <linearGradient id="rubber" x2="0" y2="1">
+      <stop stop-color="#243549"/><stop offset=".13" stop-color="#536378"/>
+      <stop offset=".22" stop-color="#708594"/><stop offset=".32" stop-color="#334657"/>
+      <stop offset=".71" stop-color="#132234"/><stop offset=".85" stop-color="#0a1120"/>
+      <stop offset="1" stop-color="#213148"/>
+    </linearGradient>
+    <linearGradient id="edge" x2=".4" y2="1">
+      <stop stop-color="#eaff9f"/><stop offset=".22" stop-color="#c4fb51"/>
+      <stop offset=".64" stop-color="#9ade20"/><stop offset="1" stop-color="#62a211"/>
+    </linearGradient>
+    <linearGradient id="ring" x2="1" y2=".6">
+      <stop stop-color="#284604"/><stop offset=".4" stop-color="#7db81a"/><stop offset="1" stop-color="#d6ff65"/>
+    </linearGradient>
+    <linearGradient id="cap" x2=".76" y2="1">
+      <stop stop-color="#71899b"/><stop offset=".48" stop-color="#25374b"/><stop offset="1" stop-color="#0c1728"/>
+    </linearGradient>
+    <pattern id="mesh" width="7" height="7" patternUnits="userSpaceOnUse">
+      <path d="M0 0L7 7M0 7L7 0" stroke="#23374a" stroke-width=".9" opacity=".7"/>
+    </pattern>
+    <g id="plate">
+      <path d="M0-70H32C50-70 62-39 62 0S50 70 32 70H0Z" fill="url(#rubber)"/>
+      <ellipse rx="31" ry="70" fill="url(#cap)" stroke="#708494" stroke-width="1.1"/>
+      <ellipse rx="25" ry="61" fill="url(#ring)"/>
+      <ellipse cx="-1" rx="22" ry="54" fill="#182839"/>
+      <ellipse cx="-3" rx="15" ry="37" fill="url(#cap)"/>
+      <path d="M6-69C23-69 36-37 36 0S23 69 6 69H17C34 69 47 38 47 0S34-69 17-69Z" fill="url(#edge)"/>
+      <path d="M5-68H32M23-52H52" stroke="#e3f3ff" stroke-width="2" opacity=".32" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <g transform="translate(160 160) rotate(-30)">
+    <use href="#plate" transform="translate(92) scale(.78)"/>
+    <use href="#plate" x="61"/>
+    <rect x="-94" y="-17" width="158" height="34" rx="6" fill="url(#steel)"/>
+    <rect x="-76" y="-15" width="112" height="30" fill="url(#mesh)" opacity=".55"/>
+    <rect x="46" y="-20" width="11" height="40" rx="4" fill="url(#steel)"/>
+    <use href="#plate" x="-111"/>
+    <use href="#plate" transform="translate(-130) scale(.78)"/>
+    <path d="M-143-17H-130V17H-143Z" fill="url(#steel)"/>
+    <ellipse cx="-143" rx="7" ry="17" fill="#cbe4eb" stroke="#faffff"/>
+    <ellipse cx="-144" rx="4" ry="11" fill="#3c5063"/>
+  </g>
+</svg>

@@ -209,6 +209,23 @@ export const SHOWCASE_CARDS = [
     },
   },
   {
+    id: 'opengym',
+    cover: '/hero/objects/opengym.svg',
+    summary: '安排每周训练，跟着动作示范逐组记录。',
+    seq: '05',
+    no: '05 / 健身训练',
+    name: 'openGym',
+    desc: '从动作库编排训练，记录每组重量和次数，用休息计时器控制节奏，回看训练趋势。',
+    cta: '打开训练',
+    href: '/opengym/',
+    staticPage: true,
+    family: 'life',
+    tone: 'paper',
+    layout: 'stage',
+    Icon: 'Dumbbell',
+    stage: { kind: 'opengym', title: '逐组训练' },
+  },
+  {
     id: 'unicomp',
     seq: '05',
     no: '05 / 学科竞赛',
@@ -819,7 +836,7 @@ export const SHOWCASE_CARDS = [
 
 /** 按 Tab 分组，首页仅展示当前保留的卡片；历史下载地址继续兼容。 */
 export const SHOWCASE_GROUPS = {
-  products: ['api', 'timetable', 'voyraai-mall', 'health'],
+  products: ['api', 'timetable', 'voyraai-mall', 'health', 'opengym'],
   skills: ['mathmodel', 'editorial'],
   apps: ['checkin'],
 };

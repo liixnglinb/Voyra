@@ -6,7 +6,11 @@ const downloadRoutes = new Set(['/modelflow/', '/checkin/', '/local-toolbox/', '
 const rewriteDownloads = (server) => {
   server.middlewares.use((req, _res, next) => {
     const url = new URL(req.url || '/', 'http://127.0.0.1')
-    if (downloadRoutes.has(url.pathname)) req.url = `${url.pathname}index.html${url.search}`
+    if (url.pathname === '/opengym') {
+      _res.writeHead(308, { Location: '/opengym/' + url.search })
+      return _res.end()
+    }
+    if (downloadRoutes.has(url.pathname) || url.pathname === '/opengym/') req.url = `${url.pathname}index.html${url.search}`
     next()
   })
 }

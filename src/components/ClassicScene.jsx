@@ -387,11 +387,41 @@ function Attendance() {
   );
 }
 
+function Gym({ cover }) {
+  return (
+    <>
+      <Shadow y={199} width={119} />
+      <circle cx="180" cy="111" r="77" stroke="white" strokeWidth="7" opacity=".58" />
+      <circle className="vc-gym-ring" cx="180" cy="111" r="77" pathLength="100"
+        transform="rotate(-90 180 111)" stroke="#73b118" strokeWidth="7"
+        strokeLinecap="round" strokeDasharray="100" />
+      <g className="vc-gym-lift">
+        <image href={cover} x="60" y="-5" width="240" height="240" />
+      </g>
+      <g transform="translate(132 192)">
+        <rect width="96" height="30" rx="15" fill="#172a30" stroke="#caff6c" strokeWidth="1.4" />
+        {[0, 1, 2].map(i => (
+          <g key={i} transform={'translate(' + (22 + i * 26) + ' 15)'}>
+            <circle r="9" fill="#42515b" />
+            <g className={'vc-gym-set vc-gym-set-' + i}>
+              <circle r="9" fill="#bbf755" />
+              <path d="M-4 0 -1 3 4-3" stroke="#1c3421" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+            </g>
+          </g>
+        ))}
+      </g>
+      <Glint x={73} y={73} r={12} color="#84bd25" delay={-.8} />
+      <Glint x={286} y={161} r={12} /><Glint x={96} y={44} r={6} />
+    </>
+  );
+}
+
 const scenes = {
   api: Gateway,
   timetable: Calendar,
   'voyraai-mall': Shop,
   health: Health,
+  opengym: Gym,
   mathmodel: Model,
   editorial: Translation,
   checkin: Attendance,
@@ -407,7 +437,7 @@ export default function ClassicScene({ card }) {
           <stop offset="1" stopColor="currentColor" stopOpacity="0" />
         </radialGradient>
       </defs>
-      {Scene ? <Scene stage={card.stage} /> : (
+      {Scene ? <Scene stage={card.stage} cover={card.cover} /> : (
         card.cover ? <image href={card.cover} width="360" height="236" /> : <Glint x={180} y={118} r={50} />
       )}
     </svg>
