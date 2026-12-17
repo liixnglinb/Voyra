@@ -9,8 +9,11 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="学习通签到助手 — 签到这件小事，不必再费心。">
 <meta property="og:description" content="Android 独立运行 · IM 实时推送 · 位置自动签到 · 二维码扫码确认 · 纯开源无广告">
-<link rel="icon" href="/checkin/favicon.png">
-<link rel="stylesheet" href="/checkin/site.css?v=2">
+<link rel="icon" href="/checkin/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/checkin/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/checkin/icon-192.png">
+<link rel="apple-touch-icon" href="/checkin/apple-touch-icon.png">
+<link rel="stylesheet" href="/checkin/site.css?v=3">
 <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
@@ -19,7 +22,7 @@
 <header class="site-head" id="siteHead">
   <div class="nav-shell">
     <a class="brand" href="/#/?tab=apps" aria-label="Voyra 应用">
-      <img src="/checkin/favicon.png" width="31" height="31" alt="">
+      <img src="/checkin/icon-192.png" width="31" height="31" alt="">
       <span>签到助手 <small>by Voyra</small></span>
     </a>
     <nav class="nav-links" aria-label="页面导航">
@@ -61,13 +64,15 @@
       <span class="stage-tag"><i aria-hidden="true"></i>LISTENING</span>
       <span class="stage-label">界面示意 · 示例数据</span>
 
-      <div class="float-card float-a">
-        <span class="float-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
-        <span><b>位置签到已完成<span class="float-badge">成功</span></b><small>高等数学 · 刚刚</small></span>
-      </div>
-      <div class="float-card float-b">
-        <span class="float-ico green" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5h2M18 5h2v2M20 17v2h-2M6 19H4v-2"/><rect x="7" y="7" width="10" height="10" rx="2"/></svg></span>
-        <span><b>课程位置 3 / 4</b><small>已设位置 · 自动提交中</small></span>
+      <div class="stage-side">
+        <div class="float-card float-a">
+          <span class="float-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+          <span><b>位置签到已完成<span class="float-badge">成功</span></b><small>高等数学 · 刚刚</small></span>
+        </div>
+        <div class="float-card float-b">
+          <span class="float-ico green" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5h2M18 5h2v2M20 17v2h-2M6 19H4v-2"/><rect x="7" y="7" width="10" height="10" rx="2"/></svg></span>
+          <span><b>课程位置 3 / 4</b><small>已设位置 · 自动提交中</small></span>
+        </div>
       </div>
 
       <div class="phone-wrap">
@@ -78,7 +83,7 @@
               <span><span class="p-signal" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="p-battery" aria-hidden="true"></span></span>
             </div>
             <div class="p-head">
-              <h4>签到助手</h4>
+              <span class="p-brand"><img src="/checkin/icon-192.png" width="22" height="22" alt=""><h4>签到助手</h4></span>
               <span class="p-pill"><i></i>监听中</span>
             </div>
             <div class="p-card">
@@ -242,7 +247,7 @@
         <h2>准备好，<br>少操一份心。</h2>
         <p>Android 独立运行，不需要电脑。安装前请确认手机系统为 Android 8.0 及以上，并允许系统浏览器下载 APK。</p>
         <div class="dl-app">
-          <img src="/checkin/favicon.png" width="44" height="44" alt="">
+          <img src="/checkin/icon-192.png" width="44" height="44" alt="">
           <span><b>学习通签到助手</b><small>把签到这件小事，交给后台</small></span>
           <span class="dl-ver"><span data-version>v3.23.20</span> · APK</span>
         </div>
@@ -362,7 +367,7 @@
   <div class="wrap">
     <div class="foot-main">
       <div class="foot-brand">
-        <img src="/checkin/favicon.png" width="38" height="38" alt="">
+        <img src="/checkin/icon-192.png" width="38" height="38" alt="">
         <span><b>学习通签到助手</b><small>Voyra · 把灵感，变成真正好用的小工具。</small></span>
       </div>
       <div class="foot-links">
