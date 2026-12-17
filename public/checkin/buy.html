@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>开通会员 · 学习通签到助手</title>
+<meta name="theme-color" content="#f4efe6">
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; background: #f4efe6; color: #1f2937;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    display: flex; align-items: center; justify-content: center; padding: 24px;
+  }
+  .card {
+    width: 100%; max-width: 440px; background: #fff; border-radius: 20px; padding: 28px 24px;
+    box-shadow: 0 18px 50px rgba(79, 70, 229, .12); border: 1px solid rgba(79, 70, 229, .08);
+  }
+  h1 { margin: 0 0 6px; font-size: 22px; }
+  .sub { color: #6b7280; font-size: 13px; line-height: 1.6; }
+  .price {
+    margin: 20px 0; padding: 18px; border-radius: 14px; text-align: center;
+    background: linear-gradient(135deg, #eef2ff, #f5f3ff); border: 1px solid #e0e7ff;
+  }
+  .price b { font-size: 30px; color: #4f46e5; }
+  ol { margin: 0; padding-left: 20px; color: #374151; font-size: 14px; line-height: 1.9; }
+  .btn {
+    display: block; width: 100%; margin-top: 20px; padding: 14px 18px; border-radius: 12px; border: 0;
+    background: #4f46e5; color: #fff; font-size: 16px; font-weight: 600; text-align: center; text-decoration: none;
+    cursor: pointer;
+  }
+  .btn[disabled] { background: #c7d2fe; cursor: not-allowed; }
+  .hint { margin-top: 14px; font-size: 12px; color: #9ca3af; line-height: 1.6; }
+  a.back { display: inline-block; margin-top: 16px; color: #4f46e5; font-size: 13px; text-decoration: none; }
+</style>
+</head>
+<body>
+  <main class="card">
+    <h1>学习通签到助手 · 会员</h1>
+    <p class="sub">免费试用 3 次成功签到；用完后开通月卡继续使用自动签到与二维码确认。</p>
+    <div class="price"><b>6 元</b><span> / 30 天</span></div>
+    <ol>
+      <li>点击下方按钮前往购买月卡，获取<strong>卡密</strong>（形如 <code>SC-XXXX-XXXX-XXXX-XXXX</code>）</li>
+      <li>回到 App →「我的」→「会员与续费」</li>
+      <li>粘贴卡密点「兑换」即可生效</li>
+      <li>可反复购买叠加时长：未到期在原到期时间上顺延 30 天，已过期从兑换时起算</li>
+    </ol>
+    <a class="btn" id="buy-btn" href="#" rel="noopener">去购买月卡</a>
+    <div class="hint">一码一机、一次性使用，请勿把卡密分享给他人；每个卡密仅可在首次兑换的设备上生效。</div>
+    <a class="back" href="./">← 返回下载页</a>
+  </main>
+  <script>
+    // 发卡平台商品链接：把下面空字符串替换成你自己的发卡链接（例如 https://example.com/buy/xxx）
+    const FAKA_URL = ''
+    const btn = document.getElementById('buy-btn')
+    if (/^https?:\/\//i.test(FAKA_URL)) {
+      btn.href = FAKA_URL
+      btn.target = '_blank'
+    } else {
+      btn.removeAttribute('href')
+      btn.setAttribute('disabled', '')
+      btn.textContent = '购买通道准备中（请先配置发卡链接）'
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>学习通签到助手 · 卡密管理</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f3f4f6; color: #111827; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; padding: 20px; }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .sub { color: #6b7280; font-size: 13px; margin-bottom: 16px; }
+  .card { background: #fff; border-radius: 14px; padding: 16px; margin-bottom: 14px; box-shadow: 0 4px 16px rgba(0,0,0,.05); }
+  label { display: block; font-size: 12px; color: #4b5563; margin: 10px 0 4px; }
+  input, textarea { width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 9px; font-size: 14px; font-family: inherit; }
+  button { padding: 10px 16px; border: 0; border-radius: 9px; background: #4f46e5; color: #fff; font-size: 14px; cursor: pointer; }
+  button:disabled { opacity: .5; cursor: not-allowed; }
+  button.ghost { background: #eef2ff; color: #4338ca; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; }
+  .row > div { flex: 1; min-width: 120px; }
+  pre { background: #0f172a; color: #e2e8f0; border-radius: 10px; padding: 12px; overflow: auto; font-size: 12px; line-height: 1.6; white-space: pre-wrap; word-break: break-all; max-height: 300px; }
+  .msg { font-size: 13px; margin-top: 8px; color: #4f46e5; min-height: 18px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>学习通签到助手 · 卡密管理</h1>
+  <p class="sub">使用 Voyra 现有管理密码登录（与 /modelflow/admin 相同）。卡密只存哈希，明文只在生成时显示一次。</p>
+
+  <div class="card">
+    <div class="row">
+      <div><label>管理员密码</label><input id="pass" type="password" autocomplete="current-password" placeholder="输入管理密码" /></div>
+      <button id="btn-login">连接</button>
+    </div>
+    <div class="msg" id="msg"></div>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <div><label>生成数量（1-100）</label><input id="count" type="number" min="1" max="100" value="10" /></div>
+      <div><label>天数</label><input id="days" type="number" min="1" value="30" /></div>
+      <div><label>备注（可选）</label><input id="note" maxlength="60" placeholder="如：首发批次" /></div>
+      <button id="btn-gen">生成卡密</button>
+    </div>
+    <div class="msg" id="gen-msg"></div>
+    <pre id="codes-out" hidden></pre>
+    <button id="btn-copy" class="ghost" hidden style="margin-top:8px">复制全部卡密</button>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <div><label>设备 ID（给用户补天数）</label><input id="grant-device" placeholder="64 位设备标识" /></div>
+      <div><label>天数</label><input id="grant-days" type="number" min="1" value="30" /></div>
+      <button id="btn-grant">加天数</button>
+    </div>
+    <div class="msg" id="grant-msg"></div>
+  </div>
+
+  <div class="card">
+    <button id="btn-stats" class="ghost">刷新统计</button>
+    <pre id="stats-out" style="margin-top:10px">尚未加载</pre>
+  </div>
+</div>
+<script>
+  const $ = (id) => document.getElementById(id)
+  const API = '/api/checkin/admin'
+  $('pass').value = sessionStorage.getItem('checkin_admin_pass') || ''
+  function headers() { return { 'Content-Type': 'application/json', 'X-Admin-Pass': $('pass').value.trim() } }
+  async function call(path, body, method = 'POST') {
+    const res = await fetch(API + path, { method, headers: headers(), body: body ? JSON.stringify(body) : undefined })
+    let data = null
+    try { data = await res.json() } catch (e) {}
+    if (!data || !data.ok) throw new Error((data && data.msg) || ('请求失败 ' + res.status))
+    return data
+  }
+  async function loadStats() {
+    try {
+      const d = await call('/stats', null, 'GET')
+      $('stats-out').textContent = JSON.stringify(d, null, 2)
+      $('msg').textContent = '已连接'
+      sessionStorage.setItem('checkin_admin_pass', $('pass').value.trim())
+    } catch (e) { $('msg').textContent = e.message }
+  }
+  $('btn-login').addEventListener('click', loadStats)
+  $('btn-stats').addEventListener('click', loadStats)
+  $('btn-gen').addEventListener('click', async () => {
+    const btn = $('btn-gen'); btn.disabled = true; $('gen-msg').textContent = '生成中…'
+    try {
+      const d = await call('/codes', { count: Number($('count').value) || 1, days: Number($('days').value) || 30, note: $('note').value || '' })
+      const text = d.codes.map((c) => c.code + '  (' + c.days + '天)').join('\n')
+      $('codes-out').textContent = text; $('codes-out').hidden = false; $('btn-copy').hidden = false
+      $('gen-msg').textContent = '生成成功，共 ' + d.codes.length + ' 个（明文只显示这一次，请立即复制保存）'
+      sessionStorage.setItem('checkin_admin_pass', $('pass').value.trim())
+    } catch (e) { $('gen-msg').textContent = e.message } finally { btn.disabled = false }
+  })
+  $('btn-copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText($('codes-out').textContent); $('gen-msg').textContent = '已复制到剪贴板' } catch (e) { $('gen-msg').textContent = '复制失败，请手动选择复制' }
+  })
+  $('btn-grant').addEventListener('click', async () => {
+    const btn = $('btn-grant'); btn.disabled = true; $('grant-msg').textContent = '提交中…'
+    try {
+      const d = await call('/grant', { deviceId: $('grant-device').value.trim(), days: Number($('grant-days').value) || 30, note: $('note').value || '' })
+      $('grant-msg').textContent = '已增加 ' + d.addedDays + ' 天，当前到期时间：' + new Date(d.expireAt).toLocaleString()
+      sessionStorage.setItem('checkin_admin_pass', $('pass').value.trim())
+    } catch (e) { $('grant-msg').textContent = e.message } finally { btn.disabled = false }
+  })
+</script>
+</body>
+</html>
