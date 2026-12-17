@@ -11,57 +11,226 @@
   body {
     margin: 0; min-height: 100vh; background: #f4efe6; color: #1f2937;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-    display: flex; align-items: center; justify-content: center; padding: 24px;
+    display: flex; align-items: center; justify-content: center; padding: 20px;
   }
   .card {
-    width: 100%; max-width: 440px; background: #fff; border-radius: 20px; padding: 28px 24px;
+    width: 100%; max-width: 460px; background: #fff; border-radius: 20px; padding: 24px 20px;
     box-shadow: 0 18px 50px rgba(79, 70, 229, .12); border: 1px solid rgba(79, 70, 229, .08);
   }
-  h1 { margin: 0 0 6px; font-size: 22px; }
-  .sub { color: #6b7280; font-size: 13px; line-height: 1.6; }
+  h1 { margin: 0 0 6px; font-size: 21px; }
+  .sub { color: #6b7280; font-size: 13px; line-height: 1.6; margin: 0; }
   .price {
-    margin: 20px 0; padding: 18px; border-radius: 14px; text-align: center;
+    margin: 16px 0; padding: 16px; border-radius: 14px; text-align: center;
     background: linear-gradient(135deg, #eef2ff, #f5f3ff); border: 1px solid #e0e7ff;
   }
   .price b { font-size: 30px; color: #4f46e5; }
-  ol { margin: 0; padding-left: 20px; color: #374151; font-size: 14px; line-height: 1.9; }
+  ol { margin: 0; padding-left: 20px; color: #374151; font-size: 14px; line-height: 1.85; }
   .btn {
-    display: block; width: 100%; margin-top: 20px; padding: 14px 18px; border-radius: 12px; border: 0;
+    display: block; width: 100%; margin-top: 16px; padding: 14px 18px; border-radius: 12px; border: 0;
     background: #4f46e5; color: #fff; font-size: 16px; font-weight: 600; text-align: center; text-decoration: none;
     cursor: pointer;
   }
   .btn[disabled] { background: #c7d2fe; cursor: not-allowed; }
-  .hint { margin-top: 14px; font-size: 12px; color: #9ca3af; line-height: 1.6; }
-  a.back { display: inline-block; margin-top: 16px; color: #4f46e5; font-size: 13px; text-decoration: none; }
+  .btn.soft { background: #eef2ff; color: #4338ca; }
+  .hint { margin-top: 12px; font-size: 12px; color: #9ca3af; line-height: 1.6; }
+  a.back { display: inline-block; margin-top: 14px; color: #4f46e5; font-size: 13px; text-decoration: none; }
+  .hidden { display: none !important; }
+  .order-box { margin-top: 16px; border: 1px solid #e5e7eb; border-radius: 14px; padding: 14px; }
+  .order-line { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; padding: 4px 0; }
+  .order-line span:first-child { color: #6b7280; }
+  .order-no { font-family: ui-monospace, Menlo, Consolas, monospace; font-weight: 600; color: #111827; }
+  .qrs { display: flex; gap: 12px; margin-top: 12px; }
+  .qr { flex: 1; border: 1px solid #e5e7eb; border-radius: 12px; padding: 10px; text-align: center; }
+  .qr img { width: 100%; max-width: 180px; aspect-ratio: 1; object-fit: contain; background: #fff; border-radius: 8px; display: block; margin: 0 auto 6px; }
+  .qr b { font-size: 13px; color: #374151; }
+  .pay-amt { text-align: center; margin: 10px 0 2px; font-size: 15px; color: #374151; }
+  .pay-amt b { color: #dc2626; font-size: 22px; }
+  .status-line { margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: #f9fafb; font-size: 13px; color: #374151; line-height: 1.6; }
+  .status-line.ok { background: #ecfdf5; color: #065f46; }
+  .status-line.warn { background: #fffbeb; color: #92400e; }
+  .code-box { margin-top: 10px; padding: 12px; border-radius: 10px; background: #eef2ff; text-align: center; }
+  .code-box code { font-size: 18px; font-weight: 700; color: #3730a3; letter-spacing: .5px; word-break: break-all; }
 </style>
 </head>
 <body>
-  <main class="card">
-    <h1>学习通签到助手 · 会员</h1>
-    <p class="sub">免费试用 3 次成功签到；用完后开通月卡继续使用自动签到与二维码确认。</p>
-    <div class="price"><b>6 元</b><span> / 30 天</span></div>
+<main class="card">
+  <h1>学习通签到助手 · 会员</h1>
+  <p class="sub">免费试用 3 次成功签到；用完后开通月卡（6 元 / 30 天）继续使用自动签到与二维码确认，可反复购买叠加时长。</p>
+
+  <div id="step-intro">
+    <div class="price"><b>¥<span id="price-text">6.00</span></b><span> / <span id="days-text">30</span> 天</span></div>
     <ol>
-      <li>点击下方按钮前往购买月卡，获取<strong>卡密</strong>（形如 <code>SC-XXXX-XXXX-XXXX-XXXX</code>）</li>
-      <li>回到 App →「我的」→「会员与续费」</li>
-      <li>粘贴卡密点「兑换」即可生效</li>
-      <li>可反复购买叠加时长：未到期在原到期时间上顺延 30 天，已过期从兑换时起算</li>
+      <li>点击下方按钮生成订单（金额固定 ¥6.00）</li>
+      <li>用微信 / 支付宝扫描页面上的收款码，<strong>手动输入 6.00 元</strong> 付款（转账备注填订单号后 4 位）</li>
+      <li>付款后等待卖家核对到账，页面会自动显示结果</li>
+      <li>到账后自动为你开通（或显示卡密回 App 兑换），返回 App →「我的 → 会员与续费 → 刷新」即可</li>
     </ol>
-    <a class="btn" id="buy-btn" href="#" rel="noopener">去购买月卡</a>
-    <div class="hint">一码一机、一次性使用，请勿把卡密分享给他人；每个卡密仅可在首次兑换的设备上生效。</div>
-    <a class="back" href="./">← 返回下载页</a>
-  </main>
-  <script>
-    // 发卡平台商品链接：把下面空字符串替换成你自己的发卡链接（例如 https://example.com/buy/xxx）
-    const FAKA_URL = ''
-    const btn = document.getElementById('buy-btn')
-    if (/^https?:\/\//i.test(FAKA_URL)) {
-      btn.href = FAKA_URL
-      btn.target = '_blank'
-    } else {
-      btn.removeAttribute('href')
-      btn.setAttribute('disabled', '')
-      btn.textContent = '购买通道准备中（请先配置发卡链接）'
+    <button class="btn" id="btn-create">生成订单并去付款</button>
+    <div class="hint" id="intro-hint"></div>
+  </div>
+
+  <div id="step-order" class="hidden">
+    <div class="order-box">
+      <div class="order-line"><span>订单号</span><span class="order-no" id="order-no">—</span></div>
+      <div class="order-line"><span>应付金额</span><span><b>¥<span id="order-amount">6.00</span></b></span></div>
+      <div class="order-line"><span>会员时长</span><span id="order-days">30 天</span></div>
+    </div>
+
+    <div class="pay-amt">请向卖家付款 <b>¥<span id="pay-amount">6.00</span></b></div>
+    <div class="qrs">
+      <div class="qr" id="qr-wechat-wrap">
+        <img id="qr-wechat" alt="微信收款码" />
+        <b>微信收款码</b>
+      </div>
+      <div class="qr" id="qr-alipay-wrap">
+        <img id="qr-alipay" alt="支付宝收款码" />
+        <b>支付宝收款码</b>
+      </div>
+    </div>
+    <div class="hint" id="pay-tips"></div>
+    <div class="status-line warn" id="status-line">等待付款并等待卖家确认到账…</div>
+
+    <div id="paid-box" class="hidden">
+      <div id="paid-activated" class="status-line ok hidden"></div>
+      <div id="paid-code-wrap" class="hidden">
+        <div class="status-line ok">已确认到账！请复制下方卡密，回到 App →「我的 → 会员与续费」输入兑换：</div>
+        <div class="code-box"><code id="paid-code">—</code></div>
+        <button class="btn soft" id="btn-copy-code">复制卡密</button>
+      </div>
+    </div>
+
+    <button class="btn soft" id="btn-refresh-status">我已付款，刷新状态</button>
+    <button class="btn soft" id="btn-new-order" style="background:#fff;color:#6b7280;border:1px solid #e5e7eb">重新生成订单</button>
+    <div class="hint">付款后若长时间未确认，请把订单号发给卖家核对。本页面每 4 秒自动查询一次状态。</div>
+  </div>
+
+  <a class="back" href="./">← 返回下载页</a>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id)
+  const API = 'https://lxlrwxs.top/api/checkin'
+  const params = new URLSearchParams(location.search)
+  const deviceParam = (params.get('device') || '').trim().toLowerCase()
+  const deviceId = /^[a-f0-9]{16,80}$/.test(deviceParam) ? deviceParam : ''
+  let payConfig = { priceCents: 600, days: 30, payee: '', wechatQr: '/checkin/pay-wechat.png', alipayQr: '/checkin/pay-alipay.png', tips: '' }
+  let current = null
+  let pollTimer = null
+
+  function yuan(cents) { return (Math.max(0, Number(cents) || 0) / 100).toFixed(2) }
+  function setStatus(text, cls) {
+    const el = $('status-line')
+    el.textContent = text
+    el.className = 'status-line' + (cls ? ' ' + cls : '')
+  }
+  async function post(path, body) {
+    const res = await fetch(API + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) })
+    let data = null
+    try { data = await res.json() } catch (e) {}
+    if (!data || data.ok === false) throw new Error((data && data.msg) || ('请求失败 ' + res.status))
+    return data
+  }
+
+  async function loadConfig() {
+    try {
+      const res = await fetch('/checkin/pay-config.json?t=' + Date.now(), { cache: 'no-store' })
+      const cfg = await res.json()
+      if (cfg && typeof cfg === 'object') payConfig = { ...payConfig, ...cfg }
+    } catch (e) {}
+    $('price-text').textContent = yuan(payConfig.priceCents)
+    $('days-text').textContent = String(payConfig.days || 30)
+    if (payConfig.tips) $('pay-tips').textContent = payConfig.tips
+  }
+
+  function setupQr(imgId, wrapId, url) {
+    const img = $(imgId), wrap = $(wrapId)
+    if (!url) { wrap.classList.add('hidden'); return }
+    img.onload = () => wrap.classList.remove('hidden')
+    img.onerror = () => wrap.classList.add('hidden')
+    img.src = url
+  }
+
+  function showOrder(order) {
+    current = order
+    try { sessionStorage.setItem('checkin_order', JSON.stringify(order)) } catch (e) {}
+    $('step-intro').classList.add('hidden')
+    $('step-order').classList.remove('hidden')
+    $('order-no').textContent = order.orderNo
+    $('order-amount').textContent = yuan(order.amountCents)
+    $('pay-amount').textContent = yuan(order.amountCents)
+    $('order-days').textContent = (order.days || 30) + ' 天'
+    setupQr('qr-wechat', 'qr-wechat-wrap', payConfig.wechatQr)
+    setupQr('qr-alipay', 'qr-alipay-wrap', payConfig.alipayQr)
+    const payeeHint = payConfig.payee ? `收款人：${payConfig.payee}；` : ''
+    $('pay-tips').textContent = `${payeeHint}${payConfig.tips || ''}`
+    pollTimer && clearInterval(pollTimer)
+    pollTimer = setInterval(checkStatus, 4000)
+    checkStatus()
+  }
+
+  async function checkStatus() {
+    if (!current) return
+    try {
+      const d = await post('/order/status', { orderNo: current.orderNo, token: current.token })
+      if (d.status === 'pending') {
+        setStatus('订单已生成，等待付款并由卖家确认到账…（已付款可点下方刷新）', 'warn')
+        return
+      }
+      if (d.status === 'cancelled') {
+        pollTimer && clearInterval(pollTimer)
+        setStatus('订单已取消，请重新生成订单。', 'warn')
+        return
+      }
+      if (d.status === 'paid') {
+        pollTimer && clearInterval(pollTimer)
+        $('paid-box').classList.remove('hidden')
+        $('btn-refresh-status').classList.add('hidden')
+        if (d.activated) {
+          $('paid-activated').classList.remove('hidden')
+          const exp = d.expireAt ? new Date(d.expireAt) : null
+          const p = (n) => String(n).padStart(2, '0')
+          const expText = exp ? `${exp.getFullYear()}-${p(exp.getMonth() + 1)}-${p(exp.getDate())} ${p(exp.getHours())}:${p(exp.getMinutes())}` : ''
+          $('paid-activated').textContent = `已确认到账，会员已开通${expText ? '，有效期至 ' + expText : ''}。请返回 App →「我的 → 会员与续费」点「刷新」即可使用。`
+          setStatus('已确认到账，会员已自动开通', 'ok')
+        } else {
+          $('paid-code-wrap').classList.remove('hidden')
+          $('paid-code').textContent = d.code || ''
+          setStatus('已确认到账，卡密已发放', 'ok')
+        }
+      }
+    } catch (e) {
+      setStatus('查询订单失败：' + e.message + '（稍后自动重试）', 'warn')
     }
-  </script>
+  }
+
+  $('btn-create').addEventListener('click', async () => {
+    const btn = $('btn-create'); btn.disabled = true; btn.textContent = '创建订单中…'
+    try {
+      const d = await post('/order/create', deviceId ? { deviceId } : {})
+      showOrder({ orderNo: d.orderNo, token: d.token, amountCents: d.amountCents, days: d.days })
+    } catch (e) {
+      $('intro-hint').textContent = '创建订单失败：' + e.message
+    } finally { btn.disabled = false; btn.textContent = '生成订单并去付款' }
+  })
+  $('btn-refresh-status').addEventListener('click', checkStatus)
+  $('btn-new-order').addEventListener('click', () => {
+    pollTimer && clearInterval(pollTimer)
+    try { sessionStorage.removeItem('checkin_order') } catch (e) {}
+    current = null
+    $('paid-box').classList.add('hidden')
+    $('btn-refresh-status').classList.remove('hidden')
+    $('step-order').classList.add('hidden')
+    $('step-intro').classList.remove('hidden')
+  })
+  $('btn-copy-code').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText($('paid-code').textContent); setStatus('卡密已复制，请回 App 兑换', 'ok') } catch (e) { setStatus('复制失败，请长按卡密手动复制', 'warn') }
+  })
+
+  ;(async () => {
+    await loadConfig()
+    let saved = null
+    try { saved = JSON.parse(sessionStorage.getItem('checkin_order') || 'null') } catch (e) {}
+    if (saved && saved.orderNo && saved.token) showOrder(saved)
+  })()
+</script>
 </body>
 </html>

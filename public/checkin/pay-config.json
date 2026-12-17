@@ -1,0 +1,8 @@
+{
+  "priceCents": 600,
+  "days": 30,
+  "payee": "",
+  "wechatQr": "/checkin/pay-wechat.png",
+  "alipayQr": "/checkin/pay-alipay.png",
+  "tips": "请按订单金额 6.00 元付款，付款备注填写订单号后 4 位；卖家确认到账后页面会自动更新。"
+}
