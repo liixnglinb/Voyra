@@ -1,8 +1,0 @@
-{
-  "priceCents": 600,
-  "days": 30,
-  "payee": "",
-  "wechatQr": "",
-  "alipayQr": "/checkin/pay-alipay.jpg",
-  "tips": "请使用支付宝扫下方收款码，金额已固定为 ¥6.00；付款备注可填写订单号后 4 位，便于卖家核对。支付后请等待卖家确认到账。"
-}
