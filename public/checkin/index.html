@@ -1,290 +1,387 @@
 <!doctype html>
-<html lang="zh-CN"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>学习通签到助手 · 签到这件小事，少一点操心。 — Voyra</title>
-<meta name="description" content="装在手机上后台监听课程活动：位置签到自动完成，二维码签到用手机扫码。Android 独立运行，不需要电脑。"><link rel="icon" href="/checkin/favicon.png">
-<link rel="stylesheet" href="/design-system/landing-cards.css?v=1">
-<script defer src="/design-system/landing-cards.js?v=1"></script>
-<script defer src="/design-system/download-pages.js?v=20261022"></script>
-<style>
-:root{
-  --bg:#0c0e12;--bg-soft:#11141a;--card:#171a21;--card-2:#1c2029;--line:#272c36;--line-soft:#1f232c;
-  --ink:#e9ebef;--ink-2:#a9afbb;--ink-3:#737a88;
-  --accent:#e8622a;--accent-ink:#fff;--accent-soft:rgba(232,98,42,.14);--accent-line:rgba(232,98,42,.32);
-  --ok:#3fb950;--warn:#d29922;
-  --r:18px;--r-sm:12px;--r-pill:999px;--max:1120px;
-  --shadow:0 18px 44px -18px rgba(0,0,0,.7);
-}
-*{box-sizing:border-box}
-body{--vr-line:var(--line);--vr-brand:var(--accent);--vr-shadow:0 4px 12px #0001;--vr-shadow-hover:var(--shadow)}
-body [data-voyra-landing-card][data-pointer-active]{border-color:var(--accent-line)}
-body [data-voyra-landing-card]::after{background:radial-gradient(340px circle at var(--landing-x,50%) var(--landing-y,50%),#ff8e4f19,transparent 75%)}
-html,body{margin:0;padding:0}
-body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",Roboto,sans-serif;font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-img{display:block;max-width:100%}
-.wrap{width:min(var(--max),calc(100% - 40px));margin:0 auto}
-.skip{position:absolute;left:-999px;top:8px;background:var(--accent);color:#fff;padding:8px 14px;border-radius:var(--r-sm);z-index:50}
-.skip:focus{left:12px}
-.ic{width:18px;height:18px;flex:none}
-
-/* 顶栏 */
-.top{position:sticky;top:0;z-index:30;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--line-soft)}
-.top-in{display:flex;align-items:center;gap:18px;height:60px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.01em}
-.brand img{width:30px;height:30px;border-radius:9px}
-.nav{margin-left:auto;display:flex;align-items:center;gap:22px;color:var(--ink-2);font-size:14px}
-.nav a:hover{color:var(--ink)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 18px;border-radius:var(--r-pill);border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14px;font-weight:600;cursor:pointer;transition:transform .16s ease,background-color .16s ease,border-color .16s ease}
-.btn:hover{border-color:var(--ink-3)}
-.btn:active{transform:scale(.98)}
-.btn-sm{height:36px;padding:0 14px;font-size:13px}
-.btn-accent{background:var(--accent);border-color:transparent;color:var(--accent-ink)}
-.btn-accent:hover{background:#f0703a;border-color:transparent}
-.link{display:inline-flex;align-items:center;gap:6px;color:var(--ink-2);font-size:14px}
-.link:hover{color:var(--accent)}
-
-/* Hero */
-.hero{padding:64px 0 40px}
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.14em;color:var(--ink-3);text-transform:uppercase}
-.eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--accent)}
-.eyebrow span{color:var(--line)}
-h1{margin:16px 0 14px;font-size:clamp(34px,5.2vw,54px);line-height:1.12;font-weight:700;letter-spacing:-.02em}
-h1 em{font-style:normal;color:var(--accent)}
-.lead{margin:0 0 26px;color:var(--ink-2);font-size:16px;max-width:34em}
-.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
-.release-line{display:flex;flex-wrap:wrap;gap:10px 16px;margin:22px 0 0;color:var(--ink-3);font-size:13px}
-.release-line b{color:var(--ink);font-weight:600}
-.promises{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.promises span{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border:1px solid var(--line);border-radius:var(--r-pill);background:var(--card);color:var(--ink-2);font-size:12.5px}
-.promises svg{color:var(--ok)}
-
-/* Hero 右侧：软件状态卡 */
-.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
-.panel-head{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line-soft)}
-.panel-head img{width:34px;height:34px;border-radius:10px}
-.panel-title{display:flex;flex-direction:column;line-height:1.3}
-.panel-title strong{font-size:15px}
-.panel-title small{color:var(--ink-3);font-size:12px}
-.pill{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:var(--r-pill);background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:600}
-.pill i{width:6px;height:6px;border-radius:50%;background:var(--accent)}
-.panel-body{padding:16px 18px 18px}
-.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.metrics div{padding:12px;border-radius:var(--r-sm);background:var(--card-2);border:1px solid var(--line-soft)}
-.metrics span{display:block;color:var(--ink-3);font-size:12px}
-.metrics strong{display:block;margin-top:2px;font-size:22px;font-weight:700}
-.metrics small{margin-left:2px;color:var(--ink-3);font-size:12px;font-weight:500}
-.rows-title{display:flex;justify-content:space-between;margin:16px 0 8px;color:var(--ink-3);font-size:12px}
-.rows{display:flex;flex-direction:column;gap:8px}
-.row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--r-sm);background:var(--card-2);border:1px solid var(--line-soft)}
-.row-ic{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--bg-soft);color:var(--ink-2)}
-.row b{display:block;font-size:13.5px;font-weight:600}
-.row small{color:var(--ink-3);font-size:12px}
-.tag{margin-left:auto;padding:2px 9px;border-radius:var(--r-pill);background:var(--bg-soft);border:1px solid var(--line);color:var(--ink-2);font-size:11.5px;font-weight:600;white-space:nowrap}
-.tag.is-ok{color:var(--ok);border-color:rgba(63,185,80,.32);background:rgba(63,185,80,.1)}
-.tag.is-wait{color:var(--warn);border-color:rgba(210,153,34,.32);background:rgba(210,153,34,.1)}
-.caption{display:flex;justify-content:space-between;gap:12px;margin-top:12px;color:var(--ink-3);font-size:12px}
-
-/* 通用区块 */
-.section{padding:56px 0}
-.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:24px}
-.kicker{font-size:12px;letter-spacing:.14em;color:var(--ink-3);text-transform:uppercase}
-h2{margin:8px 0 0;font-size:clamp(24px,3.2vw,32px);line-height:1.2;font-weight:700;letter-spacing:-.01em}
-.section-head p{margin:0;color:var(--ink-2);font-size:14px;text-align:right}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.card{padding:20px;border-radius:var(--r);background:var(--card);border:1px solid var(--line)}
-.card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
-.card-ic{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:var(--accent-soft);color:var(--accent)}
-.card-no{color:var(--line);font-size:13px;font-weight:700;letter-spacing:.06em}
-.card h3{margin:0 0 8px;font-size:16px;font-weight:600}
-.card p{margin:0;color:var(--ink-2);font-size:13.5px}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;counter-reset:s}
-.step{display:flex;gap:12px;padding:18px;border-radius:var(--r);background:var(--card);border:1px solid var(--line)}
-.step>span{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:var(--bg-soft);border:1px solid var(--line);color:var(--ink-2);font-size:12px;font-weight:700}
-.step h3{margin:2px 0 6px;font-size:15px;font-weight:600}
-.step p{margin:0;color:var(--ink-2);font-size:13.5px}
-
-/* 下载 */
-.download{display:grid;grid-template-columns:.9fr 1.1fr;gap:14px}
-.dl-intro,.dl-main{padding:22px;border-radius:var(--r);background:var(--card);border:1px solid var(--line)}
-.dl-intro img{width:52px;height:52px;border-radius:15px;margin:14px 0 12px}
-.dl-intro h2{margin:0 0 8px}
-.dl-intro p{margin:0;color:var(--ink-2);font-size:13.5px}
-.dl-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px;color:var(--ink-3);font-size:12.5px}
-.ver{padding:2px 9px;border-radius:var(--r-pill);background:var(--accent-soft);color:var(--accent);font-weight:600}
-.src-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;color:var(--ink-3);font-size:12.5px}
-.srcs{display:flex;gap:8px;margin-bottom:14px}
-.srcs button{flex:1;height:36px;border-radius:var(--r-sm);border:1px solid var(--line);background:var(--card-2);color:var(--ink-2);font-size:13px;font-weight:600;cursor:pointer}
-.srcs button[aria-pressed="true"]{border-color:var(--accent-line);background:var(--accent-soft);color:var(--accent)}
-.opt{padding:16px;border-radius:var(--r-sm);background:var(--card-2);border:1px solid var(--line-soft)}
-.opt + .opt{margin-top:12px}
-.opt.is-recommended{border-color:var(--accent-line);background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 10%,var(--card-2)),var(--card-2))}
-.opt.is-recommended .opt-head h3{font-size:17px}
-.opt-head{display:flex;align-items:center;gap:10px}
-.opt-head h3{margin:0;font-size:16px;font-weight:600}
-.opt-head span{padding:1px 8px;border-radius:var(--r-pill);background:var(--bg-soft);border:1px solid var(--line);color:var(--ink-2);font-size:11.5px}
-.opt-head .rec-badge{margin-left:auto;background:var(--accent);border-color:transparent;color:var(--accent-ink);font-weight:700}
-.opt p{margin:6px 0 12px;color:var(--ink-2);font-size:13px}
-.opt .btn{width:100%}
-.opt.is-compact{padding:11px 13px}
-.opt.is-compact .opt-head h3{font-size:13.5px}
-.opt.is-compact .opt-head span{font-size:11px;padding:1px 6px}
-.opt.is-compact p{margin:4px 0 8px;font-size:11.5px;line-height:1.5;color:var(--ink-3)}
-.opt.is-compact .file-meta{margin-bottom:8px;font-size:11px}
-.opt.is-compact .btn{min-height:36px;height:36px;font-size:12.5px}
-.opt.is-compact .opt-links{margin-top:8px;font-size:12px;gap:10px}
-.opt-links{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;color:var(--ink-2);font-size:13px}
-.opt-links button{border:0;background:none;color:inherit;font:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:0}
-.opt-links a:hover,.opt-links button:hover{color:var(--accent)}
-.file-meta{display:flex;gap:8px;margin-bottom:12px;color:var(--ink-3);font-size:12px}
-.file-meta span{padding:1px 8px;border-radius:6px;background:var(--bg-soft);border:1px solid var(--line)}
-.dp-checksum{display:flex;align-items:center;gap:10px;margin-top:12px;padding:10px 12px;border-radius:var(--r-sm);background:var(--bg-soft);border:1px solid var(--line-soft);font-size:12px;color:var(--ink-3)}
-.dp-checksum code{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink-2);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-.dp-checksum button{border:1px solid var(--line);background:var(--card);color:var(--ink-2);border-radius:8px;padding:4px 10px;font-size:12px;cursor:pointer}
-.hint{margin:12px 0 0;color:var(--ink-3);font-size:12px}
-
-/* FAQ */
-.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:24px}
-.faq details{padding:14px 16px;border-radius:var(--r-sm);background:var(--card);border:1px solid var(--line);margin-bottom:10px}
-.faq summary{display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;font-weight:600;font-size:14.5px;list-style:none}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary span{color:var(--ink-3);font-size:18px;line-height:1}
-.faq details[open] summary span{transform:rotate(45deg)}
-.faq details p{margin:10px 0 0;color:var(--ink-2);font-size:13.5px}
-
-/* 页脚 */
-.foot{border-top:1px solid var(--line-soft);padding:28px 0 36px;color:var(--ink-3);font-size:13px}
-.foot-top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
-.foot-top strong{color:var(--ink);letter-spacing:.12em;font-size:13px}
-.foot-top p{margin:0}
-.foot-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
-
-/* 下载后的点星引导：右下角小卡片，点一下去 GitHub 授权，授权后由 /checkin-star/callback 自动点星 */
-.star-tip{position:fixed;right:20px;bottom:20px;z-index:70;display:flex;align-items:stretch;max-width:min(380px,calc(100% - 32px));border:1px solid var(--line);border-radius:var(--r);background:var(--card);box-shadow:var(--shadow);animation:star-tip-in .32s cubic-bezier(.2,0,0,1) both}
-.star-tip[hidden]{display:none}
-.star-tip-main{display:flex;flex:1;min-width:0;align-items:center;gap:12px;padding:12px 4px 12px 14px}
-.star-tip-ico{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:12px;background:var(--accent-soft);color:var(--accent);transition:transform .2s ease}
-.star-tip-ico svg{width:22px;height:22px;fill:currentColor}
-.star-tip-main:hover .star-tip-ico{transform:scale(1.08)}
-.star-tip-text{display:flex;flex-direction:column;gap:1px;min-width:0}
-.star-tip-text b{font-size:14px;font-weight:600}
-.star-tip-text small{color:var(--ink-2);font-size:12.5px}
-.star-tip-close{flex:none;align-self:flex-start;width:32px;height:32px;margin:6px 6px 0 0;border:0;border-radius:var(--r-pill);background:none;color:var(--ink-3);font-size:18px;line-height:1;cursor:pointer}
-.star-tip-close:hover{background:var(--card-2);color:var(--ink)}
-@keyframes star-tip-in{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
-/* 窄屏：通栏贴底（往上抬一点，别压住底部的轻提示） */
-@media (max-width:900px){.star-tip{left:16px;right:16px;bottom:76px;max-width:none}}
-
-/* 轻提示（download-pages.js 用） */
-.dp-toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:60;padding:10px 16px;border-radius:var(--r-pill);background:var(--card);border:1px solid var(--line);color:var(--ink);font-size:13px;box-shadow:var(--shadow)}
-.dp-toast[hidden]{display:none}
-
-@media (max-width:900px){
-  .hero-grid,.download,.faq{grid-template-columns:1fr}
-  .cards,.steps{grid-template-columns:1fr}
-  .section-head{flex-direction:column;align-items:flex-start}
-  .section-head p{text-align:left}
-  .nav a[href^="#"]{display:none}
-}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-</style>
-</head><body>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>学习通签到助手 — 签到这件小事，不必再费心。</title>
+<meta name="description" content="学习通签到助手：装在手机上的 Android 后台监听工具。IM 实时推送老师发布的签到，位置签到自动完成、二维码签到扫码确认。纯开源、无广告、账号本地加密。">
+<meta name="theme-color" content="#f4efe6">
+<meta property="og:type" content="website">
+<meta property="og:title" content="学习通签到助手 — 签到这件小事，不必再费心。">
+<meta property="og:description" content="Android 独立运行 · IM 实时推送 · 位置自动签到 · 二维码扫码确认 · 纯开源无广告">
+<link rel="icon" href="/checkin/favicon.png">
+<link rel="stylesheet" href="/checkin/site.css?v=1">
+</head>
+<body>
 <a class="skip" href="#main">跳到正文</a>
-<header class="top"><div class="wrap top-in"><a class="brand" href="/#/?tab=apps"><img src="/checkin/favicon.png" width="30" height="30" alt=""><span>签到助手</span></a><nav class="nav" aria-label="页面导航"><a href="#features">功能</a><a href="#start">使用方式</a><a href="#faq">常见问题</a><a href="https://github.com/liixnglinb/Superstar-checkin" target="_blank" rel="noopener noreferrer" aria-label="GitHub 开源仓库（新标签页）"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1-5-3-7-3m14 6v-4a4 4 0 0 0-1-3c4-.5 6-2 6-6a5 5 0 0 0-1-3 5 5 0 0 0 0-4s-2-.5-4 2a14 14 0 0 0-8 0C6 1.5 4 2 4 2a5 5 0 0 0 0 4 5 5 0 0 0-1 3c0 4 2 5.5 6 6a4 4 0 0 0-1 3v4"/></svg></a></nav><a class="btn btn-sm" href="#download">获取应用</a></div></header>
+
+<header class="site-head" id="siteHead">
+  <div class="nav-shell">
+    <a class="brand" href="/#/?tab=apps" aria-label="Voyra 应用">
+      <img src="/checkin/favicon.png" width="31" height="31" alt="">
+      <span>签到助手 <small>by Voyra</small></span>
+    </a>
+    <nav class="nav-links" aria-label="页面导航">
+      <a href="#features">功能</a>
+      <a href="#start">使用方式</a>
+      <a href="#download">下载</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+    <a class="nav-github" href="https://github.com/liixnglinb/Superstar-checkin" target="_blank" rel="noopener noreferrer" aria-label="GitHub 开源仓库（新标签页）">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1-5-3-7-3m14 6v-4a4 4 0 0 0-1-3c4-.5 6-2 6-6a5 5 0 0 0-1-3 5 5 0 0 0 0-4s-2-.5-4 2a14 14 0 0 0-8 0C6 1.5 4 2 4 2a5 5 0 0 0 0 4 5 5 0 0 0-1 3c0 4 2 5.5 6 6a4 4 0 0 0-1 3v4"/></svg>
+    </a>
+    <a class="nav-cta" href="#download"><i aria-hidden="true"></i>获取应用</a>
+  </div>
+</header>
 
 <main id="main">
-<section class="hero"><div class="wrap hero-grid">
-  <div>
-    <div class="eyebrow"><i></i>SUPERSTAR CHECK-IN<span>BY VOYRA</span></div>
-    <h1>签到这件小事，<br><em>少一点操心。</em></h1>
-    <p class="lead">装在手机上后台监听课程活动：位置签到自动完成，二维码签到用手机扫码；普通、拍照与手势签到不代签，留给你自己在学习通里完成。Android 独立运行，不需要电脑。</p>
-    <div class="hero-actions">
-      <a class="btn btn-accent" href="https://github.com/liixnglinb/Superstar-checkin/releases/latest/download/SuperstarCheckin-stable-android.apk" data-download-kind="apk"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2h10v20H7zM10 18h4"/></svg>下载 Android 正式版</a>
-      <a class="link" href="#features">先看看功能 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
-    </div>
-    <p class="release-line"><b data-version>v3.23.19</b><span>Android 8.0 及以上</span></p>
-    <div class="promises">
-      <span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>后台监听</span>
-      <span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>位置 + 扫码签到</span>
-      <span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>手机独立运行</span>
-    </div>
-  </div>
-  <div class="panel" aria-label="软件界面示意">
-    <div class="panel-head"><img src="/checkin/favicon.png" width="34" height="34" alt=""><div class="panel-title"><strong>签到助手</strong><small>今天，状态不错。</small></div><span class="pill"><i></i>监听中</span></div>
-    <div class="panel-body">
-      <div class="metrics"><div><span>监听课程</span><strong>08<small>门</small></strong></div><div><span>今日已完成</span><strong>03<small>次</small></strong></div><div><span>待处理</span><strong>01<small>项</small></strong></div></div>
-      <div class="rows-title"><span>最近活动</span><span>查看全部</span></div>
-      <div class="rows">
-        <div class="row"><span class="row-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16M3 3l9 2 9-2v16l-9 2-9-2z"/></svg></span><span><b>高等数学</b><small>位置签到 · 08:20</small></span><em class="tag is-ok">已完成</em></div>
-        <div class="row"><span class="row-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16M3 3l9 2 9-2v16l-9 2-9-2z"/></svg></span><span><b>大学英语</b><small>位置签到 · 10:15</small></span><em class="tag is-ok">已完成</em></div>
-        <div class="row"><span class="row-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5M7 12h10"/></svg></span><span><b>线性代数</b><small>二维码签到 · 待处理</small></span><em class="tag is-wait">待处理</em></div>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy reveal">
+      <div class="eyebrow"><span class="eyebrow-dot"></span>ANDROID APP<span class="eyebrow-sep"></span>BY VOYRA</div>
+      <h1>签到这件小事，<br><em>不必再费心。</em></h1>
+      <p class="lead">把它装在手机上，后台替你盯着课程活动：<strong>位置签到自动完成</strong>，<strong>二维码签到扫码确认</strong>。不用守着手机，也不用定闹钟。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" data-download-kind="apk" href="https://github.com/liixnglinb/Superstar-checkin/releases/latest/download/SuperstarCheckin-stable-android.apk">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4"/></svg>
+          下载 Android 正式版
+          <span class="btn-arrow" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+        </a>
+        <a class="btn btn-ghost" href="#start">先看看它怎么工作</a>
       </div>
-      <div class="caption"><span>界面示意 · 示例数据</span><span>更少干扰，更清楚的日常</span></div>
+      <div class="hero-meta">
+        <span><b data-version>v3.23.19</b> · Android 8.0+</span>
+        <span>体积约 3 MB</span>
+        <span>纯开源 · 无广告</span>
+      </div>
+    </div>
+
+    <div class="hero-stage reveal d1" aria-label="软件界面示意">
+      <span class="stage-tag"><i aria-hidden="true"></i>LISTENING</span>
+      <span class="stage-label">界面示意 · 示例数据</span>
+
+      <div class="float-card float-a">
+        <span class="float-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+        <span><b>位置签到已完成<span class="float-badge">成功</span></b><small>高等数学 · 刚刚</small></span>
+      </div>
+      <div class="float-card float-b">
+        <span class="float-ico green" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5h2M18 5h2v2M20 17v2h-2M6 19H4v-2"/><rect x="7" y="7" width="10" height="10" rx="2"/></svg></span>
+        <span><b>课程位置 3 / 4</b><small>已设位置 · 自动提交中</small></span>
+      </div>
+
+      <div class="phone-wrap">
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="p-status">
+              <span>09:41</span>
+              <span><span class="p-signal" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="p-battery" aria-hidden="true"></span></span>
+            </div>
+            <div class="p-head">
+              <h4>签到助手</h4>
+              <span class="p-pill"><i></i>监听中</span>
+            </div>
+            <div class="p-card">
+              <div class="p-card-top">
+                <span class="p-status-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 7v5l3 2"/></svg></span>
+                <span><b>正在守护签到</b><small>3/4 门课已设位置 · 二维码需扫码</small></span>
+              </div>
+              <div class="p-progress" aria-hidden="true"><i></i></div>
+            </div>
+            <div class="p-tiles">
+              <div class="p-tile is-accent">
+                <span class="p-tile-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+                <span><b>课程签到位置</b><small>按课程设位置</small></span>
+              </div>
+              <div class="p-tile">
+                <span class="p-tile-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5h3M17 5h3v3M20 16v3h-3M7 19H4v-3"/><rect x="8" y="8" width="8" height="8" rx="1.5"/></svg></span>
+                <span><b>扫码签到</b><small>相机 / 相册</small></span>
+              </div>
+            </div>
+            <div class="p-sec"><span>最近签到</span><span>全部记录</span></div>
+            <div class="p-list">
+              <div class="p-row">
+                <span class="p-avatar a">高</span>
+                <span class="p-row-main"><b>高等数学</b><small>位置签到 · 09:38</small></span>
+                <span class="p-tag ok">成功</span>
+              </div>
+              <div class="p-row">
+                <span class="p-avatar b">线</span>
+                <span class="p-row-main"><b>线性代数</b><small>二维码签到 · 待扫码</small></span>
+                <span class="p-tag wait">待处理</span>
+              </div>
+            </div>
+            <div class="p-nav" aria-hidden="true">
+              <span class="is-active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>签到</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4zM8 9h8M8 13h5"/></svg>课程</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.2"/><path d="M5 20c.8-3.4 3.5-5.2 7-5.2s6.2 1.8 7 5.2"/></svg>我的</span>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
-</div></section>
 
-<section class="section" id="features"><div class="wrap">
-  <div class="section-head"><div><span class="kicker">DESIGNED FOR THE EVERYDAY</span><h2>把零散的签到，变成清楚的日常。</h2></div><p>让该看见的信息清楚一点，<br>让每天的操作轻一点。</p></div>
-  <div class="cards">
-    <article class="card"><div class="card-top"><span class="card-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9M12 7a5 5 0 1 0 5 5M12 12l8-8"/></svg></span><span class="card-no">01</span></div><h3>后台有在工作，看得见</h3><p>Android 以后台常驻通知 + IM 实时推送监听，老师一发布签到手机就收到。账号状态、课程监听和处理结果都有明确反馈。</p></article>
-    <article class="card"><div class="card-top"><span class="card-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5M7 12h10"/></svg></span><span class="card-no">02</span></div><h3>不同签到，集中处理</h3><p>位置签到自动完成，二维码签到用手机扫码或从相册选图；普通、拍照与手势签到不代签，需要你自己在学习通里完成。</p></article>
-    <article class="card"><div class="card-top"><span class="card-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2h10v20H7zM10 18h4"/></svg></span><span class="card-no">03</span></div><h3>手机独立运行</h3><p>装在手机上自己监听，不需要电脑；每门课在地图上选一次签到位置，扫码签到可以只签指定账号。</p></article>
+  <div class="wrap trust-strip reveal d2" aria-label="核心特点">
+    <div class="trust-item"><span class="trust-num">01</span><span><b>IM 实时推送</b><small>老师一发布就到，不靠轮询</small></span></div>
+    <div class="trust-item"><span class="trust-num">02</span><span><b>位置签到自动完成</b><small>每门课设一次位置即可</small></span></div>
+    <div class="trust-item"><span class="trust-num">03</span><span><b>二维码扫码确认</b><small>相机或相册识图，10 分钟有效</small></span></div>
+    <div class="trust-item"><span class="trust-num">04</span><span><b>账号本地加密</b><small>不上传服务器，纯开源无广告</small></span></div>
   </div>
-</div></section>
+</section>
 
-<section class="section" id="start"><div class="wrap">
-  <div class="section-head"><div><span class="kicker">A SIMPLE START</span><h2>三步，进入日常。</h2></div><p>先把第一次使用理顺，<br>接下来交给自己的节奏。<br><a class="link" href="/checkin/intro.html">查看完整使用介绍 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></p></div>
-  <div class="steps">
-    <div class="step"><span>01</span><div><h3>安装并登录</h3><p>Android 装 APK（系统会提示允许安装未知应用），登录学习通账号。</p></div></div>
-    <div class="step"><span>02</span><div><h3>选择课程</h3><p>检查课程列表，给每门课设好预设位置（选位置签到时也会自动保存）。</p></div></div>
-    <div class="step"><span>03</span><div><h3>确认监听状态</h3><p>保持联网运行，按提示处理需要人工完成的事项（如二维码签到）。</p></div></div>
-  </div>
-</div></section>
+<section class="section" id="features">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div><span class="kicker">THE QUIET ENGINE</span><h2>把复杂的后台，<br>收进一块安静的界面。</h2></div>
+      <p>该看见的状态清楚一点，该处理的事情轻一点。你只需要上课，剩下的交给它。</p>
+    </div>
+    <div class="bento">
+      <article class="bento-card bento-im reveal">
+        <div class="bento-top">
+          <span class="bento-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12a7 7 0 0 1 14 0"/><path d="M8 12a4 4 0 0 1 8 0"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><path d="M12 12v8"/></svg></span>
+          <span class="bento-num">01 / IM PUSH</span>
+        </div>
+        <div class="signal-viz" aria-hidden="true"><span></span><span></span><span></span><strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12a7 7 0 0 1 14 0"/><path d="M8 12a4 4 0 0 1 8 0"/><circle cx="12" cy="12" r="1"/></svg></strong></div>
+        <h3>IM 实时推送，老师一发就到</h3>
+        <p>每个学习通账号一条独立长连接，不靠定时轮询、不按课表猜。登录态失效会尝试自动恢复，仍失败时明确提醒你重新登录。</p>
+        <span class="mini-foot"><i></i>一发布就收到</span>
+      </article>
 
-<section class="section" id="download"><div class="wrap download">
-  <div class="dl-intro"><span class="kicker">MAKE IT YOURS</span><img src="/checkin/favicon.png" width="52" height="52" alt=""><h2>准备好，少操一份心。</h2><p>最推荐直接下载 Android 正式版：体积最小（约 3 MB），安装即用。Android 8.0 及以上，安装时需要允许「安装未知应用」，运行监听时需要稳定网络并允许应用后台运行。另有自带 Chromium 内核的 Android 预览版，可与正式版并存。</p><div class="dl-meta"><span class="ver" data-version>v3.23.19</span><span data-release-state>正在读取发布信息</span></div><p style="margin-top:16px"><a class="link" href="https://github.com/liixnglinb/Superstar-checkin/releases" target="_blank" rel="noopener noreferrer">查看更新记录 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></p></div>
-  <div class="dl-main">
-    <div class="src-head"><span>下载线路</span><span data-source-status aria-live="polite">国内镜像</span></div>
-    <div class="srcs" role="group" aria-label="选择下载线路"><button type="button" data-source="mirror" aria-pressed="true">国内镜像</button><button type="button" data-source="backup" aria-pressed="false">备用镜像</button><button type="button" data-source="direct" aria-pressed="false">官方直连</button></div>
-    <article class="opt is-recommended">
-      <div class="opt-head"><h3>Android 正式版</h3><span class="rec-badge">最推荐 · 体积最小</span></div>
-      <p>装在手机上自己监听 · 位置签到自动完成，二维码签到用手机扫码</p>
-      <div class="file-meta"><span data-size="apk">3.1 MB</span><span>APK</span></div>
-      <a class="btn btn-accent" data-download-kind="apk" href="https://github.com/liixnglinb/Superstar-checkin/releases/latest/download/SuperstarCheckin-stable-android.apk"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4"/></svg>下载正式版</a>
-      <div class="opt-links"><button type="button" data-copy-kind="apk"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8h13v13H8zM16 8V3H3v13h5"/></svg>复制链接</button><a href="https://github.com/liixnglinb/Superstar-checkin/releases/latest/download/SuperstarCheckin-stable-android.apk" data-download-kind="apk" data-fixed-source="direct">GitHub 直连 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div>
-    </article>
-    <article class="opt">
-      <div class="opt-head"><h3>Android 预览版</h3><span>自带 Chromium 内核</span></div>
-      <p>不依赖系统 WebView · 申请屏幕最高刷新率（60 / 120Hz）· 默认关闭磨砂；与正式版并存，装上后需重新登录</p>
-      <div class="file-meta"><span data-size="apk-preview">136.6 MB</span><span>APK</span></div>
-      <a class="btn" data-download-kind="apk-preview" href="https://github.com/liixnglinb/Superstar-checkin/releases/download/v3.21.19-preview.3/SuperstarCheckin-3.21.19-preview.3-openwebview.apk"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4"/></svg>下载预览版</a>
-      <div class="opt-links"><button type="button" data-copy-kind="apk-preview"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8h13v13H8zM16 8V3H3v13h5"/></svg>复制链接</button><a href="https://github.com/liixnglinb/Superstar-checkin/releases/download/v3.21.19-preview.3/SuperstarCheckin-3.21.19-preview.3-openwebview.apk" data-download-kind="apk-preview" data-fixed-source="direct">GitHub 直连 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div>
-    </article>
-    <div class="dp-checksum" hidden><span>SHA-256</span><code data-sha></code><button type="button" data-copy-sha>复制校验值</button></div>
-    <p class="hint" data-download-hint>下载未开始时，可切换线路或使用 GitHub 直连。微信 / QQ 内置浏览器装不了 APK，请用系统浏览器打开本页。</p>
-  </div>
-</div></section>
+      <article class="bento-card bento-loc reveal d1">
+        <div class="bento-top">
+          <span class="bento-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+          <span class="bento-num">02 / LOCATION</span>
+        </div>
+        <div class="loc-viz" aria-hidden="true"><i></i><i></i><span></span></div>
+        <h3>位置签到，到点就签</h3>
+        <p>每门课在地图上选一次位置。签到时在老师发布的坐标 10 米范围内自动生成签到点并提交，不用每次临时找位置。</p>
+        <span class="mini-foot"><i></i>按课程预设位置</span>
+      </article>
 
-<section class="section" id="faq"><div class="wrap faq">
-  <div><span class="kicker">GOOD TO KNOW</span><h2>开始之前，<br>你可能还想知道。</h2><p style="margin-top:14px"><a class="link" href="https://github.com/liixnglinb/Superstar-checkin/issues" target="_blank" rel="noopener noreferrer">还有问题？去 GitHub 反馈 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></p></div>
-  <div>
-    <details><summary>有独立的手机版吗？<span aria-hidden="true">+</span></summary><p>有。下载区提供 Android 安装包（APK），是独立运行的 App：装在手机上自己监听签到，位置签到自动完成，二维码签到用手机扫码。Windows 版已停止发布，历史版本仍可在 GitHub Releases 里下载。</p></details>
-    <details><summary>预览版和正式版有什么区别？<span aria-hidden="true">+</span></summary><p>预览版自带 Chromium 144 内核，不依赖系统 WebView；启动时会向系统申请屏幕支持的最高刷新率（60 / 90 / 120Hz），并默认关闭液态玻璃。它与正式版并存（包名不同，不会覆盖正式版），装上后需要重新登录，体积约 143 MB，最低 Android 8。</p></details>
-    <details><summary>二维码签到需要做什么？<span aria-hidden="true">+</span></summary><p>在软件里点「扫码签到」对准屏幕，或从相册选图，识别后确认签到。二维码刷新后需要用新的，具体结果取决于活动状态与有效期。</p></details>
-    <details><summary>需要一直开着吗？<span aria-hidden="true">+</span></summary><p>App 需要保持运行：手机联网并允许后台运行（关闭电池优化）即可；退出 App 或账号失效都会影响监听。</p></details>
-    <details><summary>使用前需要了解什么？<span aria-hidden="true">+</span></summary><p>本工具用于个人学习和自动化技术研究，与学习通官方无关联。请遵守所在学校的考勤要求，不用于作弊或代签。</p></details>
+      <article class="bento-card bento-qr reveal">
+        <div class="bento-top">
+          <span class="bento-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5h3M17 5h3v3M20 16v3h-3M7 19H4v-3"/><rect x="8" y="8" width="8" height="8" rx="1.5"/></svg></span>
+          <span class="bento-num">03 / QR</span>
+        </div>
+        <div class="qr-viz" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <h3>二维码签到，一扫即成</h3>
+        <p>收到二维码签到会立刻提醒。点「去扫码」对准屏幕，或从相册选图，确认后完成；也可以只给指定账号签到。</p>
+        <span class="mini-foot"><i></i>相机 / 相册识图</span>
+      </article>
+
+      <article class="bento-card bento-multi reveal">
+        <div class="bento-top">
+          <span class="bento-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.7-3 2.8-4.7 5.5-4.7s4.8 1.7 5.5 4.7"/><path d="M16 6.2a3 3 0 0 1 0 5.6M17.5 14.8c1.7.7 2.8 2.1 3.2 4.2"/></svg></span>
+          <span class="bento-num">04 / MULTI</span>
+        </div>
+        <h3>多账号，各签各的</h3>
+        <p>一台手机可以挂多个学习通账号，只签各自选修的课程；结果按账号汇总，失败重试只补签没成功的账号。</p>
+        <div class="stack" aria-hidden="true"><span>张</span><span>李</span><span>王</span><span>+</span><small>一台手机，多个账号</small></div>
+      </article>
+
+      <article class="bento-card bento-look reveal d1">
+        <div class="bento-top">
+          <span class="bento-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-.8 2-1.7 0-1.5-1.6-1.9-1.6-3.3 0-1 .8-1.7 2-1.7h2.1A3.5 3.5 0 0 0 20 10.8C20 6.5 16.4 3 12 3z"/><circle cx="8" cy="11" r="1" fill="currentColor"/><circle cx="12" cy="7.5" r="1" fill="currentColor"/><circle cx="16" cy="10" r="1" fill="currentColor"/></svg></span>
+          <span class="bento-num">05 / LOOK</span>
+        </div>
+        <h3>顺眼，才愿意一直用</h3>
+        <p>深色、浅色、纯黑与液态玻璃自由切换；主题色可以跟随系统，字体与字号也能按习惯微调。</p>
+        <div class="swatches" aria-hidden="true"><i></i><i class="is-on"></i><i></i><i></i><i></i></div>
+      </article>
+
+      <article class="bento-card bento-privacy reveal d2">
+        <div class="bento-top">
+          <span class="bento-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5.5c0 4.3 2.9 7.7 7 9.5 4.1-1.8 7-5.2 7-9.5V6l-7-3z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg></span>
+          <span class="bento-num">06 / PRIVATE</span>
+        </div>
+        <h3>你的账号，只留在你手机里</h3>
+        <p>密码用系统安全存储里的密钥做 AES 加密，不存明文、不上传服务器。纯开源、无广告、无会员，所有功能都免费。</p>
+        <span class="mini-foot"><i></i>本地加密 · 开源可查</span>
+      </article>
+    </div>
   </div>
-</div></section>
+</section>
+
+<section class="band" id="start">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div><span class="kicker">A SIMPLE START</span><h2>三步，把操心交给它。</h2></div>
+      <p>第一次设置理顺之后，接下来只需要正常上课。</p>
+    </div>
+    <div class="steps reveal">
+      <div class="step">
+        <span class="step-no">01</span>
+        <h3>装好，登录账号</h3>
+        <p>下载 Android 正式版安装，按提示允许安装未知应用。首次打开登录学习通账号，账号信息只保存在本机。</p>
+      </div>
+      <div class="step">
+        <span class="step-no">02</span>
+        <h3>给课程设一次位置</h3>
+        <p>进入课程页，给需要位置签到的课程点「设置位置」，在地图上选好上课地点。没设位置的课，第一次收到签到也会提醒你选一次。</p>
+      </div>
+      <div class="step">
+        <span class="step-no">03</span>
+        <h3>允许后台，然后上课去</h3>
+        <p>按引导开启通知权限、关闭电池优化，让 App 在后台保持监听。位置签到会自动提交，二维码签到会提醒你扫码确认。</p>
+      </div>
+    </div>
+    <div class="boundary reveal">
+      <span class="boundary-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5.5c0 4.3 2.9 7.7 7 9.5 4.1-1.8 7-5.2 7-9.5V6l-7-3z"/><path d="M12 8v5m0 3h.01"/></svg></span>
+      <div><b>有边界，才更值得信任。</b><p>位置签到可按课程预设位置自动提交，二维码签到需要你扫码确认；普通、拍照与手势签到不代签，请回官方学习通完成。本工具与学习通官方无关联，请遵守所在学校的考勤要求。</p></div>
+      <a href="/checkin/intro.html">查看完整使用介绍 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section class="download-section" id="download">
+  <div class="wrap">
+    <div class="download-panel reveal">
+      <div class="dl-copy">
+        <span class="kicker is-light">GET THE APP</span>
+        <h2>准备好，<br>少操一份心。</h2>
+        <p>Android 独立运行，不需要电脑。安装前请确认手机系统为 Android 8.0 及以上，并允许系统浏览器下载 APK。</p>
+        <div class="dl-app">
+          <img src="/checkin/favicon.png" width="44" height="44" alt="">
+          <span><b>学习通签到助手</b><small>把签到这件小事，交给后台</small></span>
+          <span class="dl-ver"><span data-version>v3.23.19</span> · APK</span>
+        </div>
+        <div class="dl-links">
+          <a href="https://github.com/liixnglinb/Superstar-checkin/releases" target="_blank" rel="noopener noreferrer">更新记录 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+          <a href="/checkin/intro.html">使用介绍 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+          <a href="https://github.com/liixnglinb/Superstar-checkin" target="_blank" rel="noopener noreferrer">GitHub 仓库 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+        </div>
+      </div>
+      <div class="dl-main">
+        <div class="source-bar">
+          <div class="sources" role="group" aria-label="选择下载线路">
+            <button type="button" data-source="mirror" aria-pressed="true">国内镜像</button>
+            <button type="button" data-source="backup" aria-pressed="false">备用镜像</button>
+            <button type="button" data-source="direct" aria-pressed="false">官方直连</button>
+          </div>
+          <span class="source-status">当前线路：<b data-source-status aria-live="polite">国内镜像</b></span>
+        </div>
+
+        <article class="dl-card is-main">
+          <div class="dl-card-head">
+            <h3>Android 正式版</h3>
+            <span class="badge badge-accent">最推荐</span>
+            <span class="badge badge-soft">体积最小</span>
+            <span class="badge badge-soft badge-recommend" data-release-state>正在读取发布信息</span>
+          </div>
+          <p>装在手机上自己监听 · 位置签到自动完成，二维码签到用手机扫码 · 普通 / 拍照 / 手势签到请回学习通完成</p>
+          <div class="dl-meta"><span data-size="apk">3.1 MB</span><span>APK</span><span>Android 8.0+</span><span>覆盖安装保留数据</span></div>
+          <div class="dl-actions">
+            <a class="btn btn-accent" data-download-kind="apk" href="https://github.com/liixnglinb/Superstar-checkin/releases/latest/download/SuperstarCheckin-stable-android.apk">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4"/></svg>
+              下载正式版
+            </a>
+            <button class="icon-btn" type="button" data-copy-kind="apk" aria-label="复制正式版下载链接" title="复制下载链接">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8h13v13H8zM16 8V3H3v13h5"/></svg>
+            </button>
+          </div>
+          <div class="dl-extra">
+            <a href="https://github.com/liixnglinb/Superstar-checkin/releases/latest/download/SuperstarCheckin-stable-android.apk" data-download-kind="apk" data-fixed-source="direct">GitHub 直连 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+            <span>覆盖安装保留账号与位置设置</span>
+          </div>
+        </article>
+
+        <article class="dl-card is-preview">
+          <div class="dl-card-head">
+            <h3>Android 预览版</h3>
+            <span class="badge badge-dark">自带 Chromium 内核</span>
+            <span class="badge badge-dark">高刷新率</span>
+          </div>
+          <p>不依赖系统 WebView · 启动时申请屏幕最高刷新率（60 / 120Hz）· 与正式版并存，装上后需要重新登录</p>
+          <div class="dl-meta"><span data-size="apk-preview">136.6 MB</span><span>APK</span><span>独立包名</span></div>
+          <div class="dl-actions">
+            <a class="btn" data-download-kind="apk-preview" href="https://github.com/liixnglinb/Superstar-checkin/releases/download/v3.21.19-preview.3/SuperstarCheckin-3.21.19-preview.3-openwebview.apk">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4"/></svg>
+              下载预览版
+            </a>
+            <button class="icon-btn" type="button" data-copy-kind="apk-preview" aria-label="复制预览版下载链接" title="复制下载链接">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8h13v13H8zM16 8V3H3v13h5"/></svg>
+            </button>
+          </div>
+          <div class="dl-extra">
+            <a href="https://github.com/liixnglinb/Superstar-checkin/releases/download/v3.21.19-preview.3/SuperstarCheckin-3.21.19-preview.3-openwebview.apk" data-download-kind="apk-preview" data-fixed-source="direct">GitHub 直连 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+            <span>适合想尝鲜或系统 WebView 较旧的机型</span>
+          </div>
+        </article>
+
+        <div class="dp-checksum" hidden><span>SHA-256</span><code data-sha></code><button type="button" data-copy-sha>复制校验值</button></div>
+        <p class="dl-hint" data-download-hint><b>安装提示：</b>微信 / QQ 内置浏览器无法安装 APK，请点右上角用系统浏览器打开。下载未开始时，可切换上方下载线路或使用 GitHub 直连。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="wrap faq-grid">
+    <div class="faq-aside reveal">
+      <span class="kicker">GOOD TO KNOW</span>
+      <h2>开始之前，<br>你可能还想知道。</h2>
+      <p>关于安装、签到边界和隐私的常见问题都在这里。还有疑问，可以在 GitHub 里告诉我。</p>
+      <a class="link-arrow" href="https://github.com/liixnglinb/Superstar-checkin/issues" target="_blank" rel="noopener noreferrer">去 GitHub 反馈 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+    </div>
+    <div class="faq-list reveal d1">
+      <details class="faq-item" open>
+        <summary>有独立的手机 App 吗？<span class="plus" aria-hidden="true"></span></summary>
+        <p class="faq-a">有。只提供 Android 版本：正式版体积最小、最推荐；预览版自带 Chromium 内核，适合想尝鲜或系统 WebView 较旧的机型。安装在手机上独立运行，不需要电脑。</p>
+      </details>
+      <details class="faq-item">
+        <summary>正式版和预览版怎么选？<span class="plus" aria-hidden="true"></span></summary>
+        <p class="faq-a">优先选 Android 正式版：体积约 3 MB，覆盖安装会保留账号与位置设置。预览版自带 Chromium 144 内核，启动时申请屏幕最高刷新率（60 / 120Hz），默认关闭液态玻璃；包名与正式版不同，可以并存，装上后需要重新登录。</p>
+      </details>
+      <details class="faq-item">
+        <summary>位置签到需要提前设置什么？<span class="plus" aria-hidden="true"></span></summary>
+        <p class="faq-a">在「课程」页给需要位置签到的课程点「设置位置」，在地图上选好上课地点。没设位置的课第一次收到签到时，卡片会提醒你手动选一次，选完会自动保存为该课的预设位置。常用位置只作为选点参考，不会直接用于自动签到。</p>
+      </details>
+      <details class="faq-item">
+        <summary>二维码签到怎么操作？<span class="plus" aria-hidden="true"></span></summary>
+        <p class="faq-a">收到二维码签到会弹出提醒，点卡片上的「去扫码」打开相机，对准二维码；也可以从相册选图。识别后确认签到，可勾选要签的账号。二维码有效期约 10 分钟，刷新后需要使用新的二维码。</p>
+      </details>
+      <details class="faq-item">
+        <summary>普通 / 拍照 / 手势签到会代签吗？<span class="plus" aria-hidden="true"></span></summary>
+        <p class="faq-a">不会。本应用只处理位置签到（按预设位置自动提交）和二维码签到（你扫码确认后提交）；普通、拍照与手势签到请回官方学习通 App 自己完成。</p>
+      </details>
+      <details class="faq-item">
+        <summary>账号密码安全吗？需要一直开着吗？<span class="plus" aria-hidden="true"></span></summary>
+        <p class="faq-a">账号密码用系统安全存储里的密钥做 AES 加密，只保存在手机本地，不上传任何服务器；应用纯开源、无广告。使用时请保持联网，并允许通知和后台运行（关闭电池优化），这样切到后台也能收到签到提醒。</p>
+      </details>
+      <details class="faq-item">
+        <summary>为什么微信 / QQ 里下载不了？<span class="plus" aria-hidden="true"></span></summary>
+        <p class="faq-a">微信和 QQ 的内置浏览器会拦截 APK 下载或安装。请点右上角菜单选择「在浏览器打开」，用系统浏览器访问本页下载。</p>
+      </details>
+    </div>
+  </div>
+</section>
 </main>
 
-<footer class="foot"><div class="wrap">
-  <div class="foot-top"><strong>VOYRA®</strong><p>把灵感，变成真正好用的小工具。</p><a class="link" href="/#/?tab=apps">探索全部应用 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div>
-  <div class="foot-bottom"><span>© 2026 Voyra · 独立开发的小工具</span><a href="https://github.com/liixnglinb/Superstar-checkin" target="_blank" rel="noopener noreferrer">liixnglinb/Superstar-checkin ↗</a></div>
-</div></footer>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-main">
+      <div class="foot-brand">
+        <img src="/checkin/favicon.png" width="38" height="38" alt="">
+        <span><b>学习通签到助手</b><small>Voyra · 把灵感，变成真正好用的小工具。</small></span>
+      </div>
+      <div class="foot-links">
+        <a href="/#/?tab=apps">探索全部应用</a>
+        <a href="/checkin/intro.html">使用介绍</a>
+        <a href="https://github.com/liixnglinb/Superstar-checkin" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+        <a href="https://github.com/liixnglinb/Superstar-checkin/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+      </div>
+    </div>
+    <div class="foot-word" aria-hidden="true">VOYRA®</div>
+    <div class="foot-bottom">
+      <span>© 2026 Voyra · 独立开发的小工具</span>
+      <span>liixnglinb/Superstar-checkin</span>
+    </div>
+  </div>
+</footer>
+
 <div class="dp-toast" role="status" aria-live="polite" hidden></div>
 <script type="application/json" id="download-config">{"id":"checkin","name":"学习通签到助手","repo":"liixnglinb/Superstar-checkin","version":"3.23.19","endpoints":["https://api.github.com/repos/liixnglinb/Superstar-checkin/releases/latest"],"assets":[{"kind":"apk","label":"Android 正式版","note":"体积最小 · 位置签到自动完成，二维码签到扫码","file":"SuperstarCheckin-stable-android.apk","pattern":"^SuperstarCheckin-stable-android\\.apk$","size":3140931,"url":"https://github.com/liixnglinb/Superstar-checkin/releases/latest/download/SuperstarCheckin-stable-android.apk"},{"kind":"apk-preview","label":"Android 预览版","note":"自带 Chromium 内核 · 高刷","file":"SuperstarCheckin-3.21.19-preview.3-openwebview.apk","pattern":"^SuperstarCheckin\\-3\\.21\\.19\\-preview\\.3\\-openwebview\\.apk$","size":143193851,"url":"https://github.com/liixnglinb/Superstar-checkin/releases/download/v3.21.19-preview.3/SuperstarCheckin-3.21.19-preview.3-openwebview.apk"}],"autoSource":false,"probeBytes":2097152,"backupPrefix":"https://gh-proxy.com/"}</script>
+
 <div class="star-tip" id="starTip" hidden>
   <a class="star-tip-main" href="/checkin-star/login" aria-label="去 GitHub 点星（会先跳到 GitHub 授权）">
     <span class="star-tip-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4 6.2 20.5l1.1-6.5L2.6 9.4l6.5-.9z"/></svg></span>
@@ -292,5 +389,55 @@ h2{margin:8px 0 0;font-size:clamp(24px,3.2vw,32px);line-height:1.2;font-weight:7
   </a>
   <button class="star-tip-close" type="button" id="starTipClose" aria-label="关闭">×</button>
 </div>
+
+<script defer src="/design-system/download-pages.js?v=20261022"></script>
 <script src="/checkin/star-tip.js"></script>
-</body></html>
+<script>
+(() => {
+  'use strict';
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // 滚动进入动效
+  const reveals = [...document.querySelectorAll('.reveal')];
+  if (!reduce && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      }
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    reveals.forEach((el) => io.observe(el));
+  } else {
+    reveals.forEach((el) => el.classList.add('is-visible'));
+  }
+  // 卡片指针高光
+  const cards = [...document.querySelectorAll('.bento-card')];
+  if (!reduce && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    let frame = 0, pending = null;
+    document.addEventListener('pointermove', (ev) => {
+      const card = ev.target instanceof Element ? ev.target.closest('.bento-card') : null;
+      if (!card) return;
+      pending = { card, x: ev.clientX, y: ev.clientY };
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        if (!pending) return;
+        const rect = pending.card.getBoundingClientRect();
+        pending.card.style.setProperty('--mx', `${Math.min(100, Math.max(0, (pending.x - rect.left) / rect.width * 100))}%`);
+        pending.card.style.setProperty('--my', `${Math.min(100, Math.max(0, (pending.y - rect.top) / rect.height * 100))}%`);
+      });
+    }, { passive: true });
+  }
+  // 顶栏滚动后加深玻璃
+  const head = document.getElementById('siteHead');
+  const onScroll = () => head && head.classList.toggle('is-scrolled', scrollY > 12);
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  // 年份
+  const copy = document.querySelector('.foot-bottom span');
+  if (copy) copy.textContent = copy.textContent.replace('2026', String(new Date().getFullYear()));
+})();
+</script>
+</body>
+</html>
