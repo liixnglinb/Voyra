@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>使用介绍 — 学习通签到助手</title>
-<meta name="description" content="学习通签到助手使用介绍：位置签到、二维码签到、多账号、通知与后台运行、隐私与边界，一次讲清楚。">
+<meta name="description" content="学习通签到助手使用介绍：位置签到、手势签到、二维码签到、多账号、通知与后台运行、隐私与边界，一次讲清楚。">
 <meta name="theme-color" content="#f4efe6">
 <link rel="icon" href="/checkin/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/checkin/favicon-32.png">
@@ -122,9 +122,9 @@
     <div class="reveal">
       <div class="eyebrow"><span class="eyebrow-dot"></span>USER GUIDE<span class="eyebrow-sep"></span>使用介绍</div>
       <h1>把签到这件事，<br><em>弄得明明白白。</em></h1>
-      <p class="lead">它会在手机后台替你盯着课程活动：<strong>位置签到自动完成</strong>，<strong>二维码签到扫码确认</strong>。这一页把能做什么、怎么开始、边界在哪里一次讲清楚。</p>
+      <p class="lead">它会在手机后台替你盯着课程活动：<strong>位置签到、手势签到自动完成</strong>，<strong>二维码签到扫码确认</strong>。这一页把能做什么、怎么开始、边界在哪里一次讲清楚。</p>
       <div class="hero-meta" style="margin-top:22px">
-        <span><b>2 种自动签到</b></span>
+        <span><b>3 种自动签到</b></span>
         <span>Android 8.0+</span>
         <span>本地加密</span>
         <span>纯开源 · 无广告</span>
@@ -152,8 +152,8 @@
           <span class="type-icon" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
           <span class="type-no">01 / LOCATION</span>
         </div>
-        <h3>位置签到 · 自动签</h3>
-        <p>在「课程」页给每门课选一次签到位置，之后老师发布位置签到就会自动完成：以老师发布的坐标为中心，在 10 米范围内生成签到点并做随机漂移。</p>
+        <h3>位置 / 手势签到 · 自动签</h3>
+        <p>在「课程」页给每门课选一次签到位置，之后老师发布位置签到就会自动完成：以老师发布的坐标为中心，在 10 米范围内生成签到点并做随机漂移。手势签到会读取活动内的明文手势序列，预校验通过后自动提交；失败时保留卡片，可点「继续签到」重试。</p>
         <ul class="type-list">
           <li>每门课单独保存位置，互不影响</li>
           <li>没设位置时会提醒你选一次，选完自动保存并补签</li>
@@ -182,11 +182,11 @@
           <span class="type-icon" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5.5c0 4.3 2.9 7.7 7 9.5 4.1-1.8 7-5.2 7-9.5V6l-7-3z"/><path d="M9.5 9.5 14.5 14.5M14.5 9.5l-5 5"/></svg></span>
           <span class="type-no">03 / SKIPPED</span>
         </div>
-        <h3>普通 / 拍照 / 手势签到 · 不代签</h3>
-        <p>这三种本应用不处理、也不代签：普通签到不提交；拍照签到需要本人到场拍摄；手势签到属于轨迹类，都无法自动完成。</p>
+        <h3>普通 / 拍照签到 · 不代签</h3>
+        <p>这两种本应用不处理、也不代签：普通签到不提交；拍照签到需要本人到场拍摄。</p>
         <ul class="type-list">
-          <li>位置签到与二维码签到照常自动处理</li>
-          <li>普通 / 拍照 / 手势请回官方学习通 App 自己完成</li>
+          <li>位置签到、手势签到与二维码签到照常自动处理</li>
+          <li>普通 / 拍照请回官方学习通 App 自己完成</li>
           <li>我们不做越界的事，也不发无用的提醒</li>
         </ul>
         <span class="type-chip">请你亲自完成</span>
@@ -220,7 +220,7 @@
       <div class="flow-item">
         <span class="flow-no">04</span>
         <h3>收到签到，自动处理</h3>
-        <p>老师发布位置签到会自动提交并记录结果；二维码签到会提醒你点「去扫码」确认。所有记录都能在「最近签到」里点开查看详情。</p>
+        <p>老师发布位置签到、手势签到会自动提交并记录结果；二维码签到会提醒你点「去扫码」确认。所有记录都能在「最近签到」里点开查看详情。</p>
       </div>
     </div>
   </div>

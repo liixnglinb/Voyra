@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>学习通签到助手 — 签到这件小事，不必再费心。</title>
-<meta name="description" content="学习通签到助手：装在手机上的 Android 后台监听工具。IM 实时推送老师发布的签到，位置签到自动完成、二维码签到扫码确认。纯开源、无广告、账号本地加密。">
+<meta name="description" content="学习通签到助手：装在手机上的 Android 后台监听工具。IM 实时推送老师发布的签到，位置签到、手势签到自动完成，二维码签到扫码确认。纯开源、无广告、账号本地加密。">
 <meta name="theme-color" content="#f4efe6">
 <meta property="og:type" content="website">
 <meta property="og:title" content="学习通签到助手 — 签到这件小事，不必再费心。">
@@ -44,7 +44,7 @@
     <div class="hero-copy reveal">
       <div class="eyebrow"><span class="eyebrow-dot"></span>ANDROID APP<span class="eyebrow-sep"></span>BY VOYRA</div>
       <h1>签到这件小事，<br><em>不必再费心。</em></h1>
-      <p class="lead">把它装在手机上，后台替你盯着课程活动：<strong>位置签到自动完成</strong>，<strong>二维码签到扫码确认</strong>。不用守着手机，也不用定闹钟。</p>
+      <p class="lead">把它装在手机上，后台替你盯着课程活动：<strong>位置签到、手势签到自动完成</strong>，<strong>二维码签到扫码确认</strong>。不用守着手机，也不用定闹钟。</p>
       <div class="hero-actions">
         <a class="btn btn-primary" data-download-kind="apk" href="https://github.com/liixnglinb/Superstar-checkin/releases/latest/download/SuperstarCheckin-stable-android.apk">
           <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4"/></svg>
@@ -54,7 +54,7 @@
         <a class="btn btn-ghost" href="#start">先看看它怎么工作</a>
       </div>
       <div class="hero-meta">
-        <span><b data-version>v3.26.4</b> · Android 8.0+</span>
+        <span><b data-version>v3.26.5</b> · Android 8.0+</span>
         <span>体积约 3 MB</span>
         <span>纯开源 · 无广告</span>
       </div>
@@ -129,7 +129,7 @@
 
   <div class="wrap trust-strip reveal d2" aria-label="核心特点">
     <div class="trust-item"><span class="trust-num">01</span><span><b>IM 实时推送</b><small>一发布就到，不靠轮询</small></span></div>
-    <div class="trust-item"><span class="trust-num">02</span><span><b>位置签到自动完成</b><small>每门课设一次位置即可</small></span></div>
+    <div class="trust-item"><span class="trust-num">02</span><span><b>位置 / 手势签到自动完成</b><small>每门课设一次位置即可</small></span></div>
     <div class="trust-item"><span class="trust-num">03</span><span><b>二维码扫码确认</b><small>相机或相册识图，<span class="nowrap">10 分钟有效</span></small></span></div>
     <div class="trust-item"><span class="trust-num">04</span><span><b>账号本地加密</b><small>不上传服务器 · 纯开源</small></span></div>
   </div>
@@ -233,7 +233,7 @@
     </div>
     <div class="boundary reveal">
       <span class="boundary-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5.5c0 4.3 2.9 7.7 7 9.5 4.1-1.8 7-5.2 7-9.5V6l-7-3z"/><path d="M12 8v5m0 3h.01"/></svg></span>
-      <div><b>有边界，才更值得信任。</b><p>位置签到可按课程预设位置自动提交，二维码签到需要你扫码确认；普通、拍照与手势签到不代签，请回官方学习通完成。本工具与学习通官方无关联，请遵守所在学校的考勤要求。</p></div>
+      <div><b>有边界，才更值得信任。</b><p>位置签到、手势签到会自动提交（手势签到读取活动内的手势序列校验后提交），二维码签到需要你扫码确认；普通、拍照签到不代签，请回官方学习通完成。本工具与学习通官方无关联，请遵守所在学校的考勤要求。</p></div>
       <a href="/checkin/intro.html">查看完整使用介绍 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
     </div>
   </div>
@@ -249,7 +249,7 @@
         <div class="dl-app">
           <img src="/checkin/icon-192.png" width="44" height="44" alt="">
           <span><b>学习通签到助手</b><small>把签到这件小事，交给后台</small></span>
-          <span class="dl-ver"><span data-version>v3.26.4</span> · APK</span>
+          <span class="dl-ver"><span data-version>v3.26.5</span> · APK</span>
         </div>
         <div class="dl-links">
           <a href="https://github.com/liixnglinb/Superstar-checkin/releases" target="_blank" rel="noopener noreferrer">更新记录 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
@@ -274,7 +274,7 @@
             <span class="badge badge-soft">体积最小</span>
             <span class="badge badge-soft badge-recommend" data-release-state>正在读取发布信息</span>
           </div>
-          <p>装在手机上自己监听 · 位置签到自动完成，二维码签到用手机扫码 · 普通 / 拍照 / 手势签到请回学习通完成</p>
+          <p>装在手机上自己监听 · 位置签到、手势签到自动完成，二维码签到用手机扫码 · 普通 / 拍照签到请回学习通完成</p>
           <div class="dl-meta"><span data-size="apk">3.1 MB</span><span>APK</span><span>Android 8.0+</span><span>覆盖安装保留数据</span></div>
           <div class="dl-actions">
             <a class="btn btn-accent" data-download-kind="apk" href="https://github.com/liixnglinb/Superstar-checkin/releases/latest/download/SuperstarCheckin-stable-android.apk">
@@ -347,8 +347,8 @@
         <p class="faq-a">收到二维码签到会弹出提醒，点卡片上的「去扫码」打开相机，对准二维码；也可以从相册选图。识别后确认签到，可勾选要签的账号。二维码有效期约 10 分钟，刷新后需要使用新的二维码。</p>
       </details>
       <details class="faq-item">
-        <summary>普通 / 拍照 / 手势签到会代签吗？<span class="plus" aria-hidden="true"></span></summary>
-        <p class="faq-a">不会。本应用只处理位置签到（按预设位置自动提交）和二维码签到（你扫码确认后提交）；普通、拍照与手势签到请回官方学习通 App 自己完成。</p>
+        <summary>普通 / 拍照签到会代签吗？<span class="plus" aria-hidden="true"></span></summary>
+        <p class="faq-a">不会。本应用只处理位置签到（按预设位置自动提交）、手势签到（读取活动手势序列校验后自动提交）和二维码签到（你扫码确认后提交）；普通与拍照签到请回官方学习通 App 自己完成。</p>
       </details>
       <details class="faq-item">
         <summary>账号密码安全吗？需要一直开着吗？<span class="plus" aria-hidden="true"></span></summary>
@@ -386,7 +386,7 @@
 </footer>
 
 <div class="dp-toast" role="status" aria-live="polite" hidden></div>
-<script type="application/json" id="download-config">{"id":"checkin","name":"学习通签到助手","repo":"liixnglinb/Superstar-checkin","version":"3.26.4","endpoints":["https://api.github.com/repos/liixnglinb/Superstar-checkin/releases/latest"],"assets":[{"kind":"apk","label":"Android 正式版","note":"体积最小 · 位置签到自动完成，二维码签到扫码","file":"SuperstarCheckin-stable-android.apk","pattern":"^SuperstarCheckin-stable-android\\.apk$","size":4973772,"url":"https://github.com/liixnglinb/Superstar-checkin/releases/latest/download/SuperstarCheckin-stable-android.apk"},{"kind":"apk-preview","label":"Android 预览版","note":"自带 Chromium 内核 · 高刷","file":"SuperstarCheckin-3.21.19-preview.3-openwebview.apk","pattern":"^SuperstarCheckin\\-3\\.21\\.19\\-preview\\.3\\-openwebview\\.apk$","size":143193851,"url":"https://github.com/liixnglinb/Superstar-checkin/releases/download/v3.21.19-preview.3/SuperstarCheckin-3.21.19-preview.3-openwebview.apk"}],"autoSource":false,"probeBytes":2097152,"backupPrefix":"https://gh-proxy.com/"}</script>
+<script type="application/json" id="download-config">{"id":"checkin","name":"学习通签到助手","repo":"liixnglinb/Superstar-checkin","version":"3.26.5","endpoints":["https://api.github.com/repos/liixnglinb/Superstar-checkin/releases/latest"],"assets":[{"kind":"apk","label":"Android 正式版","note":"体积最小 · 位置 / 手势签到自动完成，二维码扫码","file":"SuperstarCheckin-stable-android.apk","pattern":"^SuperstarCheckin-stable-android\\.apk$","size":4970892,"url":"https://github.com/liixnglinb/Superstar-checkin/releases/latest/download/SuperstarCheckin-stable-android.apk"},{"kind":"apk-preview","label":"Android 预览版","note":"自带 Chromium 内核 · 高刷","file":"SuperstarCheckin-3.21.19-preview.3-openwebview.apk","pattern":"^SuperstarCheckin\\-3\\.21\\.19\\-preview\\.3\\-openwebview\\.apk$","size":143193851,"url":"https://github.com/liixnglinb/Superstar-checkin/releases/download/v3.21.19-preview.3/SuperstarCheckin-3.21.19-preview.3-openwebview.apk"}],"autoSource":false,"probeBytes":2097152,"backupPrefix":"https://gh-proxy.com/"}</script>
 
 <div class="star-tip" id="starTip" hidden>
   <a class="star-tip-main" href="/checkin-star/login" aria-label="去 GitHub 点星（会先跳到 GitHub 授权）">
