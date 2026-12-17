@@ -287,6 +287,7 @@ h1 em::after{content:"";position:absolute;left:2%;right:2%;bottom:.06em;height:.
 .trust-num{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:var(--accent);padding-top:2px}
 .trust-item b{display:block;font-size:13px;font-weight:650;letter-spacing:-.01em}
 .trust-item small{display:block;font-size:11.5px;color:var(--ink-3);margin-top:1px}
+.nowrap{white-space:nowrap}
 
 /* ——— 通用 section ——— */
 .section{padding:98px 0 0}
@@ -301,6 +302,7 @@ h2{
   font-size:clamp(32px,4vw,52px);
   line-height:1.18;
   letter-spacing:-.03em;
+  text-wrap:balance;
 }
 .section-head p{margin:0 0 4px;color:var(--ink-2);font-size:14.5px;line-height:1.8;max-width:28em;justify-self:end;text-align:right}
 
@@ -340,6 +342,22 @@ h2{
 .bento-im .mini-foot{color:rgba(248,243,233,.48)}
 .bento-card .mini-foot i{width:5px;height:5px;border-radius:50%;background:var(--accent)}
 .bento-im .mini-foot i{background:#76d4b1}
+.bento-privacy{
+  grid-column:span 12;min-height:0;
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;
+  grid-template-areas:"top title foot" "top copy foot";
+  align-items:center;column-gap:22px;row-gap:2px;padding:22px 28px;
+  background:linear-gradient(120deg,#f3f6f1 0%,#e5eee8 100%);border-color:rgba(23,63,55,.14);
+}
+.bento-privacy::before{background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%), rgba(47,127,102,.15), transparent 68%)}
+.bento-privacy:hover{border-color:rgba(23,63,55,.3)}
+.bento-privacy .bento-top{grid-area:top;margin:0;align-items:center;gap:11px}
+.bento-privacy .bento-ico{background:var(--forest-deep);color:#cfe5d8;box-shadow:none}
+.bento-privacy .bento-num{color:#557068}
+.bento-privacy h3{grid-area:title;margin:0;font-size:19px}
+.bento-privacy p{grid-area:copy;max-width:50em}
+.bento-privacy .mini-foot{grid-area:foot;margin:0;white-space:nowrap;color:#3d5f56}
+.bento-privacy .mini-foot i{background:#2f7f66}
 /* IM 信号波纹 */
 .signal-viz{position:absolute;right:22px;top:24px;width:118px;height:118px;display:grid;place-items:center}
 .signal-viz span{position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.14);inset:0;animation:signal 3.6s ease-out infinite}
@@ -575,17 +593,24 @@ h2{
   .section-head{grid-template-columns:1fr;gap:12px;margin-bottom:26px}
   .section-head p{text-align:left;justify-self:start}
   .bento-qr,.bento-multi,.bento-look{grid-column:span 12;min-height:220px}
+  .bento-privacy{grid-template-columns:1fr;grid-template-areas:"top" "title" "copy" "foot";row-gap:0;padding:24px 22px}
+  .bento-privacy .bento-top{justify-content:space-between;align-items:flex-start}
+  .bento-privacy h3{margin:20px 0 8px}
+  .bento-privacy .mini-foot{margin-top:14px}
   .steps{grid-template-columns:1fr;border-top:1px solid var(--line-strong)}
   .step{padding:22px 0}.step+.step{padding-left:0;border-left:0;border-top:1px solid var(--line)}
   .boundary{grid-template-columns:auto minmax(0,1fr);padding:19px}
-  .boundary a{grid-column:1/-1;justify-self:start}
+  .boundary a{grid-column:2;justify-self:start}
   .band{padding:54px 0 58px;margin-top:70px}
   .dl-copy,.dl-main{padding:28px 22px}
   .download-panel{border-radius:28px}
   .source-bar{align-items:flex-start;flex-direction:column}
   .dl-card.is-main{padding:19px}.dl-card.is-preview{padding:16px}
-  .dl-actions .btn{min-width:100%}
-  .dl-card.is-preview .dl-actions .btn{min-width:160px}
+  .dl-actions{flex-wrap:nowrap}
+  .dl-actions .btn{min-width:0;flex:1}
+  .dl-card.is-preview .dl-actions .btn{min-width:0;flex:1}
+  .dl-card-head{gap:6px}
+  .badge{padding:3px 7px}
   .faq-item summary{font-size:14px;padding:17px 0}
   .faq-item .faq-a{padding-right:8px}
   .site-foot{margin-top:70px}
@@ -595,7 +620,7 @@ h2{
 }
 @media (max-width:480px){
   h1{font-size:42px}
-  .hero-stage{min-height:474px}
+  .hero-stage{min-height:492px;padding-bottom:22px}
   .phone{width:214px;height:432px;border-radius:33px;padding:6px}
   .phone-screen{border-radius:28px;padding:10px 9px 8px;gap:7px}
   .p-head h4{font-size:17px}
@@ -604,8 +629,9 @@ h2{
   .p-row{padding:7px 8px}.p-avatar{width:23px;height:23px}
   .p-sec{font-size:10px}.p-list{gap:5px}
   .float-a{left:6px;top:44px}.float-b{display:none}
-  .stage-tag{right:12px;top:12px}
-  .stage-label{left:14px;bottom:12px}
+  .stage-tag{display:none}
+  .stage-label{left:50%;bottom:11px;transform:translateX(-50%);white-space:nowrap}
+  .trust-item{padding:14px 10px;gap:10px}
   .dl-copy h2{font-size:34px}
   .sources{width:100%}.sources button{flex:1;padding:0 8px}
   .dl-extra{gap:8px}
