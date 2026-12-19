@@ -24,17 +24,19 @@ function currentTheme() {
 function CardLoading({ card, leaving = false }) {
   const Icon = icons[card.id] || Code2;
   const palette = CARD_ILLUSTRATIONS[card.id] || CARD_ILLUSTRATIONS.api;
+  const theme = currentTheme();
+  const showTide = theme === 'day' || theme === 'night';
   return (
     <div className={'voyra-loading' + (leaving ? ' is-leaving' : '')}
-      data-loading-card={card.id} data-theme={currentTheme()} role="status"
+      data-loading-card={card.id} data-theme={theme} role="status"
       style={{ '--launch-color': palette.accent, '--launch-light': palette.light, '--launch-exit': exit + 'ms' }}>
       <style>{styles}</style>
-      <svg className="voyra-loading-tide" viewBox="0 0 1100 200" preserveAspectRatio="none" fill="none" aria-hidden="true">
+      {showTide && <svg className="voyra-loading-tide" viewBox="0 0 1100 200" preserveAspectRatio="none" fill="none" aria-hidden="true">
         {Array.from({ length: 9 }, (_, i) => (
           <path key={i} d="M-20 64C243 -58 350 158 614 68S950 31 1120 75"
             transform={'translate(0 ' + i * 11 + ')'} stroke="currentColor" vectorEffect="non-scaling-stroke" />
         ))}
-      </svg>
+      </svg>}
       <div className="voyra-loading-content">
         <div className="voyra-loading-mark" aria-hidden="true">
           <svg viewBox="0 0 110 110" fill="none">

@@ -5,12 +5,22 @@ import {
   Store, Ticket, HeartPulse, Map, Dumbbell, Utensils, Languages,
 } from 'lucide-react';
 import { SHOWCASE_CARDS, SHOWCASE_GROUPS, CARD_BY_ID } from '../data/showcase-cards';
-import { STAGES } from './stages';
 import { openCard } from './CardLoading';
-import ClassicScene from './ClassicScene';
-import { CardIllustration } from './CardIllustrations';
 import { CARD_ILLUSTRATIONS } from '../data/card-illustrations';
 import { toHashUrl } from '../lib/hash-url';
+
+const CoastScene = React.lazy(() => import('./CoastScene'));
+
+// Legacy cards are still supported, but neither current view needs to parse
+// the old SVG scenes or the historical set of stage animations on startup.
+const LegacyIllustration = React.lazy(() => import('./CardIllustrations')
+  .then(({ CardIllustration }) => ({ default: CardIllustration })));
+const LegacyStage = React.lazy(() => import('./stages').then(({ STAGES }) => ({
+  default({ card }) {
+    const Stage = STAGES[card.stage?.kind];
+    return Stage ? <Stage card={card} stage={card.stage} /> : null;
+  },
+})));
 
 /* ==========================================================================
    首页橱窗卡：共用信息骨架，每个已展示产品拥有专属配色与矢量插画。
@@ -113,7 +123,6 @@ function illustrationVars(theme) {
  */
 export function ProductCard({ card, isMobile = false, shortDesc, coast = false, gallery = false, artwork }) {
   const Icon = resolveIcon(card.Icon, card.family);
-  const Stage = STAGES[card.stage?.kind];
   const linkProps = card.external ? { target: '_blank', rel: 'noopener noreferrer' } : {};
   const href = card.external
     ? card.href
@@ -168,8 +177,10 @@ export function ProductCard({ card, isMobile = false, shortDesc, coast = false, 
         </div>
 
         <div className="sc-stage" aria-hidden="true">
-          {cover && artwork ? artwork : cover ? (
-            <img src={card.cover} alt="" width="512" height="512" loading="lazy" decoding="async" />
+          {artwork || (cover ? (
+            <img key={card.cover} data-cover={card.cover} alt="" width="512" height="512" decoding="async"
+              data-compact={card.cover.endsWith('.webp') && card.id !== 'shiwei'
+                ? card.cover.replace('/objects/', '/objects/compact/') : undefined} />
           ) : demo ? <>
             <svg className="sc-tide" viewBox="0 0 800 220" preserveAspectRatio="none" fill="none" focusable="false">
               {[0, 14, 30, 48, 68].map((dy) => (
@@ -177,11 +188,11 @@ export function ProductCard({ card, isMobile = false, shortDesc, coast = false, 
                   d="M0 135C145 45 248 179 424 113S645 -6 800 35" />
               ))}
             </svg>
-            <ClassicScene card={card} />
-          </> : illustration ? <>
+            <React.Suspense fallback={null}><CoastScene card={card} /></React.Suspense>
+          </> : <React.Suspense fallback={null}>{illustration ? <>
             <span className="sc-art-label">{illustration.label}</span>
-            <CardIllustration card={card} />
-          </> : Stage ? <Stage card={card} stage={card.stage} /> : null}
+            <LegacyIllustration card={card} />
+          </> : <LegacyStage card={card} />}</React.Suspense>)}
         </div>
       </div>
       {!coast && seq ? <span className="sc-seq" aria-hidden="true">{seq}</span> : null}

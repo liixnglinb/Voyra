@@ -1,0 +1,460 @@
+/* Each surface keeps the actual product artwork and behavior. Material,
+   typography, ornaments and palette belong to the active edition. */
+.vr-home[data-edition] {
+  --paper: var(--vr-paper);
+  --muted: var(--body);
+  --rule: color-mix(in srgb, var(--blue) 18%, var(--paper));
+  --face: var(--sans);
+  --mono: ui-monospace, Consolas, monospace;
+  --finish: var(--wash);
+  --edge: 1px solid var(--rule);
+  --depth: none;
+  --button: var(--blue);
+  --curve: 10px;
+  --button-curve: 6px;
+  --grid-color: transparent;
+  --unit: 32px;
+}
+.vr-home[data-edition] .vr-panels { position: relative; z-index: 1; }
+.vr-home[data-edition] .vr-tab-zone {
+  background:
+    linear-gradient(var(--paper),transparent 112px, transparent calc(100% - 72px),var(--paper)),
+    linear-gradient(90deg,var(--grid-color) 1px, transparent 1px) center top / var(--unit) var(--unit),
+    linear-gradient(var(--grid-color) 1px, transparent 1px) center top / var(--unit) var(--unit);
+}
+.vr-home[data-edition] .vr-toolbar {
+  /* An opaque sticky bar avoids re-blurring all the art as it scrolls. */
+  background: var(--paper);
+  backdrop-filter: none;
+}
+.vr-home[data-edition] :is(.vr-tab,.sc-title,.vr-intro h2,.vr-experience-card h3,.vr-channel strong) { font-family: var(--face); }
+.vr-home[data-edition] :is(.vr-view,.vr-view button,.vr-contact-icon) { border-radius: var(--button-curve); }
+.vr-home[data-edition] .vr-view [aria-pressed=true] { background: var(--button); color: var(--paper); }
+.vr-home[data-edition] :is(.sc-card,.vr-contact-row,.vr-experience-card) {
+  --accent-text: var(--blue);
+  border: var(--edge) !important;
+  background: var(--finish) !important;
+  border-radius: var(--curve);
+  box-shadow: var(--depth);
+}
+.vr-home[data-edition] .sc-spotlight {
+  background: radial-gradient(circle 220px at var(--spot-x) var(--spot-y),var(--shine,#ffffff8c),transparent);
+}
+.vr-home[data-edition] .sc-eyebrow { color: var(--blue); letter-spacing: .08em; }
+.vr-home[data-edition] .sc-number { font-family: var(--mono); }
+.vr-home[data-edition] .sc-card .sc-cta {
+  background: var(--button);
+  color: var(--paper);
+  border-radius: var(--button-curve);
+  padding: 5px 13px;
+  min-height: 32px;
+  transition: transform .26s var(--vr-ease-out);
+}
+.vr-home[data-edition] .vr-demo .sc-cta { min-height: 38px; padding-inline: 17px; }
+.vr-home[data-edition] .sc-tide { display: none; }
+.vr-home[data-edition] .sc-stage { isolation: isolate; }
+/* Decorative grids and orbits can extend past the stage. Clip the paint at
+   the card body, without creating another horizontal scroll container. */
+.vr-home[data-edition] .sc-body { overflow: clip; }
+.vr-home[data-edition] .sc-stage::before,
+.vr-home[data-edition] .sc-stage::after {
+  position: absolute;
+  content: '';
+  z-index: -1;
+  inset: auto;
+  height: auto;
+  border-radius: 0;
+  background: none;
+  opacity: 1;
+  filter: none;
+  mask: none;
+  pointer-events: none;
+  aspect-ratio: 1;
+}
+.vr-home[data-edition] .sc-stage::before { inset: 0; margin: auto; height: 82%; }
+.vr-home[data-edition] .vr-footer button { font-weight: 650; color: var(--blue); }
+
+/* Interlocking plates, studs and a butter-yellow key. */
+.vr-home.vr-bricks {
+  --vr-paper: #f1eee6;
+  --ink: #212123; --body: #514e48; --blue: #343332;
+  --wash: #fffef9; --rule: #d1cabf; --grid-color: #5d50451a;
+  --finish: linear-gradient(153deg,#fffefb 30%,#f4f0e7);
+  --depth: inset 0 2px white, 0 4px #cfc8b9, 2px 7px 9px #3e2a1626;
+  --curve: 8px; --button-curve: 4px;
+}
+.vr-bricks .vr-tab::after { background: radial-gradient(circle,#372f28 2px, transparent 2.5px) center / 9px 100%; height: 9px; bottom: 6px; }
+.vr-bricks .sc-card .sc-number {
+  background: #313236;
+  box-shadow: 0 2px #131419, 1px 3px 4px #17191d36;
+  border-radius: 3px;
+  color: white;
+  padding-inline: 6px;
+}
+.vr-bricks .sc-number::after, .vr-studio .sc-number::after, .vr-jade .sc-number::after { content: none; }
+.vr-bricks .sc-title { text-shadow: 0 1.5px #c5c0b6; }
+.vr-home.vr-bricks .sc-card .sc-cta {
+  color: #372804;
+  background: #ffe596;
+  box-shadow: inset 0 1px #fff3cc, 0 3px #dbb256, 1px 5px 5px #8f712038;
+}
+.vr-home.vr-bricks .sc-stage::before {
+  height: 92%;
+  border-radius: 8%;
+  background: radial-gradient(circle at 48% 45%,#f6f3ec 0 28%,#e8e3d8 34%,transparent 38%),
+    radial-gradient(circle at 54% 55%,#89735091 18%,transparent 46%);
+  background-size: 16.6667% 16.6667%;
+}
+
+/* Phosphor grid and status strip. */
+.vr-home.vr-neon {
+  color-scheme: dark;
+  --vr-paper: #080d19;
+  --ink: #f3feff; --body: #b7c9df; --blue: #6bf5ff;
+  --wash: #112337; --rule: #23465a; --shine: #38e9ff36; --grid-color: #69deff12;
+  --finish: linear-gradient(122deg,#0e2030,#0e172a 60%,#20162f);
+  --depth: inset 2px 0 0 #2bdfea;
+  --curve: 3px 18px 3px 18px; --button-curve: 3px;
+}
+.vr-neon .vr-tab::after { height: 2px; box-shadow: 0 0 9px #14defe; }
+.vr-neon .sc-card::after {
+  content: '';
+  position: absolute;
+  top: 9px;
+  right: 16px;
+  width: 34px;
+  height: 5px;
+  background: repeating-linear-gradient(-60deg,#ff72b7 0 3px,transparent 3px 6px);
+}
+.vr-neon .sc-title { text-shadow: 0 0 12px #25e1ff40; }
+.vr-neon .sc-card .sc-number { color: #ff95c8; }
+.vr-home.vr-neon .sc-card .sc-cta { color: #7df6ff; background: #0e293d; border: 1px solid #227684; }
+.vr-home.vr-neon .sc-stage::before {
+  inset: -15%;
+  height: auto;
+  aspect-ratio: auto;
+  background: linear-gradient(#57c9ff30 1px, transparent 1px) 0 0 / 22px 22px,
+    linear-gradient(90deg,#57c9ff30 1px, transparent 1px) 0 0 / 22px 22px,
+    radial-gradient(ellipse,#1b6985,transparent 69%);
+  mask-image: radial-gradient(ellipse,#000 32%,transparent 71%);
+}
+.vr-home.vr-neon .sc-stage::after {
+  inset: 12% 4% auto;
+  width: 92%;
+  height: 2px;
+  background: linear-gradient(90deg,transparent,#76fcff,transparent);
+  box-shadow: 0 0 9px #42e2ff;
+  opacity: 0;
+}
+
+@keyframes edition-scan {
+  10%,28% { opacity: .78; }
+  40% { opacity: 0; }
+  40%,100% { transform: translateY(clamp(90px, 16vw, 180px)); }
+}
+
+/* Pressed clay. The object rests in a shallow, tinted impression. */
+.vr-home.vr-clay {
+  --vr-paper: #faf3e2;
+  --ink: #302b28; --body: #615447; --blue: #7a5028;
+  --wash: #fff9eb; --rule: #e4d7bd; --grid-color: #75512f0c;
+  --finish: linear-gradient(132deg,#fffbee,#f8eed9);
+  --depth: inset 3px 3px 5px white, inset -3px -5px 7px #9873431f, 2px 7px 15px -6px #87531857;
+  --curve: 32px; --button-curve: 30px;
+}
+.vr-clay .vr-tab::after { inset-inline: calc(50% - 4px); height: 8px; bottom: 8px; background: #b77a28; }
+.vr-home.vr-clay .sc-title { font-weight: 850; text-shadow: 0 2px 2px #77521129; }
+.vr-home.vr-clay .sc-stage::before {
+  height: 88%;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--art-light) 32%, #fff4da);
+  box-shadow: inset 5px 6px 13px #79592626, 2px 3px 5px #fffef8;
+}
+.vr-home.vr-clay .sc-card .sc-cta {
+  background: #39332e;
+  color: #ffedbe;
+  box-shadow: inset 1px 2px 3px #ffffff40, 1px 3px 5px #46260b38;
+}
+
+/* Liquid silver. The thin border and the active key catch the same spectrum. */
+.vr-home.vr-prism {
+  color-scheme: dark;
+  --vr-paper: #090e20;
+  --ink: #faf9ff; --body: #cdd4ee; --blue: #c6ddff;
+  --wash: #1d243e; --rule: #343950; --shine: #bdafff31;
+  --spectrum: linear-gradient(115deg,#e0faff,#c6caff 34%,#ffe1f6 61%,#aef9f4);
+  --edge: 1px solid transparent;
+  --finish: radial-gradient(ellipse 55% 120% at 90% 15%,#3c3461,transparent 86%) padding-box,
+    linear-gradient(118deg,#151933,#10152c) padding-box,
+    linear-gradient(145deg,#abe0fa94,#9892d635 28%,#efceff80 78%,#93ebed3b) border-box;
+  --curve: 24px;
+  --button: var(--spectrum); --button-curve: 24px;
+}
+.vr-prism .vr-tab::after { height: 2px; background: var(--spectrum); }
+.vr-prism .sc-card .sc-number { font-family: Georgia,serif; font-size: 17px; font-style: italic; }
+.vr-prism .sc-card .sc-number::after {
+  width: 9px; height: 12px;
+  clip-path: polygon(50% 0,65% 36%,100% 50%,65% 64%,50% 100%,35% 64%,0 50%,35% 36%);
+  background: var(--spectrum);
+  opacity: 1;
+}
+.vr-home.vr-prism .sc-stage::before {
+  height: 119%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 22% 12%,#fff 1px,#dccbff61 2px,transparent 5px) 0 0 / 62px 71px,
+    radial-gradient(circle at 78% 60%,#fff 1px,transparent 2px) 0 0 / 51px 55px,
+    radial-gradient(ellipse,#927df058 20%,transparent 67%);
+}
+.vr-home.vr-prism .sc-stage::after {
+  inset: 0;
+  width: 104%;
+  height: 51%;
+  margin: auto;
+  border: 1px solid #d4ebfc67;
+  border-radius: 50%;
+  transform: rotate(-32deg);
+  box-shadow: 0 0 11px #aecbff1f;
+  background: radial-gradient(circle at 14% 16%,white 1%,#afa8ff77 2%, transparent 5%);
+}
+@supports (background-clip:text) {
+  @media (forced-colors:none) {
+    .vr-prism .sc-title, .vr-prism .vr-intro h2 {
+      background: var(--spectrum);
+      background-clip: text;
+      color: transparent;
+    }
+  }
+}
+
+/* Registration marks, cobalt type and an orange print layer. */
+.vr-home.vr-studio {
+  --vr-paper: #fcfaf5;
+  --ink: #0b0c12; --body: #3a3d44; --blue: #073bab;
+  --wash: white; --rule: #c2c7ce; --grid-color: #32374815; --unit: 84px;
+  --curve: 0; --button-curve: 1px;
+  --edge: 1px solid #929caf;
+  --depth: 3px 3px 0 #103ab9;
+}
+.vr-studio .vr-tab::after { background: #ff5a05; height: 4px; border-radius: 0; }
+.vr-studio .sc-card .sc-number { padding: 1px 6px; color: white; background: #093cac; }
+.vr-home.vr-studio .sc-title { font-weight: 950; letter-spacing: -.048em; }
+.vr-home.vr-studio .sc-card .sc-cta { box-shadow: 3px 3px #ff5809; }
+.vr-studio .sc-card::after {
+  content: '';
+  position: absolute;
+  inset: 9px 9px auto auto;
+  width: 12px;
+  height: 12px;
+  background: linear-gradient(#202533 0 0) center / 100% 1px no-repeat,
+    linear-gradient(#202533 0 0) center / 1px 100% no-repeat;
+}
+.vr-home.vr-studio .sc-stage::before { content:none; }
+
+/* Rooftop postcards. White clouds drift behind the painted object. */
+.vr-home.vr-sky {
+  --vr-paper: #f3f9ff;
+  --ink: #1e3042; --body: #374d61; --blue: #145b90;
+  --wash: #e4f1fb; --rule: #c9deec;
+  --finish: linear-gradient(112deg,#fff 42%,#e1f2ff 74%,#a9d9f9);
+  --depth: 0 6px 13px -9px #24496259;
+  --curve: 12px; --button-curve: 22px;
+}
+.vr-sky .vr-tab::after { height: 4px; background: #e7ac43; transform-origin: left; }
+.vr-sky .vr-tab:nth-child(2), .vr-sky .sc-card .sc-number {
+  font-family: 'Voyra Ink',cursive;
+  font-size: 1.4em;
+  font-weight: 400;
+}
+.vr-home.vr-sky .sc-card .sc-cta {
+  background: transparent;
+  color: var(--blue);
+  padding: 0;
+  min-height: 22px;
+  border-radius: 0;
+  border-bottom: 2px solid #efbf69;
+}
+.vr-home.vr-sky .sc-stage::before {
+  inset: auto -22% -1% -12%;
+  aspect-ratio: auto;
+  height: 100%;
+  background:
+    radial-gradient(ellipse 12% 15% at 36% 68%,#fff 95%,transparent),
+    radial-gradient(ellipse 25% 30% at 69% 57%,#fff 95%,transparent),
+    radial-gradient(ellipse 20% 22% at 94% 62%,#fff 95%,transparent),
+    radial-gradient(ellipse 56% 22% at 69% 74%,#fff 88%,transparent);
+  opacity: .87;
+}
+
+/* Hologram on a glass plinth, with two suspended panes. */
+.vr-home.vr-holo {
+  color-scheme: dark;
+  --vr-paper: #111d30;
+  --ink: #f2faff; --body: #c1d2e2; --blue: #ffdcad;
+  --wash: #23354a; --rule: #40546d; --shine: #abfaff33; --grid-color: #8ae5ff10;
+  --unit: 78px;
+  --finish: linear-gradient(125deg,#364a5e 0%,#243549 23%,#172a41 60%,#324763);
+  --depth: inset 0 1px #ddf5ff40, inset 0 -1px #ffddfb26, 0 9px 20px -14px #010715;
+  --edge: 1px solid #adc9ef44;
+  --curve: 20px; --button-curve: 10px;
+}
+.vr-holo .vr-tab::after { background: linear-gradient(90deg,transparent,#96ebff,transparent); }
+.vr-holo .sc-card .sc-number { color: #a0f5ff; }
+.vr-home.vr-holo .sc-card .sc-cta {
+  color: #f7fcff;
+  background: linear-gradient(130deg,#94e2ef30,#f5e3fa14);
+  border: 1px solid #c8edff5e;
+}
+.vr-home.vr-holo .sc-stage::before {
+  height: 68%;
+  border-radius: 12%;
+  border: 1px solid #a8e8ff75;
+  transform: skewY(-8deg);
+  background: linear-gradient(135deg,#9ceafe49,#b7fff618 60%,#fccdff40);
+  box-shadow: 13px -9px #91eeff18, -12px 9px #f7c4ff1a;
+}
+
+/* Celadon paper, a single gold line and vermilion seal. */
+.vr-home.vr-jade {
+  --vr-paper: #f5f3e9;
+  --ink: #192d26; --body: #41574a; --blue: #295e49;
+  --wash: #eff1e6; --rule: #c8d0be;
+  --face: Georgia,'Songti SC','STSong',SimSun,serif;
+  --finish: linear-gradient(124deg,#fffef6,#f5f5ea 46%,#dce8db);
+  --curve: 2px 26px; --button-curve: 3px;
+}
+.vr-jade .vr-tab::after {
+  inset-inline: calc(50% - 8px);
+  bottom: 7px;
+  height: 6px;
+  border-radius: 100% 0;
+}
+.vr-jade .sc-card .sc-number {
+  background: #a23b30;
+  outline: 1px solid #a23b30;
+  outline-offset: 1px;
+  padding: 2px 3px;
+  border-radius: 2px;
+  color: #fff7de;
+  line-height: 18px;
+  font-family: Georgia,serif;
+}
+.vr-home.vr-jade .sc-title { letter-spacing: -.01em; }
+.vr-home.vr-jade .sc-card .sc-cta {
+  background: transparent;
+  color: var(--blue);
+  padding: 0;
+  min-height: auto;
+  font-family: var(--face);
+  letter-spacing: .08em;
+}
+
+.vr-home.vr-jade .sc-stage::after {
+  right: 4%;
+  top: 7%;
+  width: 15%;
+  aspect-ratio: 1.6;
+  border-radius: 100% 0;
+  background: #71998396;
+  box-shadow: -16px 3px #91ad8c6e, 4px 13px #6390012e;
+  transform: rotate(-19deg);
+}
+
+/* Brass drafting board, turned screws, a graduated dial and engraved plaque. */
+.vr-home.vr-brass {
+  --vr-paper: #f8efdc;
+  --ink: #422613; --body: #694730; --blue: #71401e;
+  --wash: #f7e4bf; --rule: #cbb18a; --grid-color: #93592215; --unit: 23px;
+  --face: Georgia,'Songti SC',SimSun,serif;
+  --edge: 1px solid #9e6d39;
+  --screw: radial-gradient(circle,#744729 1px,#f7d69d 2px,#996332 3px,transparent 4px);
+  --finish: var(--screw) top left, var(--screw) top right, var(--screw) bottom left, var(--screw) bottom right,
+    linear-gradient(135deg,#f9e6c6,#fff9e9 48%,#f5dfba);
+  --depth: inset 0 0 0 3px #f2d5a2, inset 0 0 0 4px #91633988, 0 4px 8px #7843171c;
+  --curve: 8px; --button-curve: 5px;
+}
+.vr-home.vr-brass :is(.sc-card,.vr-contact-row,.vr-experience-card) {
+  background-size: 21px 21px,21px 21px,21px 21px,21px 21px,100% 100% !important;
+  background-repeat: no-repeat !important;
+}
+.vr-brass .vr-tab::after { border-top: 1px solid; border-bottom: 1px solid; height: 5px; background: transparent; }
+.vr-home.vr-brass .sc-card .sc-cta {
+  background: linear-gradient(#784725,#4d2b18);
+  color: #ffeecf;
+  box-shadow: inset 0 0 0 1px #4b3219, inset 0 0 0 2px #ce9e63, 0 2px 3px #552c1045;
+}
+.vr-home.vr-brass .sc-stage::before {
+  height: 98%;
+  border-radius: 50%;
+  background: repeating-conic-gradient(#835024 0 3deg, transparent 3deg 8deg);
+  mask: radial-gradient(closest-side,transparent 89%,black 90%);
+  opacity: .45;
+}
+.vr-home.vr-brass .sc-stage::after {
+  height: 84%;
+  inset: 0;
+  margin: auto;
+  border-radius: 50%;
+  outline: 1px solid #be9356;
+  outline-offset: 3px;
+  background: radial-gradient(ellipse,#ecc68038, #c0954d33);
+}
+
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .vr-home[data-edition] .sc-stage::before, .vr-home[data-edition] .sc-stage::after {
+    transition: transform .65s var(--vr-ease-out), scale .4s var(--vr-ease-out);
+  }
+  .vr-home[data-edition] .sc-card:hover .sc-cta { transform: translateX(3px); }
+  .vr-home.vr-bricks .sc-card:hover .sc-cta { transform: translateY(2px); box-shadow: 0 1px #c49137; }
+  .vr-home.vr-neon .sc-card:hover .sc-cta { box-shadow: 0 0 12px #37ecf54a; }
+  .vr-home.vr-clay .sc-card:hover .sc-stage::before { scale: .91; }
+  .vr-home.vr-prism .sc-card:hover .sc-stage::after { transform: rotate(-10deg); }
+  .vr-home.vr-sky .sc-card:hover .sc-stage::before { transform: translateX(-8%); }
+  .vr-home.vr-holo .sc-card:hover .sc-stage::before { transform: skewY(4deg) scale(1.05); }
+  .vr-home.vr-jade .sc-card:hover .sc-stage::after { transform: rotate(5deg); }
+  .vr-home.vr-brass .sc-card:hover .sc-stage::before { transform: rotate(32deg); }
+}
+@media (hover:none), (max-width:640px) {
+  .vr-home[data-edition] .sc-card, .vr-home[data-edition] .sc-cover .sc-stage { transform: none; }
+  .vr-home[data-edition] .sc-spotlight { display: none; }
+}
+@media (max-width:640px) {
+  .vr-home[data-edition] .vr-view button[aria-pressed=false] { margin: 0; }
+  .vr-home[data-edition] .vr-toolbar-inner { gap: 2vw; }
+  .vr-home[data-edition] .vr-toolbar-inner:not(:has(.vr-view)) { padding-right: calc(44px + 2vw); }
+  .vr-home[data-edition] .vr-tab { font-size: clamp(13px,3.75vw,17px); }
+  .vr-home.vr-sky .vr-tab:nth-child(2) { font-size: 18px; }
+  .vr-home.vr-sky .vr-demo .sc-card {
+    background: linear-gradient(#bde3ff,#fff 65%) !important;
+  }
+  .vr-home.vr-clay { --curve: 24px; }
+  .vr-home[data-edition] .vr-contact-row { gap: 9px; padding-inline: 14px; }
+  .vr-home[data-edition] .vr-channel { min-width: 0; overflow-wrap: anywhere; }
+  .vr-home[data-edition] .vr-footer { flex-wrap: wrap; }
+}
+
+/* Just one ambient accent per gallery card. The demo view already has its
+   own timeline. Inactive cards do not keep compositing layers around. */
+@media (prefers-reduced-motion:no-preference) {
+  .vr-bricks .sc-stage::before { --motion: stud-click 5s ease-out; }
+  .vr-neon .sc-stage::after { --motion: edition-scan 4.5s ease-in-out; }
+  .vr-clay .sc-stage::before { --motion: clay-press 6s ease-in-out; }
+  .vr-prism .sc-stage::after { --motion: prism-orbit 8s ease-in-out; }
+  .vr-sky .sc-stage::before { --motion: cloud-passage 10s ease-in-out; }
+
+  .vr-jade .sc-stage::after { --motion: bamboo-breeze 7s ease-in-out; transform-origin: bottom left; }
+  .vr-brass .sc-stage::before { --motion: brass-dial 44s linear; }
+  .vr-home[data-edition]:not([data-page-hidden]) .sc-cover[data-card-visible] .sc-stage::before,
+  .vr-home[data-edition]:not([data-page-hidden]) .sc-cover[data-card-visible] .sc-stage::after {
+    animation: var(--motion, none) infinite;
+    animation-delay: var(--phase, 0s);
+  }
+  .vr-home[data-edition] .sc-cover:nth-child(even) .sc-stage { --phase: -1.5s; }
+}
+@keyframes stud-click { 0%,30%,100% { translate: 0 0; } 20% { translate: 0 3px; } }
+@keyframes clay-press { 50% { transform: scale(.94, .9); } }
+@keyframes prism-orbit { 50% { rotate: 17deg; opacity: .66; } }
+@keyframes cloud-passage { 50% { translate: -9% 2%; } }
+
+@keyframes bamboo-breeze { 36% { rotate: 9deg; } 67% { rotate: -6deg; } }
+@keyframes brass-dial { to { rotate: 1turn; } }

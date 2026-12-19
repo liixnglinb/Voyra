@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { chromium } from 'playwright-core';
 import { preview } from 'vite';
 import { CARD_BY_ID, SHOWCASE_GROUPS } from '../src/data/showcase-cards.js';
+import { homeStyles } from '../src/lib/home-themes.js';
 
 const csp = readFileSync(new URL('../public/_headers', import.meta.url), 'utf8')
   .match(/^ +Content-Security-Policy: (.+)$/m)[1];
@@ -12,7 +13,10 @@ const server = process.env.VOYRA_URL ? null : await preview({ preview: {
 } });
 const base = new URL(process.env.VOYRA_URL || 'http://127.0.0.1:' + server.httpServer.address().port + '/');
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
-const transitions = { classic: 'voyra-reveal', coast: 'voyra-wave', ink: 'voyra-ink' };
+const styles = Object.keys(homeStyles);
+const transitions = Object.fromEntries(styles.map(id => [id, 'voyra-' + id]));
+transitions.classic = 'voyra-reveal';
+transitions.coast = 'voyra-wave';
 
 async function verify(browser, width, style) {
   const mobile = width < 600;
@@ -36,10 +40,11 @@ async function verify(browser, width, style) {
     return route.continue();
   });
   const page = await context.newPage();
-  // Use the same draw for the first switch and the double click. The two
-  // chosen styles form a cycle at one end of the list with the current style removed.
-  const other = style === 'coast' ? 'classic' : 'coast';
-  const random = style === 'ink' ? 0.9 : 0.1;
+  // Adjacent entries share an index when the active entry is excluded.
+  // That lets one deterministic draw exercise both directions and double taps.
+  const index = styles.indexOf(style);
+  const other = styles[index > 0 ? index - 1 : 1];
+  const random = (Math.max(index, 1) - .5) / (styles.length - 1);
   await page.goto(base.href + '?style=' + other, { waitUntil: 'domcontentloaded' });
   const switcher = page.locator('.home-switch');
   const treasure = switcher.getByRole('button', { name: /百宝囊/ });
@@ -80,7 +85,10 @@ async function verify(browser, width, style) {
   const card = id => page.locator('[data-card-id="' + id + '"]');
   if (style === 'coast') await page.locator('.vr-theme').click();
   const expected = style === 'coast' ? 'night' : style;
-  for (const [group, ids] of Object.entries(SHOWCASE_GROUPS)) {
+  // The editions share navigation and panels with Coast. Exercise every
+  // destination on the original layouts, and the themed cancel path on all.
+  const allDestinations = ['classic', 'coast', 'ink'].includes(style);
+  for (const [group, ids] of Object.entries(allDestinations ? SHOWCASE_GROUPS : {})) {
     await page.locator('#work-tab-' + group).click();
     for (const id of ids) {
       const item = CARD_BY_ID[id];
@@ -117,7 +125,7 @@ async function verify(browser, width, style) {
   await page.locator('#work-tab-products').click();
   if (style !== 'classic' && !mobile) await page.getByRole('button', { name: '动态演示列表' }).click();
   await card('opengym').press('Enter');
-  await page.locator('[data-loading-card="opengym"]').waitFor();
+  assert.equal(await page.locator('[data-loading-card="opengym"]').getAttribute('data-theme'), expected);
   await page.keyboard.press('Escape');
   await pause(450);
   await switcher.waitFor();
@@ -134,14 +142,18 @@ async function verify(browser, width, style) {
   await treasure.click();
   await settle(style);
   assert.deepEqual(errors, []);
-  console.log(width + 'px ' + style + ' passed switching, all card destinations, return, cancel and fallback');
+  console.log(width + 'px ' + style + ' passed switching, themed loader, cancel and fallback' +
+    (allDestinations ? ', all card destinations and return' : ''));
   await context.close();
 }
 
 let browser;
 try {
   browser = await chromium.launch({ channel: process.env.CHROME_CHANNEL || 'chrome' });
-  await Promise.all([verify(browser, 390, 'classic'), verify(browser, 1440, 'coast'), verify(browser, 320, 'ink')]);
+  const widths = [390, 1440, 320];
+  for (let i = 0; i < styles.length; i += widths.length) {
+    await Promise.all(styles.slice(i, i + widths.length).map((style, j) => verify(browser, widths[j], style)));
+  }
 } finally {
   await browser?.close();
   server?.httpServer.close();

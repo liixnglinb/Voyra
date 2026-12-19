@@ -4,6 +4,7 @@ import day from '../assets/home/coast-day.webp';
 import nightSky from '../assets/home/coast-night.webp';
 import dayMobile from '../assets/home/coast-day-mobile.webp';
 import nightMobile from '../assets/home/coast-night-mobile.webp';
+import '../styles/coast-motion.css';
 
 export function VoyraMark() {
   return <svg className="vr-mark" aria-hidden="true" width="40" height="34" viewBox="0 0 44 36" fill="currentColor">
@@ -88,6 +89,32 @@ function Panorama({ scene, active, onReady }) {
   </picture>;
 }
 
+function Seabreeze() {
+  return <div className="ed-decor coast-air" aria-hidden="true">
+    <div className="coast-flock">
+      {[0, 1, 2].map(i => <svg key={i} viewBox="0 0 72 34" fill="currentColor">
+        <g className="coast-wing">
+          <path d="M36 18 21 6Q10 5 1 12L18 10 33 22Z" />
+          <path d="M36 18 51 6Q62 5 71 12L54 10 39 22Z" />
+          <path d="M1 12Q6 7 15 6L12 11ZM71 12Q66 7 57 6L60 11Z" fill="#284579" />
+        </g>
+        <path d="M30 21Q33 11 39 18L44 25 37 23 33 25Z" />
+      </svg>)}
+    </div>
+    <i className="coast-meteor" />
+    <svg className="coast-glints" viewBox="0 0 520 42" preserveAspectRatio="none" fill="currentColor">
+      <g>
+        <path d="M14 26H40L20 28ZM63 12H103L90 14ZM134 23H158L152 25ZM217 14H243L225 16ZM297 28H343L318 30ZM384 11H418L398 13Z" />
+        <path d="M107 11Q108 21 116 21Q108 22 107 31Q106 22 97 21Q106 21 107 11M418 13Q419 20 426 21Q419 22 418 30Q417 22 410 21Q417 20 418 13" />
+      </g>
+      <g>
+        <path d="M41 19H61L52 21ZM89 34H131L108 36ZM177 9H197L188 11ZM241 29H258L251 31ZM348 18H386L373 20ZM432 25H458L442 27Z" />
+        <path d="M193 11Q194 19 202 19Q194 20 193 29Q192 20 184 19Q192 19 193 11M319 0Q320 9 329 10Q320 11 319 19Q318 11 309 10Q318 9 319 0" />
+      </g>
+    </svg>
+  </div>;
+}
+
 export default function CoastHero({ stylePicker, night, onTheme, onExplore, onHome, github }) {
   // Request the second scene only after the visitor switches themes.
   const [ready, setReady] = useState({});
@@ -102,6 +129,7 @@ export default function CoastHero({ stylePicker, night, onTheme, onExplore, onHo
       <Panorama key={name} scene={name} active={ready[name] && name === scene}
         onReady={() => setReady(prev => ({ ...prev, [name]: true }))} />
     )}
+    <Seabreeze />
     <div className="vr-hero-inner vr-container">
       <header className="vr-top">
         <a href="#/" aria-label="Voyra 主页" className="vr-brand" onClick={onHome}>

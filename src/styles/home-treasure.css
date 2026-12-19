@@ -33,12 +33,99 @@
   --twist: -72deg;
   --swing: 140deg;
 }
+.vr-home .vr-top button.home-treasure[data-palette=bricks] {
+  --glint: #302d24;
+  --hint: #312e27;
+  --accent: #bd8415;
+  --twist: 60deg;
+  --windup: translateY(3px) scaleY(.9);
+  --peak: translateY(-6px) rotate(-14deg);
+  --return: translateY(2px) scaleY(.93);
+  --pop: translateY(-5px) scale(1.07);
+}
+.vr-home .vr-top button.home-treasure[data-palette=neon] {
+  --glint: #61fcff;
+  --hint: #650345;
+  --accent: #ff4dac;
+  --twist: -146deg;
+  --windup: translateX(3px) skewX(-12deg);
+  --peak: translateX(-2px) scale(1.28) skewX(12deg);
+  --return: translateX(1px);
+  --pop: skewX(-17deg) scale(1.17);
+  --glow: 0 0 6px #00dafe80;
+}
+.vr-home .vr-top button.home-treasure[data-palette=clay] {
+  --glint: #814420;
+  --hint: #714121;
+  --accent: #d68132;
+  --twist: -48deg;
+  --windup: scale(1.12,.82);
+  --peak: translateY(-2px) rotate(18deg) scale(.96,1.2);
+  --return: scale(1.08,.9);
+  --pop: scale(1.24,.87);
+}
+.vr-home .vr-top button.home-treasure[data-palette=prism] {
+  --glint: #f2edff;
+  --hint: #4a326a;
+  --accent: #e2baff;
+  --twist: -98deg;
+  --peak: rotateY(180deg) scale(1.2);
+  --return: rotateY(345deg);
+  --pop: rotateY(145deg) scale(1.23);
+  --glow: 0 0 6px #b59dff70;
+}
+.vr-home .vr-top button.home-treasure[data-palette=studio] {
+  --glint: #fff9e7;
+  --hint: #0032b8;
+  --accent: #ff5a05;
+  --twist: -115deg;
+  --swing: 130deg;
+  --pop: rotate(-35deg) scale(1.35);
+}
+.vr-home .vr-top button.home-treasure[data-palette=sky] {
+  --glint: #164477;
+  --hint: #12558a;
+  --accent: #1a75ad;
+  --twist: 42deg;
+  --windup: translate(-3px,2px) rotate(-8deg);
+  --peak: translate(5px,-5px) rotate(-12deg);
+  --return: translateY(1px) rotate(7deg);
+  --pop: translate(4px,-4px) rotate(-10deg);
+}
+.vr-home .vr-top button.home-treasure[data-palette=holo] {
+  --glint: #c5f5fb;
+  --hint: #285171;
+  --accent: #9df4ff;
+  --twist: -175deg;
+  --peak: translateY(-2px) rotate(60deg) scale(1.1);
+  --return: rotate(115deg);
+  --pop: scale(1.12) rotate(120deg);
+  --glow: 0 0 6px #87f8ff57;
+}
+.vr-home .vr-top button.home-treasure[data-palette=jade] {
+  --glint: #365d41;
+  --hint: #335943;
+  --accent: #4a865e;
+  --twist: -31deg;
+  --swing: 20deg;
+  --pop: rotate(14deg) scale(1.09);
+}
+.vr-home .vr-top button.home-treasure[data-palette=brass] {
+  --glint: #ffdaa1;
+  --hint: #573319;
+  --accent: #ad6b2f;
+  --twist: 118deg;
+  --windup: rotate(15deg);
+  --peak: rotate(-98deg);
+  --return: rotate(-125deg);
+  --pop: rotate(-115deg) scale(1.15);
+}
 .vr-home .home-treasure > svg {
   width: 100%;
   height: 100%;
   overflow: visible;
   pointer-events: none;
-  filter: drop-shadow(0 2px 3px #231c1324);
+  filter: drop-shadow(var(--glow, 0 2px 3px #231c1324));
 }
 .vr-home .home-treasure[data-palette=ink] > svg { filter: none; }
 .vr-home .home-treasure:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
@@ -110,9 +197,9 @@ html:not([data-drawing]) .home-treasure:focus-visible > span { opacity: 1; trans
   html:not([data-drawing]) .home-treasure:hover::before { animation: treasure-ripple .65s ease-out; }
 }
 @keyframes treasure-hover {
-  12% { transform: translateY(-1px) rotate(-10deg); }
-  44% { transform: rotate(var(--swing)) scale(1.08); }
-  74% { transform: rotate(-12deg); }
+  12% { transform: var(--windup, translateY(-1px) rotate(-10deg)); }
+  44% { transform: var(--peak, rotate(var(--swing)) scale(1.08)); }
+  74% { transform: var(--return, rotate(-12deg)); }
 }
 @keyframes treasure-ripple { from { opacity: .9; } to { transform: scale(1.65); opacity: 0; } }
 @keyframes treasure-spin { to { transform: rotate(290deg) scale(.83); } }
@@ -121,7 +208,7 @@ html:not([data-drawing]) .home-treasure:focus-visible > span { opacity: 1; trans
 @keyframes treasure-settle { from { transform: rotate(-200deg) scale(.83); } }
 @keyframes treasure-reveal {
   0% { opacity: 0; transform: translateY(-4px) rotate(-45deg) scale(.25); }
-  55% { opacity: 1; transform: rotate(10deg) scale(1.19); }
+  55% { opacity: 1; transform: var(--pop, rotate(10deg) scale(1.19)); }
   78% { transform: rotate(-4deg) scale(.94); }
 }
 @keyframes treasure-burst {

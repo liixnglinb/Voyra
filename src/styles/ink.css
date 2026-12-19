@@ -16,6 +16,7 @@
 }
 .vr-ink ::selection { background: #a23827; color: #fffaf1; }
 .ink-hero {
+  --ink-art: url('/hero/voyra-ink.webp');
   --folio: min(84vw, max(610px, 41vw), max(470px, 74svh), 1260px);
   display: grid;
   align-items: center;
@@ -25,11 +26,14 @@
   mix-blend-mode: multiply;
   overflow: clip;
 }
+@media (max-width:640px) {
+  .ink-hero { --ink-art: url('/hero/voyra-ink-mobile.webp'); }
+}
 .ink-hero::before, .ink-hero::after {
   content: "";
   position: absolute;
   inset: 0 auto auto 0;
-  background: url('/hero/voyra-ink.webp') no-repeat top left / 360% auto;
+  background: var(--ink-art) no-repeat top left / 360% auto;
   width: 29%;
   aspect-ratio: 1.28;
   mix-blend-mode: multiply;
@@ -86,7 +90,7 @@
 }
 .ink-hero[data-painted=true] .ink-paint {
   color: transparent;
-  background-image: url('/hero/voyra-ink.webp');
+  background-image: var(--ink-art);
   background-repeat: no-repeat;
   filter: saturate(.22) brightness(1.054) contrast(1.07);
 }
@@ -95,6 +99,18 @@
 .ink-hero[data-painted=true] .ink-words span:first-child { clip-path: polygon(0 0,100% 0,100% 79%,54% 79%,51% 100%,0 100%); }
 .ink-hero[data-painted=true] .ink-words span:nth-child(2) { clip-path: polygon(0 32%,50% 32%,54% 0,100% 0,100% 100%,0 100%); }
 .ink-cloud-west { clip-path: polygon(0 0,100% 0,100% 68%,84% 100%,0 100%); }
+.ink-hero .ink-landscape { position: absolute; inset: 0; pointer-events: none; }
+.ink-landscape .ink-swallows, .ink-breeze {
+  position: absolute;
+  height: auto;
+  width: 22%;
+  left: 108%;
+  top: 31%;
+  opacity: .78;
+}
+.ink-breeze { left: -36%; top: 58%; opacity: .46; width: 31%; }
+.ink-swallows { overflow: visible; }
+.ink-wing { transform-box: fill-box; transform-origin: 85% 50%; }
 .ink-hills { mask-image: radial-gradient(ellipse 51% 51% at 50% 50%,black 65%, transparent); }
 .ink-hills-west { mask-image: linear-gradient(to right,transparent 0%,black 22% 88%,transparent); }
 .ink-portrait {
@@ -123,6 +139,10 @@
   .ink-hero .vr-github { width: 37px; height: 40px; }
   .ink-hero .vr-top { top: 13px; }
 }
+@media (min-width:641px) and (max-width:960px) {
+  .ink-landscape .ink-swallows { left: 96%; top: 34%; width: 14%; }
+  .ink-breeze { left: -10%; }
+}
 @media (max-width: 640px) {
   .ink-hero {
     --folio: min(88vw, 545px);
@@ -132,6 +152,8 @@
   .ink-hero .vr-brand { font-size: clamp(11px, 3.4vw, 16px); }
   .ink-cloud-west { margin: -18% 0 0 23%; }
   .ink-cloud-east { margin: -9% 0 0 -20%; }
+  .ink-landscape .ink-swallows { top: -9%; left: 67%; width: 22%; }
+  .ink-breeze { left: 6%; top: -7%; }
   .ink-hills-west { margin: 8% 0 0 42%; opacity: .68; }
   .ink-hills-east { margin: -3% 0 0 -33%; opacity: .73; }
   .ink-colophon {
@@ -161,21 +183,40 @@
   .ink-hero[data-painted=true] .ink-words span:nth-child(4) { animation-delay: .39s; }
   .ink-hero[data-painted=true] .ink-portrait { animation: ink-appear .76s ease-out backwards; }
   .ink-hero[data-painted=true] .ink-seal { animation: ink-stamp .32s .86s ease-out backwards; }
-  .ink-hero[data-painted=true] .ink-cloud { animation: ink-drift 14s ease-in-out infinite alternate; }
-  .ink-hero[data-painted=true] .ink-cloud-east { animation-direction: alternate-reverse; animation-duration: 19s; }
-  .ink-explore svg { animation: ink-nod 2.1s ease-in-out infinite; }
+  .ink-hero[data-painted=true] .ink-cloud { animation: ink-drift 8.5s -2.5s ease-in-out infinite alternate; }
+  .ink-hero[data-painted=true] .ink-cloud-east { animation-direction: alternate-reverse; animation-duration: 11s; }
+  .ink-hills { animation: ink-mountain 13s -4s ease-in-out infinite alternate; }
+  .ink-hills-east { animation-direction: alternate-reverse; animation-duration: 17s; }
+  .ink-landscape .ink-swallows { animation: ink-migration 12s -4s ease-in-out infinite alternate; }
+  .ink-wing { animation: ink-flap 1.9s ease-in-out infinite; }
+  .ink-breeze { animation: ink-wind 6s -2.3s ease-in-out infinite; }
+  .ink-hero:has(.ink-landscape[data-in-view]) .ink-explore svg { animation: ink-nod 2.1s ease-in-out infinite; }
+  .ink-landscape:not([data-in-view]), .ink-landscape:not([data-in-view]) *, .vr-ink[data-page-hidden] .ink-hero *,
+  html[data-drawing] .ink-landscape * { animation-play-state: paused !important; }
   @supports (animation-timeline: scroll()) {
     .ink-rail i { animation: ink-index auto linear both; animation-timeline: scroll(nearest); }
-    .ink-hills { animation: ink-distance auto linear both; animation-timeline: scroll(nearest); }
+    .ink-landscape { animation: ink-distance auto linear both; animation-timeline: scroll(nearest); animation-range: 0 100svh; }
   }
 }
 @keyframes ink-write { from { mask-position: 100% 0; opacity: .3; } to { mask-position: 0 0; } }
 @keyframes ink-appear { from { opacity: 0; } }
 @keyframes ink-stamp { from { opacity: 0; transform: rotate(-10deg) scale(1.75); } 70% { transform: scale(.92); } }
-@keyframes ink-drift { from { transform: translateX(-5%); } to { transform: translateX(5%); } }
+@keyframes ink-drift { from { transform: translate(-13%,-6%); } to { transform: translate(8%,7%); } }
+@keyframes ink-mountain { from { transform: translate(-4%,1.5%); } to { transform: translate(3%,-2%); } }
+@keyframes ink-migration {
+  from { transform: translate(-21%,24%) rotate(-8deg); }
+  50% { transform: translate(3%,-5%) rotate(-4deg); }
+  to { transform: translate(26%,4%) rotate(7deg); }
+}
+@keyframes ink-flap { 0%, 66%, 100% { transform: scaleY(1); } 24%, 54% { transform: scaleY(.3); } 40% { transform: scaleY(.85); } }
+@keyframes ink-wind {
+  0% { opacity: 0; transform: translateX(-42%) scaleX(.35); }
+  40% { opacity: .58; }
+  83%, 100% { opacity: 0; transform: translateX(40%) scaleX(1.2); }
+}
 @keyframes ink-nod { 50% { transform: translateY(3px); } }
 @keyframes ink-index { to { transform: translateY(244%); } }
-@keyframes ink-distance { to { transform: translateY(25%); } }
+@keyframes ink-distance { to { transform: translateY(18%); } }
 
 /* The index reads as a stitched folio: fine rules, seal numbers, ink vignettes. */
 .vr-ink .vr-toolbar { background: var(--fleck),#faf6ebed; }
@@ -195,9 +236,9 @@
   clip-path: polygon(0 49%,86% 0,100% 40%,82% 66%,96% 73%,0 100%);
 }
 .vr-ink .vr-view, .vr-ink .vr-view button { border-radius: 50px; }
-.vr-ink .vr-view button[aria-pressed=true] { color: #fff9eb; background: var(--ink); }
+.vr-home.vr-ink .vr-toolbar .vr-view button[aria-pressed=true] { color: #fff9eb; background: var(--ink); }
 .vr-ink .vr-panel { padding-top: clamp(18px, 2.1vw, 34px); }
-.vr-home.vr-ink .sc-card, .vr-ink .vr-experience-card, .vr-ink .vr-contact-row {
+.vr-home.vr-ink .vr-product-list .sc-card, .vr-ink .vr-experience-card, .vr-ink .vr-contact-row {
   --accent-text: #973526 !important;
   border: 1px solid #8266434d !important;
   border-radius: 4px;
@@ -243,7 +284,7 @@
   mix-blend-mode: multiply;
   mask-image: radial-gradient(ellipse closest-side,#000 85%,#000d 94%,transparent 142%);
 }
-.vr-home.vr-ink .sc-cover .ink-vignette {
+.vr-home.vr-ink .sc-stage .ink-vignette {
   position: absolute;
   width: 300%;
   height: 300%;
@@ -253,7 +294,19 @@
   animation: none;
   transform: none;
 }
-.vr-ink .vr-demo .vc-scene { filter: grayscale(.88) sepia(.26) contrast(1.14); mix-blend-mode: multiply; }
+.vr-ink .ink-miniature {
+  position: absolute;
+  aspect-ratio: 1;
+  height: 88%;
+  max-width: 62%;
+  overflow: clip;
+  mix-blend-mode: multiply;
+}
+.vr-ink .ink-details { position: absolute; inset: 0; height: 100%; width: 100%; }
+.vr-home.vr-ink .vr-demo .ink-process { font-family: var(--brush); mask-image: none; }
+.ink-details .ink-lantern { opacity: .34; }
+.ink-details :is(.ink-ring,.ink-petal,.ink-burst,.ink-bead,.ink-flow) { opacity: 0; }
+.ink-details :is(.ink-confirm,.ink-beat) { opacity: .32; }
 .vr-ink .vr-intro { mix-blend-mode: multiply; }
 .vr-ink .vr-intro::after {
   content: "";
@@ -270,7 +323,7 @@
 .vr-ink .vr-channel strong { font-family: var(--serif); }
 .vr-ink .vr-footer { border-color: var(--rule); }
 @media (hover:hover) and (pointer:fine) {
-  .vr-home.vr-ink .sc-card:hover, .vr-ink .vr-contact-row:hover {
+  .vr-home.vr-ink .vr-product-list .sc-card:hover, .vr-ink .vr-contact-row:hover {
     border-color: #9f54368c !important;
     box-shadow: 0 14px 38px -22px #63350f54;
   }
@@ -281,7 +334,30 @@
   .vr-ink .sc-card .sc-stage { transition: scale .7s var(--vr-ease-out), transform .4s ease; }
   .vr-ink .sc-cover:is(:hover,:focus-visible) .sc-stage { scale: 1.06; }
   .vr-ink .sc-cover[data-card-visible] .sc-stage { animation: ink-appear .56s ease-out backwards; }
+  .vr-ink .sc-card :is(.ink-details,.ink-process) :is(path,ellipse,circle) { transform-box: fill-box; transform-origin: center; }
+  .ink-details .ink-path { animation: ink-cross 4s linear infinite; }
+  .ink-details :is(.ink-ring,.ink-beat,.ink-confirm) { animation: ink-beat 2.2s ease-in-out infinite; }
+  .ink-details .ink-petal { animation: ink-petal 4.35s ease-in infinite; }
+  .ink-details .ink-lantern { animation: ink-beat 3.7s ease-in-out infinite; }
+  .vr-ink .sc-card .ink-details .ink-tassel { transform-origin: top; animation: ink-tassel 2.6s ease-in-out infinite alternate; }
+  .ink-details .ink-burst { animation: ink-burst 3.1s ease-in-out infinite; }
+  .ink-details .ink-bead { animation: ink-abacus 3.5s ease-in-out infinite; }
+  .vr-ink .sc-card .ink-details .ink-brushstroke { transform-origin: right; animation: ink-flow 4.4s ease-in-out infinite; }
+  .vr-ink .sc-card :is(.ink-details,.ink-process) .ink-flow { transform-origin: left; animation: ink-flow 4s ease-in-out infinite; }
+  .vr-ink .sc-card .ink-dot { animation: ink-dot 4.05s ease-in-out infinite; }
+  .vr-ink .sc-card[data-card-id=opengym] .ink-vignette { animation: ink-heave 3.1s ease-in-out infinite; }
+  .vr-ink .sc-card:not([data-card-visible]) .sc-stage *,
+  .vr-ink[data-page-hidden] .sc-stage *, html[data-drawing] .vr-ink .sc-stage * { animation-play-state: paused !important; }
 }
+@keyframes ink-cross { to { stroke-dashoffset: -126; } }
+@keyframes ink-beat { 0%,100% { opacity: .18; transform: scale(.79); } 50% { opacity: .87; transform: scale(1.12); } }
+@keyframes ink-petal { 0% { opacity: 0; } 20% { opacity: .9; } 100% { opacity: 0; transform: translate(129px,160px) rotate(220deg); } }
+@keyframes ink-tassel { from { transform: rotate(-12deg); } to { transform: rotate(15deg); } }
+@keyframes ink-burst { 25%, 72% { opacity: 0; } 42% { opacity: .82; transform: translateY(-23px); } }
+@keyframes ink-heave { 40%,55% { transform: translateY(-1.9%); } }
+@keyframes ink-abacus { 0%, 92% { opacity: 0; } 15% { opacity: 1; } 33%,65% { opacity: 1; transform: translateY(-31px); } }
+@keyframes ink-flow { 0%,100% { opacity: 0; transform: scaleX(.1); } 54%,73% { opacity: .85; transform: scaleX(1); } 91% { opacity: 0; transform: scaleX(1); } }
+@keyframes ink-dot { 0%, 34%, 100% { opacity: .65; } 8%, 24% { opacity: 1; } }
 @media (max-width:820px) {
   .vr-ink .vr-intro::after { display: none; }
   .vr-ink .vr-intro { position: relative; isolation: isolate; }

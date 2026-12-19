@@ -1,0 +1,55 @@
+.vr-home[data-edition] .sc-card .ed-scene {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+  font-family: var(--sans);
+  mask-image: none;
+  filter: none;
+}
+.vr-home[data-edition] .vr-gallery .ed-scene { transition: transform .55s var(--vr-ease-out); }
+.es-waiting {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  border: 2px solid var(--rule);
+  border-top-color: var(--blue);
+  border-radius: 50%;
+  width: 22px;
+  height: 22px;
+  opacity: 0;
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .vr-home[data-edition] .vr-gallery .sc-card:hover .ed-scene { transform: translateY(-3px) scale(1.045); }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .sc-card[data-card-visible] .es-waiting { animation: es-turn 1.2s .25s linear infinite, es-fade .2s .25s both; }
+  .ed-scene [class*="es-"] { transform-box: fill-box; transform-origin: center; }
+  .ed-scene .es-spin { animation: es-turn 12s linear infinite; }
+  .ed-scene .es-reverse { animation: es-turn 8s linear infinite reverse; }
+  .ed-scene .es-float { animation: es-float 4.2s ease-in-out infinite; }
+  .ed-scene .es-pulse { animation: es-pulse 2.4s ease-in-out infinite; }
+  .ed-scene .es-blink { animation: es-blink 2.8s ease-in-out infinite; }
+  .ed-scene .es-dash { animation: es-flow 4s linear infinite; }
+  .ed-scene .es-lift { animation: es-lift 3.5s cubic-bezier(.48,0,.28,1) infinite; }
+  .ed-scene .es-scan { animation: es-scan 3.8s ease-in-out infinite; }
+  .ed-scene .es-write { transform-origin: left; animation: es-write 4.8s ease-in-out infinite; }
+  .ed-scene .es-sway { animation: es-sway 4s ease-in-out infinite; }
+  .ed-scene .es-pop { animation: es-pop 3.8s cubic-bezier(.3,.65,.24,1.36) infinite; }
+  .vr-home[data-page-hidden] .ed-scene *, [data-voyra-card]:not([data-card-visible]) .ed-scene *,
+  html[data-drawing] .ed-scene * { animation-play-state: paused !important; }
+}
+@keyframes es-turn { to { transform: rotate(360deg); } }
+@keyframes es-fade { to { opacity: .75; } }
+@keyframes es-float { 50% { transform: translateY(-7px); } }
+@keyframes es-sway { 0%,100% { transform: rotate(-5deg); } 50% { transform: rotate(7deg); } }
+@keyframes es-flow { to { stroke-dashoffset: -120; } }
+@keyframes es-blink { 0%,69%,100% { opacity: 1; } 81%,94% { opacity: .16; } }
+@keyframes es-pulse { 50% { opacity: .54; transform: scale(.9); } }
+@keyframes es-lift { 32%,56% { transform: translateY(-15px); } 86% { transform: translateY(1px); } }
+@keyframes es-scan { 0%,100% { transform: translateY(-13px); opacity: .3; } 50% { transform: translateY(23px); } }
+@keyframes es-write { 0%,12% { transform: scaleX(.12); opacity: .2; } 55%,92% { transform: scaleX(1); opacity: 1; } }
+@keyframes es-pop { 0%,70%,100% { transform: scale(1); } 80% { transform: scale(.73); } 92% { transform: scale(1.09); } }

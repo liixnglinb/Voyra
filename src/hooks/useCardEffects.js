@@ -147,25 +147,50 @@ export default function useCardEffects(rootRef, dependency) {
        离开视口的暂停（IntersectionObserver，见 CSS 里的 animation-play-state）。
        data-card-entered 只在首次相交时写入且不再移除 —— 插画入场只播一次，
        卡片在视口边缘来回进出时不会反复重播。 */
+    // Native lazy loading can fetch several screens ahead on mobile. Share
+    // the visibility observer so scrolling is the only trigger for far covers.
+    const enter = card => {
+      if (card.hasAttribute('data-card-entered')) return;
+      card.setAttribute('data-card-entered', '');
+      const cover = card.querySelector('img[data-cover]');
+      if (cover) {
+        const { compact, cover: full } = cover.dataset;
+        if (compact) {
+          cover.sizes = '(max-width: 640px) 100px, 248px';
+          cover.srcset = compact + ' 320w, ' + full + ' 512w';
+        }
+        cover.src = full;
+      }
+    };
     const observer =
       'IntersectionObserver' in window
         ? new IntersectionObserver(
             (entries) => {
               entries.forEach(({ target, isIntersecting }) => {
+                if (target.classList.contains('ed-decor')) {
+                  target.toggleAttribute('data-in-view', isIntersecting);
+                  return;
+                }
                 target.toggleAttribute('data-card-visible', isIntersecting);
-                if (isIntersecting) target.setAttribute('data-card-entered', '');
+                if (isIntersecting) enter(target);
               });
             },
             { root: null, rootMargin: '80px' },
           )
         : null;
 
+    root.querySelectorAll('.ed-decor').forEach(el => {
+      if (observer) observer.observe(el);
+      else el.setAttribute('data-in-view', '');
+    });
     cards.forEach((card) => {
-      card.setAttribute('data-card-visible', '');
       if (observer) observer.observe(card);
       /* 没有 IntersectionObserver 就没有入场触发点，直接标成已入场，
          否则插画会停在「入场前不可见」的状态里。 */
-      else card.setAttribute('data-card-entered', '');
+      else {
+        card.setAttribute('data-card-visible', '');
+        enter(card);
+      }
     });
 
     const onVisibility = () => root.toggleAttribute('data-page-hidden', document.hidden);

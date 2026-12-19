@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { chromium } from 'playwright-core';
 import { preview } from 'vite';
 import { CARD_BY_ID, SHOWCASE_GROUPS } from '../src/data/showcase-cards.js';
+import { homeStyles } from '../src/lib/home-themes.js';
 
 const output = 'output/playwright/cards';
 const server = await preview({ preview: { host: '127.0.0.1', port: 0 } });
@@ -87,13 +88,14 @@ async function verify(width, reduced) {
   }
 
   // Both gallery and demo presentations must retain the same navigation.
-  for (const style of ['coast', 'ink']) {
+  const styles = Object.keys(homeStyles);
+  for (const style of styles.filter(id => id !== 'classic')) {
     await page.goto(base + '?style=' + style);
     await page.locator('html[data-voyra-style=' + style + '] .home-treasure').waitFor();
     await verifyViews(page, links, width, reduced, style);
   }
   assert.deepEqual(errors, []);
-  console.log(width + 'px passed all three styles, both card views and motion');
+  console.log(width + 'px passed ' + styles.length + ' styles, both card views and motion');
   await page.close();
 }
 
@@ -108,14 +110,35 @@ async function verifyViews(page, links, width, reduced, style) {
       assert.deepEqual(await entries.evaluateAll(nodes =>
         nodes.map(n => [n.dataset.cardId, n.getAttribute('href'), n.target])),
         ids.map(id => [id, ...links[id]]), style + ' ' + view + ' ' + tab);
-      if (view === '插画卡片') {
+      assert.deepEqual(await entries.evaluateAll(nodes => nodes.filter(card => {
+        const body = card.querySelector('.sc-body');
+        const box = body.getBoundingClientRect();
+        return box.width === 0 || box.height === 0 || card.scrollWidth > card.clientWidth + 1 ||
+          [...card.querySelectorAll('.sc-title, .sc-desc, .sc-cta')].some(el =>
+            el.clientWidth > 0 && el.scrollWidth > el.clientWidth + 1);
+      }).map(card => card.dataset.cardId)), [], style + ' ' + width + 'px ' + view + ' ' + tab + ' overflow');
+      if (view === '插画卡片' && (style === 'coast' || style === 'ink')) {
         assert.equal(await entries.locator('.sc-stage > img').count(), ids.length);
         continue;
       }
       for (const [index, id] of ids.entries()) {
         const card = entries.nth(index);
         await card.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
-        await page.waitForSelector('.vr-demo [data-card-id="' + id + '"][data-card-visible]');
+        await page.waitForSelector('[data-card-id="' + id + '"][data-card-visible]');
+        if (view === '插画卡片') {
+          const art = card.locator('.sc-stage > svg.ed-scene');
+          await art.waitFor();
+          const check = await art.evaluate(svg => ({
+            width: svg.clientWidth, height: svg.clientHeight,
+            paths: svg.querySelectorAll('path').length,
+            animations: svg.getAnimations({ subtree: true }).map(a => a.playState),
+          }));
+          assert.ok(check.width >= 96 && check.height >= 96 && check.paths, style + ' gallery ' + id + ' ' + JSON.stringify(check));
+          if (reduced) assert.deepEqual(check.animations, []);
+          else assert.ok(check.animations.includes('running'), style + ' animation ' + id);
+          continue;
+        }
+        await card.locator('.vc-scene').waitFor();
         const state = await card.evaluate(el => {
           const stage = el.querySelector('.sc-stage');
           const scene = stage.querySelector('.vc-scene');

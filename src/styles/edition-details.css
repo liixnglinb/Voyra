@@ -1,0 +1,70 @@
+/* Local joints on top of the artwork. Keep these at the root of the
+   composition so changing the mobile crop cannot move their anchors. */
+.ed-parts { position:absolute; inset:0; }
+.ed-part { position:absolute; background:var(--edition-print) var(--swatch-origin) / var(--swatch-size) no-repeat; }
+.edition-hero[data-painted=false] .ed-parts { visibility:hidden; }
+.ep-fringe {
+  transform-origin:52% 88%;
+  clip-path:polygon(0 0,100% 0,100% 97%,74% 89%,62% 63%,41% 62%,29% 87%,0 97%);
+  mask-image:linear-gradient(#000 44%,transparent 92%);
+  animation:ep-gust 5.8s -1.3s ease-in-out infinite;
+}
+.ep-locks { position:absolute; width:7.8125%; left:59.15%; top:17.04%; overflow:visible; }
+.ep-locks path { transform-box:fill-box; transform-origin:right; animation:ep-curl 3.1s ease-in-out infinite; }
+.ep-locks path:nth-child(2) { animation-delay:-.4s; }
+.ep-locks path:nth-child(3) { animation-delay:-1.5s; transform-origin:left; }
+.ep-locks path:nth-child(4) { animation-delay:-1.2s; transform-origin:bottom right; }
+.ep-cuff-left,.ep-cuff-right,.ep-tail-left,.ep-tail-right,.ep-ribbon {
+  transform-origin:50% 5%;
+  mask-image:linear-gradient(transparent,#000 62%);
+  animation:ep-billow 5.8s -.9s ease-in-out infinite;
+}
+.ep-cuff-left { clip-path:polygon(0 0,100% 0,78% 100%,0 77%); transform-origin:90% 15%; }
+.ep-cuff-right { clip-path:polygon(0 0,100% 0,100% 83%,10% 100%); transform-origin:10% 11%; animation-delay:-.55s; }
+.ep-tail-left { clip-path:polygon(0 0,100% 0,53% 80%,46% 99%,10% 99%,3% 60%); animation-delay:-.4s; }
+.ep-tail-right { clip-path:polygon(0 0,100% 0,100% 62%,82% 86%,60% 100%,0 100%); animation-delay:-.2s; }
+.ep-ribbon { mask-image:radial-gradient(ellipse,#000 30%,transparent 70%); }
+.ep-cumulus,.ep-far-ridge,.ep-near-ridge,.ep-canopy {
+  mask-image:radial-gradient(ellipse closest-side,#000 35%,transparent);
+  animation:ep-breeze 13s ease-in-out infinite alternate;
+}
+.ep-far-ridge { animation-duration:23s; animation-direction:alternate-reverse; }
+.ep-canopy { animation:ep-billow 7s ease-in-out infinite; transform-origin:90% 12%; }
+.ep-stud { border-radius:50%; animation:ep-pop 5s ease infinite; }
+.ep-stud + .ep-stud { animation-delay:-2.5s; }
+.ep-sprocket { border-radius:50%; animation:ed-turn 14s linear infinite; }
+.ed-part:is(.ep-lamp,.ep-tube,.ep-pulse,.ep-spark,.ep-lightfield,.ep-readout) {
+  background:radial-gradient(ellipse closest-side,#fffde0,#ffb91390 43%,transparent);
+  animation:ed-pulse 2.6s ease-in-out infinite alternate;
+}
+.ep-lamp + .ep-lamp,.ep-spark:nth-child(2) { animation-delay:-1.75s; }
+.ed-part.ep-spark {
+  background:radial-gradient(#fff,transparent 65%),linear-gradient(45deg,#90e8ff,#ffeaff);
+  clip-path:polygon(50% 0,54% 43%,100% 50%,54% 55%,50% 100%,46% 55%,0 50%,46% 43%);
+  animation:ep-twinkle 4s ease-in-out infinite;
+}
+.ep-spark:nth-child(3) { animation-delay:-2.8s; }
+.ed-part:is(.ep-pulse,.ep-tube) { background:radial-gradient(ellipse closest-side,#ff389577,transparent); animation:ep-sign 5.6s ease infinite; }
+.ed-part.ep-lightfield { border:1px solid #baeeff; border-radius:50%; background:none; animation:ep-field 3.6s ease-out infinite; }
+.ed-part.ep-readout { background:transparent; }
+.ep-readout::after { content:''; position:absolute; width:100%; height:2%; background:radial-gradient(#f3ffff,#89edff60 40%,transparent 73%); animation:ep-read 6.3s ease-in-out infinite; }
+@keyframes ep-gust {
+  0%,54%,100% { transform:rotate(.5deg); }
+  16%,35% { transform:rotate(-3deg) skewX(2deg); }
+  23%,81% { transform:rotate(1.5deg); }
+  75% { transform:rotate(-1.5deg); }
+}
+@keyframes ep-curl { 0%,60%,100% { transform:rotate(-3deg); } 26%,76% { transform:rotate(13deg); } }
+@keyframes ep-billow {
+  0%,55%,100% { transform:rotate(.1deg); }
+  17%,35% { transform:rotate(2.6deg) skewX(.7deg); }
+  26%,82% { transform:rotate(-.8deg); }
+  71% { transform:rotate(1.4deg); }
+}
+@keyframes ep-breeze { from { transform:translateX(-2%); } to { transform:translate(4%,-2.4%); } }
+@keyframes ep-pop { 0%,45%,100% { transform:scale(1); } 58%,78% { transform:scale(1.15) translateY(-5%); } }
+@keyframes ep-twinkle { 0%,70%,100% { opacity:0; transform:rotate(0) scale(.15); } 32% { opacity:.94; transform:rotate(90deg) scale(.94); } }
+@keyframes ep-sign { 0%,27%,36%,72%,100% { opacity:.1; } 30%,40%,86% { opacity:.82; } }
+@keyframes ep-field { from { opacity:.85; transform:scale(.7); } to { opacity:0; transform:scale(1.55); } }
+@keyframes ep-read { 0%,95%,100% { opacity:0; transform:translateY(0); } 12% { opacity:.7; } 73%,92% { opacity:0; transform:translateY(4750%); } }
+@media (prefers-reduced-motion:reduce) { .ed-parts { display:none; } }

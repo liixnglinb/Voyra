@@ -1,0 +1,152 @@
+/* Gallery compositions. Keep a separate, consistent reading order in
+   demo mode, where a wider scene tells the story of each product. */
+.vr-home[data-edition] .sc-copy { min-width:0; }
+.vr-home[data-edition] .sc-title-row { max-width:100%; }
+.vr-home[data-edition] .sc-title { overflow-wrap:anywhere; }
+.vr-home[data-edition] .vr-gallery .sc-body { column-gap:10px; }
+.vr-home[data-edition] .vr-gallery .sc-stage { aspect-ratio:1.12; }
+.vr-home[data-edition] :is(.vr-experience-card,.vr-contact-row) { position:relative; }
+.vr-home[data-edition] .vr-experience-card > svg { color:var(--blue); }
+.vr-home[data-edition] .vr-intro { font-family:var(--face); }
+.vr-home[data-edition] .vr-caption { display:flex; gap:12px; align-items:center; }
+.vr-home[data-edition] .vr-caption::after { content:''; display:block; height:1px; width:3.5em; background:currentColor; opacity:.48; }
+
+/* Toys snap in from the left. The main action is the yellow tile. */
+.vr-home.vr-bricks .vr-gallery .sc-body {
+  grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);
+  padding-inline:4% 5%;
+}
+.vr-home.vr-bricks .vr-gallery .sc-stage { order:-1; }
+.vr-home.vr-bricks .vr-gallery .sc-copy { padding-left:4%; }
+.vr-home.vr-bricks .vr-gallery .sc-card { overflow:visible; }
+.vr-bricks .vr-experience-card svg { background:#ffdd84; padding:5px; width:36px; height:36px; box-shadow:1px 3px #d8af51; border-radius:4px; }
+
+/* Phosphor terminal. Thin divider under the channel number. */
+.vr-home.vr-neon .sc-eyebrow { font-family:var(--mono); width:100%; }
+.vr-neon .sc-eyebrow::after {
+  content:''; flex:1; height:1px; margin-left:5px;
+  background:linear-gradient(90deg,#42cad788,transparent);
+}
+.vr-home.vr-neon .vr-gallery .sc-title { font-weight:720; letter-spacing:-.03em; }
+.vr-home.vr-neon .vr-gallery .sc-cta { background:none; border-width:0 0 0 2px; border-radius:0; line-height:1; padding:0 10px; min-height:20px; }
+.vr-neon .vr-gallery .sc-card:nth-child(even), .vr-neon .vr-experience-card:nth-child(even) { --depth:inset 2px 0 #ff78bf; }
+.vr-neon .vr-caption { color:#ff95c8; font-family:var(--mono); }
+
+/* The clay collection has its own centered display plinth. */
+.vr-home.vr-clay .vr-gallery .sc-body {
+  grid-template-columns:minmax(0,1fr); justify-items:center; align-content:center;
+  padding:20px clamp(16px,3vw,32px) 28px; gap:14px;
+}
+.vr-home.vr-clay .vr-gallery .sc-stage { order:-1; max-width:218px; }
+.vr-home.vr-clay .vr-gallery .sc-copy { text-align:center; align-items:center; }
+.vr-home.vr-clay .vr-gallery .sc-eyebrow { font-weight:580; }
+.vr-home.vr-clay .vr-gallery .sc-title-row { margin-top:7px; }
+.vr-home.vr-clay .vr-gallery .sc-desc { max-width:25em; }
+.vr-home.vr-clay .vr-gallery .sc-foot { margin-top:16px; }
+.vr-clay .vr-contact-icon { box-shadow:inset 1px 2px 5px #68431533,1px 1px 4px white; }
+@media (min-width:1040px) {
+  .vr-clay #panel-products .vr-gallery { grid-template-columns:repeat(6,minmax(0,1fr)); }
+  .vr-clay #panel-products .vr-gallery .sc-card { grid-column:span 2; }
+  .vr-clay #panel-products .vr-gallery .sc-card:nth-last-child(-n+2) { grid-column:span 3; }
+  .vr-home.vr-clay #panel-products .vr-gallery .sc-title { font-size:clamp(24px,2.38cqw,30px); }
+}
+
+/* The central object in the constellation takes a full horizontal orbit. */
+.vr-home.vr-prism .vr-gallery .sc-title { font-family:Georgia,'Songti SC',SimSun,serif; letter-spacing:-.025em; }
+.vr-home.vr-prism .vr-gallery .sc-stage { aspect-ratio:1; }
+.vr-prism .sc-card:nth-child(even) {
+  --finish:radial-gradient(ellipse 50% 95% at 90% 25%,#23416a,transparent) padding-box,
+    linear-gradient(118deg,#141932,#111e39) padding-box,var(--spectrum) border-box;
+}
+@media (min-width:821px) {
+  .vr-prism #panel-products .vr-gallery .sc-card:nth-child(3) { grid-column:1/-1; }
+  .vr-prism #panel-products .vr-gallery .sc-card:last-child { grid-column:auto; }
+  .vr-home.vr-prism #panel-products .vr-gallery .sc-card:nth-child(3) .sc-body {
+    grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); padding-block:10px;
+  }
+  .vr-home.vr-prism .vr-gallery .sc-card:nth-child(3) .sc-stage { order:-1; max-width:292px; }
+  .vr-home.vr-prism #panel-products .vr-gallery .sc-card:last-child .sc-body { grid-template-columns:minmax(0,1.24fr) minmax(0,1fr); }
+}
+
+/* Cobalt and orange screen prints with registration marks. */
+.vr-home.vr-studio .vr-gallery .sc-body { padding-inline:5%; }
+.vr-home.vr-studio .vr-gallery .sc-card:nth-child(even) .sc-stage { order:-1; }
+.vr-home.vr-studio .vr-gallery .sc-card:nth-child(even) .sc-body { grid-template-columns:minmax(0,1fr) minmax(0,1.24fr); }
+.vr-home.vr-studio .vr-gallery .sc-card:nth-child(even) { --depth:3px 3px #ff5703; }
+.vr-home.vr-studio .sc-card:nth-child(even) .sc-number { background:#ff5a05; color:#151215; }
+.vr-studio .vr-experience-card:nth-child(even) { --depth:3px 3px #ff5703; }
+.vr-home.vr-studio .sc-foot { transform:skew(-5deg); }
+.vr-home.vr-studio .sc-stage { background:radial-gradient(#103ab91e .9px,transparent 1px) center / 9px 9px; }
+
+/* Airmail edge and a perforation divide paper from the sky illustration. */
+.vr-home.vr-sky .vr-gallery .sc-body { padding-inline:5% 2%; }
+.vr-sky .sc-body::before {
+  content:''; position:absolute; inset:0 0 auto; height:4px;
+  background:repeating-linear-gradient(-55deg,#3278bd 0 11px,#fff 11px 22px,#ef8e68 22px 33px,#fff 33px 44px);
+}
+.vr-home.vr-sky .sc-stage::after { content:none; }
+.vr-home.vr-sky .vr-gallery .sc-stage {
+  border-left:1px dashed #87a9c4; padding-left:8px; aspect-ratio:1.04;
+}
+.vr-sky .vr-gallery .sc-card:nth-child(even) { --finish:linear-gradient(116deg,#fff 43%,#fdf6df 76%,#ffdfa6); }
+.vr-sky .vr-gallery .sc-stage::before { opacity:.65; }
+.vr-home.vr-sky .sc-title { font-weight:750; }
+.vr-home.vr-sky .sc-number { font-family:'Voyra Ink',cursive; font-weight:400; font-size:1.4em; }
+
+/* One floating glass display, with a small live indicator. */
+.vr-home.vr-holo .sc-stage::after { content:none; }
+.vr-home.vr-holo .sc-stage::before { opacity:.55; }
+.vr-home.vr-holo .vr-gallery .sc-card::after {
+  content:''; position:absolute; top:16px; right:22px; width:6px; height:6px;
+  border-radius:50%; background:#8bf3ff; box-shadow:0 0 8px #85ebe2, -11px 0 #91b4c572,-22px 0 #91b4c53d;
+}
+.vr-home.vr-holo .vr-gallery .sc-body { grid-template-columns:minmax(0,1.07fr) minmax(0,1fr); }
+.vr-home.vr-holo .vr-gallery .sc-stage { aspect-ratio:1; }
+.vr-home.vr-holo .vr-gallery .sc-title { font-weight:670; }
+.vr-home.vr-holo .vr-gallery .sc-cta { padding:4px 14px; }
+
+/* A pair of facing scrolls. The round window is already part of the painting. */
+.vr-home.vr-jade .sc-stage::before { content:none; }
+.vr-home.vr-jade .vr-gallery .sc-body { padding-inline:5% 3%; }
+.vr-home.vr-jade .vr-gallery .sc-card:nth-child(even) .sc-body {
+  grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); padding-inline:3% 5%;
+}
+.vr-home.vr-jade .vr-gallery .sc-card:nth-child(even) { --curve:26px 2px; --finish:linear-gradient(65deg,#dce8db,#f5f5ea 48%,#fffef6); }
+.vr-home.vr-jade .vr-gallery .sc-card:nth-child(even) .sc-stage { order:-1; }
+.vr-home.vr-jade .vr-gallery .sc-stage { aspect-ratio:1; }
+.vr-home.vr-jade .sc-eyebrow { letter-spacing:.18em; }
+.vr-home.vr-jade .sc-cta { border-bottom:1px solid #a6905a82; }
+.vr-home.vr-jade .vr-caption { color:#a23b30; }
+
+/* Numbered instrument plates with calibrated, slowly rotating bezels. */
+.vr-home.vr-brass .vr-gallery .sc-body { padding-inline:6% 4%; grid-template-columns:minmax(0,1.16fr) minmax(0,1fr); }
+.vr-home.vr-brass .vr-gallery .sc-stage { aspect-ratio:1; }
+.vr-home.vr-brass .sc-number { font-family:Georgia,serif; font-size:1.12em; }
+.vr-home.vr-brass .sc-eyebrow { border-bottom:3px double #a9703b66; padding-bottom:5px; }
+.vr-home.vr-brass .sc-stage::before { height:102%; }
+.vr-home.vr-brass .sc-stage::after { height:89%; }
+
+@media (max-width:640px) {
+  .vr-home.vr-clay .vr-gallery .sc-stage { max-width:180px; }
+  .vr-home.vr-clay .vr-gallery .sc-copy { max-width:27em; }
+  .vr-home.vr-clay .vr-gallery .sc-body { padding:10px 7% 20px; gap:5px; }
+  .vr-home.vr-studio .vr-gallery .sc-title { font-size:clamp(19px,5vw,24px); }
+  .vr-home.vr-studio .vr-gallery .sc-body { padding-block:25px; }
+  .vr-home:is(.vr-sky,.vr-prism) .vr-gallery .sc-body {
+    grid-template-columns:minmax(0,1fr); padding:10px 0 22px; gap:8px;
+  }
+  .vr-home:is(.vr-sky,.vr-prism) .vr-gallery .sc-copy { padding-inline:7%; }
+  .vr-home:is(.vr-sky,.vr-prism) .vr-gallery .sc-desc { max-width:100%; }
+  .vr-home:is(.vr-sky,.vr-prism) .vr-gallery .sc-stage { order:-1; width:66%; max-width:242px; aspect-ratio:1.35; border:none; }
+  .vr-home.vr-sky .vr-gallery .sc-card { --finish:linear-gradient(#bde3ff,#fff 60%); }
+  .vr-home.vr-sky .vr-gallery .sc-card:nth-child(even) { --finish:linear-gradient(#ffe5ae,#fff 60%); }
+  .vr-home.vr-sky .vr-gallery .sc-copy { border-top:1px dashed #87a9c4; padding-top:12px; }
+  .vr-home.vr-jade .vr-gallery .sc-body, .vr-home.vr-bricks .vr-gallery .sc-body { padding-block:24px; }
+  .vr-home.vr-brass .vr-gallery .sc-body { padding-block:26px; }
+  .vr-home.vr-holo .vr-gallery .sc-body { padding-block:28px 23px; }
+  .vr-home[data-edition] .vr-gallery .sc-desc { text-wrap:pretty; }
+}
+
+@media (max-width:374px) {
+  .vr-home[data-edition] .vr-gallery .sc-stage { min-width:100px; min-height:100px; }
+}

@@ -6,10 +6,10 @@ import AuthGate from './components/AuthGate'
 import { CardRoute } from './components/CardLoading'
 import RouteLoader from './components/RouteLoader'
 import Dashboard from './pages/Home'
-import ArticleDetail from './pages/ArticleDetail'
 import { installIntentPrefetch, loadPromptLibrary } from './lib/route-prefetch'
 
 const PromptLibrary = lazy(loadPromptLibrary)
+const ArticleDetail = lazy(() => import('./pages/ArticleDetail'))
 const LearningHub = lazy(() => import('./pages/LearningHub'))
 const MindMap = lazy(() => import('./pages/MindMap'))
 const BabyCare = lazy(() => import('./pages/BabyCare'))

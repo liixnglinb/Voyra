@@ -7,6 +7,7 @@ import CoastHero, { VoyraMark } from '../components/CoastHero';
 import { ProductCard, SHOWCASE_GROUPS, CARD_BY_ID } from '../components/ShowcaseCards';
 import useCardEffects from '../hooks/useCardEffects';
 import coast from '../styles/coast.css?inline';
+import tabs from '../styles/home-tabs.css?inline';
 
 const TABS = [
   ['products', '产品', Box], ['skills', 'Skills', Sparkles], ['apps', '应用', AppWindow],
@@ -103,7 +104,18 @@ function usePreference(key, fallback) {
   return [value, save];
 }
 
-function HomeTabs({ activeTab, onChange, gallery, onView }) {
+// Keep the shared page stylesheet mounted between draws. Only the active
+// theme's markup and illustration assets have to change.
+export const dashboardCSS = coast + tabs;
+
+function HomeTabs({ themeId, activeTab, onChange, gallery, onView }) {
+  const marks = {
+    ink: ['壹', '贰', '叁', '肆', '伍'],
+    neon: ['P_01', 'S_02', 'A_03', 'M_04', 'C_05'],
+    studio: ['01', '02', '03', '04', '05'],
+    jade: ['一', '二', '三', '四', '五'],
+    brass: ['I', 'II', 'III', 'IV', 'V'],
+  }[themeId];
   const onKey = (event, index) => {
     const keys = ['ArrowRight', 'ArrowLeft', 'Home', 'End'];
     if (!keys.includes(event.key)) return;
@@ -122,7 +134,9 @@ function HomeTabs({ activeTab, onChange, gallery, onView }) {
             tabIndex={activeTab === id ? 0 : -1} aria-controls={'panel-' + id}
             aria-selected={activeTab === id} className={'vr-tab' + (activeTab === id ? ' is-active' : '')}
             onKeyDown={(event) => onKey(event, index)} onClick={() => onChange(id)}>
-            <Icon aria-hidden="true" size={20} strokeWidth={1.85} />{label}
+            {marks ? <span className="vr-mark-no" aria-hidden="true">{marks[index]}</span> :
+              <Icon aria-hidden="true" size={20} strokeWidth={1.85} />}
+            <span>{label}</span>
           </button>
         ))}
       </div>
@@ -204,7 +218,7 @@ function ContactPanel() {
   </section>;
 }
 
-export default function CoastDashboard({ stylePicker, restoreScroll, Hero = CoastHero, artwork, themeId = 'coast' }) {
+export default function CoastDashboard({ stylePicker, restoreScroll, Hero = CoastHero, Scene, marginArt, prints, themeId = 'coast' }) {
   const rootRef = useRef(null);
   const workRef = useRef(null);
   const [activeTab, setActiveTab] = useState(getTabFromHash);
@@ -243,14 +257,15 @@ export default function CoastDashboard({ stylePicker, restoreScroll, Hero = Coas
   };
 
   return <div className={themeId === 'coast' ? 'vr-home' : 'vr-home vr-' + themeId}
+    data-edition={marginArt ? themeId : undefined} style={prints}
     data-scene={themeId === 'coast' ? (night ? 'night' : 'day') : undefined} ref={rootRef}>
-    <style>{coast}</style>
     <main>
-      <Hero stylePicker={stylePicker} night={night} onTheme={() => saveTheme(night ? 'day' : 'night')}
+      <Hero themeId={themeId} stylePicker={stylePicker} night={night} onTheme={() => saveTheme(night ? 'day' : 'night')}
         onExplore={() => showTab('products', true)} github={CONTACTS.find(item => item.id === 'github').href}
         onHome={(event) => { event.preventDefault(); showTab('products'); backToTop(); }} />
       <section className="vr-tab-zone" data-active-work={activeTab} aria-label="内容分类" ref={workRef}>
-        <HomeTabs activeTab={activeTab} gallery={gallery} onChange={showTab}
+        {marginArt}
+        <HomeTabs themeId={themeId} activeTab={activeTab} gallery={gallery} onChange={showTab}
           onView={(mode) => {
             saveView(mode);
             if (workRef.current.getBoundingClientRect().top < -1) scrollToWork();
@@ -262,7 +277,11 @@ export default function CoastDashboard({ stylePicker, restoreScroll, Hero = Coas
               {id === activeTab && (id === 'me' ? <AboutPanel onContact={() => showTab('contact', true)} />
                 : id === 'contact' ? <ContactPanel /> :
                   <div key={view} className={'vr-product-list ' + (gallery ? 'vr-gallery' : 'vr-demo')}>
-                    {SHOWCASE_GROUPS[id].map((key) => <ProductCard coast key={key} card={CARD_BY_ID[key]} gallery={gallery} artwork={gallery && artwork?.(key)} />)}
+                    {SHOWCASE_GROUPS[id].map(key => {
+                      const card = CARD_BY_ID[key];
+                      return <ProductCard coast key={key} card={card} gallery={gallery}
+                        artwork={Scene ? <Scene themeId={themeId} card={card} demo={!gallery} /> : undefined} />;
+                    })}
                   </div>)}
             </div>
           ))}

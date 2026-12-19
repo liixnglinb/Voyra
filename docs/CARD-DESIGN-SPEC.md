@@ -1,8 +1,8 @@
 ---
-name: Voyra 展示卡设计规范 v6
+name: Voyra 展示卡设计规范 v7
 description: 首页「产品 / Skills / 应用」三区展示卡的完整设计与实现提示词。任何 AI 或人改动这套卡之前必须先读这份文件。
-version: 6.0
-date: 2026-12-13
+version: 7.0
+date: 2026-12-19
 sources:
   - component-taste.md（Gustavosilveira23/claude-design-skills）
   - vercel.com DESIGN.md（educlopez/design-bites）
@@ -11,23 +11,27 @@ sources:
   - reference site: oiloil.org（上一轮的比对基准）
 ---
 
-# Voyra 展示卡设计规范 v6 · 经典、海岸和水墨
+# Voyra 展示卡设计规范 v7 · 十二套首页主题
 
-首页保留英文标题、人物和五个分区。经典版沿用黑白人物和动态卡片，海岸版提供日景与夜景，水墨版使用宣纸、题字、人物和山水。三个版本的产品、Skills 和应用共用一份数据，海岸和水墨各自保留插画或动态演示的选择。
+首页保留英文标题、人物和五个分区。经典版沿用黑白人物和动态卡片，海岸版提供日景与夜景，水墨版使用宣纸、题字、人物和山水。积木、霓虹、软陶、流银星河、蓝橙潮玩、夏日天台、全息、竹影、蒸汽机械使用各自的主题插画和细节动画。十二个版本的产品、Skills 和应用共用一份数据，每个版本都提供插画与动态演示两种视图。
 
 - 首页正中只保留一个圆形随机按钮。新的独立访问从全部风格中等概率抽取，点击圆钮时从当前以外的风格中等概率抽取，保留当前分区。刷新和从工具页返回保留同一标签页内的手动选择。可用 `?style=classic`、`?style=coast`、`?style=ink` 预览指定风格，首页启动时会移除该参数。
 - `src/components/HomeTreasure.jsx` 定义各风格的圆钮。`src/pages/Home.jsx` 处理连点、焦点和整页切换。经典从圆钮向外展开，海岸从下向上漫过，水墨以墨迹晕开。系统开启“减少动态效果”时立即切换。
 - 水墨版 `src/pages/InkDashboard.jsx` 复用海岸的五个分区。首屏题字、人物、印章、云山通过 CSS 分层显示，原画由用户提供，网页资源为 `public/hero/voyra-ink.webp`（2720 × 1530）。`ink-vignettes.webp` 是生成的九宫格插画，前八幅按卡片 ID 匹配，最后一幅供个人介绍与联系方式使用。
-- 新增风格时，在 `src/lib/home-style.js` 注册 ID、名称与预加载资源，并在 `Home.jsx` 中关联页面组件。补齐对应圆钮、进入动画、卡片加载配色，以及三种测试脚本中的抽取与跳转检查。
+- 新增风格时，在 `src/lib/home-themes.js` 注册 ID 和名称。`src/lib/home-style.js` 根据屏幕宽度和所选主题预加载首屏资源。原有三个主题以外的主题走 `EditionDashboard.jsx`。补齐对应圆钮、进入动画、卡片加载配色，以及三种测试脚本中的抽取与跳转检查。
 - `src/components/CardLoading.jsx` 和 `src/styles/card-loading.css` 共用卡片的配色、名称和图标。站内工具等待页面就绪，独立页面在原标签页显示动效，外链在独立的新标签页显示动效。保留真实链接、原有打开方式与组合键操作。
 - `src/lib/home-style.js` 只给当前版本预加载首屏图，主题样式随对应首页挂载，避免相互影响。
 
-- `src/data/showcase-cards.js` 的 `SHOWCASE_GROUPS` 控制成员与顺序。目前展示 5 个产品、2 个 Skills 和 1 个应用。所有视图共用链接、编号与操作文字。海岸版两种视图都显示 `summary`，保留完整说明作为提示。插画卡用 `cover`，动态列表与经典版共用八幅动画。
+- `src/data/showcase-cards.js` 的 `SHOWCASE_GROUPS` 控制成员与顺序。目前展示 5 个产品、2 个 Skills 和 1 个应用。所有视图共用链接、编号与操作文字。海岸版两种视图都显示 `summary`，保留完整说明作为提示。插画卡用 `cover`，动态列表按需加载 `CoastScene.jsx` 的八幅航海场景。水墨的插画和演示则由 `InkScene` 绘制。
 - 第 05 张产品卡 openGym 在当前标签页打开 `/opengym/`。哑铃每举起一次，下方亮起一个训练组标记。海岸插画视图复用同一张哑铃矢量图。
 - 经典版使用 `ClassicCard.jsx`、`ClassicScene.jsx` 与 `classic-cards.css`。桌面图文交替，卡片容器窄于 600px 时插画在上。标题与说明不参与透视。每个产品按 ID 注册一幅矢量插画，新增卡片应同步补齐相应动效。
-- 三个版本共用 `ClassicScene.jsx` 和 `card-scenes.css`，由 `useCardEffects` 管理可见性与指针位置，离开视口或隐藏标签页时暂停插画。开启减少动态效果时，静态画面也要完整表达功能。
+- 十二套首页用 `useCardEffects` 管理可见性与指针位置，离开视口或隐藏标签页时暂停插画。开启减少动态效果时，静态画面也要完整表达功能。
 - `src/components/CoastHero.jsx` 用 `picture` 切换横竖构图。640px 以下含 640px 使用竖版，断点须和 `src/lib/home-style.js`、`src/styles/coast.css` 同步。日夜切换仅影响首页，海浪声由点击启动，页面隐藏即停止。
 - `src/styles/coast.css` 管理卡片、分区和响应式布局。大屏插画视图为两列，末尾单张可跨列，820px 及以下改为单列。动态列表使用整幅渐变、潮线和自适应日夜配色，文字在左、动画在右，640px 及以下动画在上。
+- 九套新主题的用户原画以桌面和移动两个尺寸存放在 `public/hero/editions/`。更换原画时须同步校准 `edition-hero.css` 的裁切区域及 `EditionDetails.jsx` 中基于 2048 × 1152 设计坐标的局部分层。人物、标题与风景保留原稿构图，导航、探索、作者信息、外链和项目均使用独立的 HTML。
+- `EditionOrnaments.jsx` 提供首屏与内容区两侧的装饰。分区导航、材料和布局分别由 `home-tabs.css`、`edition-cards.css` 与 `edition-gallery.css` 控制。切换新主题时保留共用样式，页面上只挂载当前主题。
+- `src/components/edition-scenes/` 中每个文件对应一种主题，文件名小写后须匹配主题 ID。每个模块根据卡片 ID 绘制八个场景，`demo` 开启宽幅的演示构图。卡片接近视口时再通过 `EditionScene` 加载所属模块。新增项目须补全所有主题的插画，并核对 320px 宽下的标题、导航和互动区域。
+- 构建后运行 `npm run cards:verify`、`node build-tools/verify-home-styles.mjs` 和 `npm run test:home-motion`，核对首屏请求、所有主题的切换、卡片目标和返回操作。
 - 图片、字体、许可和生成提示词见 [海岸主题素材记录](voyra-coast-art.md)。修改后需检查日景和夜景、两种视图、五个分区、键盘导航与手机返回位置，尤其注意 320px 宽时最后一张卡片的排版。
 
 ---

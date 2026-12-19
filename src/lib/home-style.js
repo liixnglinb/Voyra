@@ -1,12 +1,9 @@
 // Choose once per visit. SPA routing and all homepage renderers share this module,
 // so StrictMode, tab switches and route remounts cannot roll a second time.
-const key = 'voyra-home-style-v1';
+import { homeStyles, editionImage } from './home-themes';
+export { homeStyles };
 
-export const homeStyles = {
-  classic: '经典',
-  coast: '海岸',
-  ink: '水墨',
-};
+const key = 'voyra-home-style-v1';
 const ids = Object.keys(homeStyles);
 const isHome = !location.hash || location.hash === '#/' || location.hash.startsWith('#/?');
 
@@ -56,16 +53,22 @@ const classicLayers = [
   '/hero/voyra-person-collar-v2.webp',
 ];
 
-// Preload only the visible scene. A direct link to a tool needs neither hero.
-export function preloadStyle(style) {
+function heroImages(style) {
+  if (style === 'classic') return classicLayers;
+  const mobile = matchMedia('(max-width: 640px)').matches;
+  if (style === 'ink') return [mobile ? '/hero/voyra-ink-mobile.webp' : '/hero/voyra-ink.webp'];
+  if (style !== 'coast') return [editionImage(style, mobile)];
   let scene = 'day';
   try {
     if (localStorage.getItem('voyra-home-scene') === 'night') scene = 'night';
   } catch { /* Use the day scene. */ }
-  const mobile = matchMedia('(max-width: 640px)').matches;
-  const images = style === 'classic' ? classicLayers : style === 'ink' ? ['/hero/voyra-ink.webp'] : [
-    '/hero/coast-' + scene + (mobile ? '-mobile' : '') + '.webp',
-  ];
+  return ['/hero/coast-' + scene + (mobile ? '-mobile' : '') + '.webp'];
+}
+
+// Only hint the initial scene. Later draws decode the incoming art during the
+// dial animation without accumulating preload links or retaining old Images.
+function preloadStyle(style) {
+  const images = heroImages(style);
   for (const href of images) {
     if (document.head.querySelector('link[rel=preload][href="' + href + '"]')) continue;
     const link = document.createElement('link');
@@ -73,8 +76,18 @@ export function preloadStyle(style) {
     link.as = 'image';
     link.href = href;
     link.fetchPriority = href.includes('body') || style !== 'classic' ? 'high' : 'auto';
+    link.onload = link.onerror = () => link.remove();
     document.head.appendChild(link);
   }
+}
+
+export function prepareStyle(style) {
+  return Promise.all(heroImages(style).map(src => {
+    const image = new Image();
+    image.fetchPriority = 'high';
+    image.src = src;
+    return image.decode?.().catch(() => {});
+  }));
 }
 
 if (isHome) {

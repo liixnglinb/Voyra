@@ -46,7 +46,6 @@
   mask-image: linear-gradient(transparent, #000 25%, transparent 92%);
   animation: voyra-tide 3.2s ease-in-out infinite alternate;
 }
-.voyra-loading[data-theme=classic] .voyra-loading-tide { display: none; }
 .voyra-loading-retry {
   position: absolute;
   top: calc(100% + 16px);
@@ -138,7 +137,6 @@
   --launch-color: #9b3325 !important;
   background: radial-gradient(ellipse at center, #fffaf0, #f5eddb);
 }
-[data-theme=ink] .voyra-loading-tide { display: none; }
 [data-theme=ink] .voyra-loading-mark > span {
   border-radius: 14px 10px 12px 9px;
   outline: 1px solid #fff1ce;
@@ -146,3 +144,110 @@
   background: #a03122;
 }
 [data-theme=ink] .voyra-loading-content strong { font-family: Georgia, "Songti SC", SimSun, serif; }
+
+/* The transition is also rendered into a blank, isolated tab. No selectors
+   below depend on the parent home renderer or its stylesheet. */
+.voyra-loading[data-theme=bricks] {
+  --launch-ink: #252629; --launch-muted: #554e45; --launch-accent: #343332;
+  background: radial-gradient(circle at 47% 46%,#faf8f5 25%,#d9d4ca 31%,transparent 34%) center / 28px 28px #f1eee6;
+}
+.voyra-loading[data-theme=bricks] .voyra-loading-content {
+  padding: 28px;
+  border-radius: 9px;
+  background: #fffefa;
+  box-shadow: 0 5px #d0c7b8, 0 8px 14px #43220940;
+}
+[data-theme=bricks] .voyra-loading-mark > span {
+  background: #ffe596;
+  color: #292525;
+  border-radius: 6px;
+  box-shadow: 0 4px #deb255;
+}
+.voyra-loading[data-theme=neon] {
+  --launch-ink: #f3feff; --launch-muted: #b7c9df; --launch-accent: #6bf5ff;
+  background: linear-gradient(#69deff16 1px,transparent 1px) center / 32px 32px,
+    linear-gradient(90deg,#69deff16 1px,transparent 1px) center / 32px 32px, #080d19;
+}
+[data-theme=neon] .voyra-loading-mark > span {
+  color: #ff95c8;
+  background: #141827;
+  border-radius: 3px 18px;
+  border: 1px solid currentColor;
+  box-shadow: 0 0 15px #ff95c841;
+}
+.voyra-loading[data-theme=clay] {
+  --launch-ink: #302b28; --launch-muted: #615447; --launch-accent: #7a5028;
+  background: #faf3e2;
+}
+[data-theme=clay] .voyra-loading-mark > span {
+  border-radius: 50%;
+  color: #614322;
+  background: #f6dfb5;
+  box-shadow: inset 3px 3px 4px #fff5dd, inset -3px -4px 5px #ae855661, 2px 4px 8px #75531e40;
+}
+.voyra-loading[data-theme=prism] {
+  --launch-ink: #faf9ff; --launch-muted: #cdd4ee; --launch-accent: #bbdef3;
+  background: radial-gradient(ellipse closest-side,#322653,#090e20);
+}
+[data-theme=prism] .voyra-loading-mark > span {
+  color: #272643;
+  background: linear-gradient(125deg,#dcfcff,#babffa,#ffe9f7,#84dcff);
+  box-shadow: 0 0 20px #b7beff52;
+}
+.voyra-loading[data-theme=studio] {
+  --launch-ink: #101010; --launch-muted: #313642; --launch-accent: #083eb1;
+  background: #fcfaf5;
+}
+[data-theme=studio] .voyra-loading-mark > span {
+  background: #083eb1;
+  box-shadow: 4px 4px #ff5c0a;
+  border-radius: 3px;
+}
+.voyra-loading[data-theme=sky] {
+  --launch-ink: #1e3042; --launch-muted: #374d61; --launch-accent: #145b90;
+  background: linear-gradient(#a6dafa,#f8fcff 58%);
+}
+[data-theme=sky] .voyra-loading-mark > span {
+  color: #203e58;
+  background: #ffecad;
+  border-radius: 50%;
+  box-shadow: 0 0 0 6px #fff8;
+}
+.voyra-loading[data-theme=holo] {
+  --launch-ink: #f2faff; --launch-muted: #c1d2e2; --launch-accent: #ffdcad;
+  background: radial-gradient(ellipse at 20% 0,#235061,#111d30 70%);
+}
+[data-theme=holo] .voyra-loading-mark > span {
+  color: #b7ffff;
+  background: linear-gradient(130deg,#94e2ef30,#f5e3fa14);
+  box-shadow: 8px -6px #91eeff1a, -7px 6px #f7c4ff1c;
+  border: 1px solid #c8edff5e;
+  border-radius: 12px;
+}
+.voyra-loading[data-theme=jade] {
+  --launch-ink: #192d26; --launch-muted: #41574a; --launch-accent: #295e49;
+  background: linear-gradient(135deg,#fffdf5,#f5f3e9,#dce8db);
+}
+[data-theme=jade] .voyra-loading-mark > span {
+  border-radius: 3px;
+  outline: 1px solid #a23b30;
+  outline-offset: 2px;
+  background: #a23b30;
+  box-shadow: none;
+}
+.voyra-loading[data-theme=brass] {
+  --launch-ink: #422613; --launch-muted: #694730; --launch-accent: #71401e;
+  background: radial-gradient(ellipse,#fffaef,#f3ddb6);
+}
+[data-theme=brass] .voyra-loading-mark > span {
+  color: #ffe4bc;
+  background: linear-gradient(#784725,#4d2b18);
+  box-shadow: inset 0 0 0 2px #4b3219, inset 0 0 0 4px #ce9e63;
+  border-radius: 50%;
+}
+[data-theme=brass] .voyra-loading-mark circle:first-child {
+  stroke-dasharray: 2 4;
+  stroke-width: 8px;
+  stroke-opacity: .42;
+}
+:is([data-theme=brass],[data-theme=jade]) .voyra-loading-content strong { font-family: Georgia,"Songti SC",SimSun,serif; }
