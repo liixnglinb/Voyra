@@ -111,7 +111,7 @@ function illustrationVars(theme) {
  * @param {object} card      showcase-cards.js 里的一条数据
  * @param {boolean} gallery 插画视图使用封面，列表视图展示产品操作动画
  */
-export function ProductCard({ card, isMobile = false, shortDesc, coast = false, gallery = false }) {
+export function ProductCard({ card, isMobile = false, shortDesc, coast = false, gallery = false, artwork }) {
   const Icon = resolveIcon(card.Icon, card.family);
   const Stage = STAGES[card.stage?.kind];
   const linkProps = card.external ? { target: '_blank', rel: 'noopener noreferrer' } : {};
@@ -168,7 +168,7 @@ export function ProductCard({ card, isMobile = false, shortDesc, coast = false, 
         </div>
 
         <div className="sc-stage" aria-hidden="true">
-          {cover ? (
+          {cover && artwork ? artwork : cover ? (
             <img src={card.cover} alt="" width="512" height="512" loading="lazy" decoding="async" />
           ) : demo ? <>
             <svg className="sc-tide" viewBox="0 0 800 220" preserveAspectRatio="none" fill="none" focusable="false">

@@ -204,17 +204,17 @@ function ContactPanel() {
   </section>;
 }
 
-export default function CoastDashboard({ stylePicker, restoreScroll }) {
+export default function CoastDashboard({ stylePicker, restoreScroll, Hero = CoastHero, artwork, themeId = 'coast' }) {
   const rootRef = useRef(null);
   const workRef = useRef(null);
   const [activeTab, setActiveTab] = useState(getTabFromHash);
   const [theme, saveTheme] = usePreference('voyra-home-scene', 'day');
-  const [view, saveView] = usePreference('voyra-home-view', 'gallery');
+  const [view, saveView] = usePreference(themeId === 'coast' ? 'voyra-home-view' : 'voyra-home-view-' + themeId, 'gallery');
   const night = theme === 'night';
   const gallery = view !== 'demo';
   useCardEffects(rootRef, activeTab + view);
   useNativeSmoothScroll(rootRef);
-  useScrollMemory(rootRef, activeTab, view, restoreScroll);
+  useScrollMemory(rootRef, activeTab, themeId === 'coast' ? view : themeId + ':' + view, restoreScroll);
 
   useEffect(() => {
     const sync = () => setActiveTab(getTabFromHash());
@@ -242,10 +242,11 @@ export default function CoastDashboard({ stylePicker, restoreScroll }) {
     rootRef.current.querySelector('.vr-brand').focus({ preventScroll: true });
   };
 
-  return <div className="vr-home" data-scene={night ? 'night' : 'day'} ref={rootRef}>
+  return <div className={themeId === 'coast' ? 'vr-home' : 'vr-home vr-' + themeId}
+    data-scene={themeId === 'coast' ? (night ? 'night' : 'day') : undefined} ref={rootRef}>
     <style>{coast}</style>
     <main>
-      <CoastHero stylePicker={stylePicker} night={night} onTheme={() => saveTheme(night ? 'day' : 'night')}
+      <Hero stylePicker={stylePicker} night={night} onTheme={() => saveTheme(night ? 'day' : 'night')}
         onExplore={() => showTab('products', true)} github={CONTACTS.find(item => item.id === 'github').href}
         onHome={(event) => { event.preventDefault(); showTab('products'); backToTop(); }} />
       <section className="vr-tab-zone" data-active-work={activeTab} aria-label="内容分类" ref={workRef}>
@@ -261,7 +262,7 @@ export default function CoastDashboard({ stylePicker, restoreScroll }) {
               {id === activeTab && (id === 'me' ? <AboutPanel onContact={() => showTab('contact', true)} />
                 : id === 'contact' ? <ContactPanel /> :
                   <div key={view} className={'vr-product-list ' + (gallery ? 'vr-gallery' : 'vr-demo')}>
-                    {SHOWCASE_GROUPS[id].map((key) => <ProductCard coast key={key} card={CARD_BY_ID[key]} gallery={gallery} />)}
+                    {SHOWCASE_GROUPS[id].map((key) => <ProductCard coast key={key} card={CARD_BY_ID[key]} gallery={gallery} artwork={gallery && artwork?.(key)} />)}
                   </div>)}
             </div>
           ))}

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <path id="wash" d="M117 116Q152 54 216 62C263 24 319 53 355 41Q415 21 451 98Q508 90 531 186C568 212 576 295 548 337Q570 404 492 453Q483 535 380 543C343 563 299 541 254 556C193 575 140 519 139 485Q45 474 51 381C26 338 55 315 39 280Q18 221 70 194Q66 153 117 116Z"/>
+    <radialGradient id="wet"><stop offset=".7"/><stop offset="1" stop-opacity=".3"/></radialGradient>
+  </defs>
+  <g fill="url(#wet)">
+    <use href="#wash" transform="rotate(22 300 300)" opacity=".54"/>
+    <use href="#wash" transform="rotate(-12 300 300)" opacity=".82"/>
+  </g>
+  <use href="#wash" opacity=".7"/>
+  <use href="#wash" transform="translate(24 24) scale(.92)"/>
+  <g opacity=".72"><circle cx="84" cy="121" r="14"/><circle cx="49" cy="142" r="4"/>
+  <circle cx="118" cy="65" r="5"/><circle cx="399" cy="29" r="11"/><circle cx="558" cy="163" r="6"/>
+  <circle cx="512" cy="495" r="17"/><circle cx="528" cy="524" r="3"/><circle cx="100" cy="525" r="8"/>
+  <circle cx="502" cy="44" r="7"/><circle cx="565" cy="428" r="12"/><circle cx="76" cy="491" r="2"/></g>
+</svg>

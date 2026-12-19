@@ -1,0 +1,131 @@
+.vr-home .vr-top button.home-treasure {
+  --orb: clamp(52px, 3.9vw, 68px);
+  --glint: #ffdb79;
+  --hint: #27251e;
+  --accent: #bd871f;
+  --twist: 90deg;
+  --swing: 75deg;
+  position: relative;
+  border-radius: 50%;
+  padding: 0;
+  border: 0;
+  width: var(--orb);
+  height: var(--orb);
+  display: grid;
+  place-items: center;
+  background: none;
+  color: var(--glint);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.vr-home .vr-top button.home-treasure[data-palette=ink] {
+  --glint: #b83b25;
+  --hint: #932d1c;
+  --accent: #a12a19;
+  --twist: -38deg;
+  --swing: -18deg;
+}
+.vr-home .vr-top button.home-treasure[data-palette=coast] {
+  --glint: white;
+  --hint: #063372;
+  --accent: #cdfaff;
+  --twist: -72deg;
+  --swing: 140deg;
+}
+.vr-home .home-treasure > svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 3px #231c1324);
+}
+.vr-home .home-treasure[data-palette=ink] > svg { filter: none; }
+.vr-home .home-treasure:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.home-treasure .treasure-rim, .home-treasure .treasure-emblem, .home-treasure .treasure-shuffle { transform-origin: 32px 32px; }
+.home-treasure :is(.treasure-shuffle, .treasure-burst path) { opacity: 0; }
+.treasure-burst path { color: var(--accent); }
+.home-treasure > span {
+  position: absolute;
+  width: max-content;
+  top: calc(100% + 10px);
+  padding: 8px 14px;
+  border-radius: 99px;
+  color: #fffdf7;
+  background: var(--hint);
+  font: 550 13px/1.4 system-ui, sans-serif;
+  letter-spacing: .06em;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-4px);
+}
+@media (min-width:960px) {
+  .home-treasure > span { top: auto; left: calc(100% + 14px); }
+}
+/* Touch has no hover. Briefly show the shuffle mark on the initial draw. */
+@media (hover:none) and (prefers-reduced-motion:no-preference) {
+  html:not([data-drawing]) [data-first-draw] .treasure-shuffle { animation: treasure-hint 1.9s 1.5s both; }
+  html:not([data-drawing]) [data-first-draw] .treasure-emblem { animation: treasure-peek 1.9s 1.5s both; }
+}
+@keyframes treasure-hint {
+  0%, 8%, 92%, 100% { opacity: 0; transform: scale(.4); }
+  24%, 76% { opacity: 1; transform: scale(1); }
+}
+@keyframes treasure-peek { 0%, 100% { opacity: 1; transform: none; } 12%, 88% { opacity: 0; transform: rotate(-36deg) scale(.5); } }
+@media (max-width:720px) {
+  .vr-home .vr-top button.home-treasure { --orb: 46px; }
+}
+@media (hover:hover) {
+  html:not([data-drawing]) .home-treasure:hover > span { opacity: 1; transform: none; transition-delay: .36s; }
+}
+html:not([data-drawing]) .home-treasure:focus-visible > span { opacity: 1; transform: none; }
+@media (prefers-reduced-motion:no-preference) {
+  .home-treasure > span { transition: opacity .18s, transform .25s; }
+  .home-treasure > svg { transition: scale .32s cubic-bezier(.2,.85,.21,1.65); }
+  .treasure-rim { transition: transform .62s cubic-bezier(.16,.8,.35,1); }
+  @media (hover:hover) {
+    html:not([data-drawing]) .home-treasure:hover > svg { scale: 1.1; }
+    html:not([data-drawing]) .home-treasure:hover .treasure-rim { transform: rotate(var(--twist)); }
+  }
+  .home-treasure:active > svg { scale: .88; }
+  .home-treasure::before {
+    content: "";
+    position: absolute;
+    inset: 2px;
+    border-radius: 50%;
+    border: 1.5px solid var(--accent);
+    opacity: 0;
+    pointer-events: none;
+  }
+  html[data-drawing=spin] .treasure-rim { animation: treasure-spin .28s ease-in both; }
+  html[data-drawing=spin] .treasure-emblem { animation: treasure-hide .21s ease-in both; }
+  html[data-drawing=spin] .treasure-shuffle { animation: treasure-pick .16s .08s ease-out both; }
+  html[data-drawing=land] .home-treasure::before { animation: treasure-ripple .58s .1s ease-out; }
+  html[data-drawing=land] .treasure-rim { animation: treasure-settle .62s cubic-bezier(.12,.69,.18,1.09) both; }
+  html[data-drawing=land] .treasure-emblem { animation: treasure-reveal .47s .07s both; }
+  html[data-drawing=land] .treasure-burst path { animation: treasure-burst .56s calc(.13s + var(--delay)) ease-out; }
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  html:not([data-drawing]) .home-treasure:hover .treasure-emblem { animation: treasure-hover .73s ease-out; }
+  html:not([data-drawing]) .home-treasure:hover::before { animation: treasure-ripple .65s ease-out; }
+}
+@keyframes treasure-hover {
+  12% { transform: translateY(-1px) rotate(-10deg); }
+  44% { transform: rotate(var(--swing)) scale(1.08); }
+  74% { transform: rotate(-12deg); }
+}
+@keyframes treasure-ripple { from { opacity: .9; } to { transform: scale(1.65); opacity: 0; } }
+@keyframes treasure-spin { to { transform: rotate(290deg) scale(.83); } }
+@keyframes treasure-hide { to { opacity: 0; transform: rotate(150deg) scale(.14); } }
+@keyframes treasure-pick { from { opacity: 0; transform: scale(.3); } to { opacity: 1; } }
+@keyframes treasure-settle { from { transform: rotate(-200deg) scale(.83); } }
+@keyframes treasure-reveal {
+  0% { opacity: 0; transform: translateY(-4px) rotate(-45deg) scale(.25); }
+  55% { opacity: 1; transform: rotate(10deg) scale(1.19); }
+  78% { transform: rotate(-4deg) scale(.94); }
+}
+@keyframes treasure-burst {
+  0% { transform: scale(.2); }
+  42% { opacity: 1; transform: translate(calc(var(--x) * .77), calc(var(--y) * .77)) scale(1.26) rotate(80deg); }
+  100% { opacity: 0; transform: translate(var(--x),var(--y)) scale(.16) rotate(140deg); }
+}

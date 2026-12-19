@@ -16,7 +16,7 @@ const entrance = 360;
 const exit = 180;
 
 function currentTheme() {
-  if (homeStyle === 'classic') return 'classic';
+  if (homeStyle !== 'coast') return homeStyle;
   try { return localStorage.getItem('voyra-home-scene') === 'night' ? 'night' : 'day'; }
   catch { return 'day'; }
 }

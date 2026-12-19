@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+  <defs>
+    <path id="wave" d="M0 491Q118 430 280 501T570 497T850 493Q931 522 1000 478V1000H0Z"/>
+  </defs>
+  <use href="#wave" y="-27" opacity=".22"/>
+  <use href="#wave" x="-12" y="-16" opacity=".48"/>
+  <use href="#wave"/>
+</svg>

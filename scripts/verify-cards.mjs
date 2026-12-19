@@ -22,8 +22,7 @@ async function verify(width, reduced) {
     const req = route.request();
     return req.url().startsWith(base) && req.method() === 'GET' ? route.continue() : route.abort();
   });
-  await page.goto(base);
-  await page.locator('.home-switch').getByRole('button', { name: '经典' }).click();
+  await page.goto(base + '?style=classic');
   await page.waitForSelector('.vr-classic');
   await page.evaluate(() => document.fonts.ready);
 
@@ -87,8 +86,18 @@ async function verify(width, reduced) {
     }
   }
 
-  // Both Coast presentations must retain exactly the same navigation.
-  await page.locator('.home-switch').getByRole('button', { name: '海岸' }).click();
+  // Both gallery and demo presentations must retain the same navigation.
+  for (const style of ['coast', 'ink']) {
+    await page.goto(base + '?style=' + style);
+    await page.locator('html[data-voyra-style=' + style + '] .home-treasure').waitFor();
+    await verifyViews(page, links, width, reduced, style);
+  }
+  assert.deepEqual(errors, []);
+  console.log(width + 'px passed all three styles, both card views and motion');
+  await page.close();
+}
+
+async function verifyViews(page, links, width, reduced, style) {
   for (const view of ['插画卡片', '动态演示列表']) {
     const control = page.locator('.vr-view button[aria-label="' + view + '"]');
     if ((await control.getAttribute('aria-pressed')) === 'false') await control.click();
@@ -98,7 +107,7 @@ async function verify(width, reduced) {
       await entries.first().waitFor();
       assert.deepEqual(await entries.evaluateAll(nodes =>
         nodes.map(n => [n.dataset.cardId, n.getAttribute('href'), n.target])),
-        ids.map(id => [id, ...links[id]]), view + ' ' + tab);
+        ids.map(id => [id, ...links[id]]), style + ' ' + view + ' ' + tab);
       if (view === '插画卡片') {
         assert.equal(await entries.locator('.sc-stage > img').count(), ids.length);
         continue;
@@ -120,16 +129,13 @@ async function verify(width, reduced) {
             motion: scene?.getAnimations({ subtree: true }).map(a => a.playState),
           };
         });
-        const context = 'Coast ' + width + 'px ' + id;
-        assert.ok(state.visible && (mobile ? state.stacked : state.beside), context);
+        const context = style + ' ' + width + 'px ' + id;
+        assert.ok(state.visible && (width <= 640 ? state.stacked : state.beside), context);
         if (reduced) assert.deepEqual(state.motion, [], context);
         else assert.ok(state.motion.length && state.motion.every(s => s === 'running'), context);
       }
     }
   }
-  assert.deepEqual(errors, []);
-  console.log(width + 'px passed classic cards, motion and both Coast views');
-  await page.close();
 }
 
 try {

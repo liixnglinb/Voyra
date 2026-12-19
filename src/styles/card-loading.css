@@ -129,3 +129,20 @@
 @media (prefers-reduced-motion: reduce) {
   .voyra-loading, .voyra-loading * { animation: none !important; }
 }
+
+.voyra-loading[data-theme=ink] {
+  --launch-ink: #29231c;
+  --launch-muted: #645845;
+  --launch-paper: #faf5e7;
+  --launch-accent: #a33222;
+  --launch-color: #9b3325 !important;
+  background: radial-gradient(ellipse at center, #fffaf0, #f5eddb);
+}
+[data-theme=ink] .voyra-loading-tide { display: none; }
+[data-theme=ink] .voyra-loading-mark > span {
+  border-radius: 14px 10px 12px 9px;
+  outline: 1px solid #fff1ce;
+  outline-offset: -4px;
+  background: #a03122;
+}
+[data-theme=ink] .voyra-loading-content strong { font-family: Georgia, "Songti SC", SimSun, serif; }

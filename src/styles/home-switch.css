@@ -1,54 +1,10 @@
-/* A single centered control, independent of the widths of the logo and actions. */
+/* Center the draw button independently of either side of the header. */
 .vr-home .vr-top .home-switch {
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
-  display: inline-flex;
-  align-items: center;
-  padding: 3px;
-  border-radius: 99px;
-  border: 1px solid #ffffff69;
-  background: #052e727a;
-  color: white;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  display: flex;
   z-index: 2;
-}
-.vr-home .vr-top .home-switch button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  height: 34px;
-  min-width: 78px;
-  padding: 0 13px;
-  border-radius: 99px;
-  background: transparent;
-  color: inherit;
-  font: 600 14px/1 'PingFang SC', 'Microsoft YaHei UI', sans-serif;
-  letter-spacing: .03em;
-  white-space: nowrap;
-  touch-action: manipulation;
-  transition: background-color .18s ease, color .18s ease;
-}
-.vr-home .vr-top .home-switch button[aria-pressed=true] {
-  color: #1049a8;
-  background: #fff;
-  box-shadow: 0 2px 6px #051e521f;
-}
-.vr-home.vr-classic .vr-top .home-switch {
-  border-color: #26221b20;
-  background: #f5f4eff2;
-  color: #615d55;
-}
-.vr-home.vr-classic .home-switch button[aria-pressed=true] {
-  background: #24231f;
-  color: #ffe394;
-}
-.vr-home .vr-top .home-switch button:focus-visible { outline-offset: 1px; }
-@media (hover:hover) {
-  .vr-home .vr-top .home-switch button[aria-pressed=false]:hover { background: #ffffff27; }
-  .vr-home.vr-classic .home-switch button[aria-pressed=false]:hover { background: #eae7dc; }
 }
 @media (min-width:641px) and (max-width:850px) {
   .vr-home[data-scene] .vr-top .home-switch { margin-top: 18px; }
@@ -60,30 +16,21 @@
   .vr-home.vr-classic .vr-top .vr-github svg { width: 21px; height: 21px; }
 }
 @media (max-width:510px) {
-  .vr-home .vr-top .home-switch { padding: 2px; }
-  .vr-home .vr-top .home-switch button { min-width: 49px; height: 33px; font-size: 13px; padding-inline: 8px; }
-  .vr-home .vr-top .home-switch svg { display: none; }
   .vr-home .vr-top .vr-actions { gap: 0; margin-right: -10px; }
-  .vr-home .vr-top .vr-actions > * { width: clamp(32px,9.85vw,44px); min-width: 0 !important; }
+  .vr-home .vr-top .vr-actions > * { width: clamp(34px,10.2vw,44px); min-width: 0 !important; }
+  .vr-home.vr-classic .vr-top .vr-brand { font-size: 12px; gap: 4px; }
 }
 @media (max-width:360px) {
-  .vr-home .vr-top .home-switch button { min-width: 43px; padding-inline: 6px; font-size: 12px; }
-  .vr-home .vr-top .vr-brand { font-size: 19px; }
-  .vr-home.vr-classic .vr-top .vr-brand { font-size: 11px; gap: 3px; }
-  .vr-home .vr-top .vr-brand .vr-mark { width: 23px; }
+  .vr-home[data-scene] .vr-top .vr-brand { font-size: 19px; }
+  .vr-home[data-scene] .vr-top .vr-brand .vr-mark { width: 23px; }
 }
-@media (prefers-reduced-motion:reduce) {
-  .vr-home .vr-top .home-switch button { transition: none; }
-}
-
-/* The incoming landscape opens out from the pressed switch. Keep the switch
-   on its own layer so it follows the two header positions during the reveal. */
+/* Keep the picker in its own layer as the header changes position. */
 @media (prefers-reduced-motion: no-preference) {
   html[data-style-transition] .home-switch { view-transition-name: voyra-picker; }
   html[data-style-transition]::view-transition { pointer-events: none; }
   html[data-style-transition]::view-transition-group(root),
   html[data-style-transition]::view-transition-group(voyra-picker) {
-    animation-duration: .62s;
+    animation-duration: var(--voyra-span, .78s);
     animation-timing-function: cubic-bezier(.22,.65,.22,1);
   }
   html[data-style-transition]::view-transition-old(root),
@@ -92,15 +39,15 @@
     transform-origin: var(--voyra-origin);
   }
   html[data-style-transition]::view-transition-old(root) {
-    animation: voyra-recede .62s ease-out both;
+    animation: voyra-recede var(--voyra-span, .78s) ease-out both;
   }
   html[data-style-transition]::view-transition-new(root) {
-    animation: voyra-reveal .62s cubic-bezier(.27,.72,.26,1) both;
+    animation: voyra-reveal var(--voyra-span, .78s) cubic-bezier(.27,.72,.26,1) both;
   }
   html[data-style-transition]::view-transition-group(voyra-picker) { z-index: 2; }
   html[data-style-transition]::view-transition-old(voyra-picker),
   html[data-style-transition]::view-transition-new(voyra-picker) {
-    animation-duration: .26s;
+    animation-duration: .18s;
   }
 }
 @keyframes voyra-recede {
@@ -110,3 +57,34 @@
   from { clip-path: circle(0 at var(--voyra-origin)); }
   to { clip-path: circle(var(--voyra-radius) at var(--voyra-origin)); }
 }
+
+.home-switch-status {
+  position: fixed;
+  inset: 0 auto auto 0;
+  white-space: nowrap;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-style-transition=coast] { --voyra-span: .86s; }
+  html[data-style-transition=ink] { --voyra-span: .92s; }
+  html[data-style-transition=coast]::view-transition-new(root) {
+    animation: voyra-wave var(--voyra-span) cubic-bezier(.36,.68,.2,1) both;
+    mask: url('/hero/wave-reveal.svg') no-repeat 0 0 / 130% 248%;
+  }
+  html[data-style-transition=ink]::view-transition-new(root) {
+    mask: url('/hero/ink-reveal.svg') no-repeat 50% 38%;
+    animation: voyra-ink var(--voyra-span) cubic-bezier(.43,.22,.33,1) both;
+  }
+  html[data-style-transition=ink]::view-transition-old(root) {
+    animation: ink-fade var(--voyra-span) ease-out both;
+  }
+}
+@keyframes voyra-wave {
+  from { mask-position: 0 0; transform: translateY(3vh); }
+  to { mask-position: 100% 100%; transform: none; }
+}
+@keyframes voyra-ink { from { mask-size: 1vmax 1vmax; } to { mask-size: 232vmax 232vmax; } }
+@keyframes ink-fade { to { filter: saturate(.3); opacity: .55; } }

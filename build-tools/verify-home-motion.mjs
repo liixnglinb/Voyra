@@ -12,6 +12,7 @@ const server = process.env.VOYRA_URL ? null : await preview({ preview: {
 } });
 const base = new URL(process.env.VOYRA_URL || 'http://127.0.0.1:' + server.httpServer.address().port + '/');
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
+const transitions = { classic: 'voyra-reveal', coast: 'voyra-wave', ink: 'voyra-ink' };
 
 async function verify(browser, width, style) {
   const mobile = width < 600;
@@ -35,30 +36,50 @@ async function verify(browser, width, style) {
     return route.continue();
   });
   const page = await context.newPage();
-  await page.goto(base.href, { waitUntil: 'domcontentloaded' });
+  // Use the same draw for the first switch and the double click. The two
+  // chosen styles form a cycle at one end of the list with the current style removed.
+  const other = style === 'coast' ? 'classic' : 'coast';
+  const random = style === 'ink' ? 0.9 : 0.1;
+  await page.goto(base.href + '?style=' + other, { waitUntil: 'domcontentloaded' });
   const switcher = page.locator('.home-switch');
-  const button = name => switcher.getByRole('button', { name });
-  const settle = () => page.waitForFunction(() => !document.documentElement.hasAttribute('data-style-transition'));
-  const pick = async name => {
-    await button(name).click();
-    await settle();
-    assert.equal(await button(name).getAttribute('aria-pressed'), 'true');
+  const treasure = switcher.getByRole('button', { name: /百宝囊/ });
+  const settle = async target => {
+    await page.waitForFunction(id => document.documentElement.dataset.voyraStyle === id &&
+      !document.documentElement.hasAttribute('data-style-transition'), target);
+    assert.equal(await treasure.getAttribute('data-palette'), target);
     assert.equal(await page.locator('.vr-home').count(), 1);
   };
-  await pick(style === '经典' ? '海岸' : '经典');
-  await button(style).click();
-  await page.waitForFunction(() => document.getAnimations().some(a => a.animationName === 'voyra-reveal'));
-  await settle();
-  assert.equal(await button(style).evaluate(el => el === document.activeElement), true);
-  await switcher.evaluate(el => {
-    el.querySelector('[aria-pressed=false]').click();
-    el.querySelector('[aria-pressed=true]').click();
+  await settle(other);
+  await page.evaluate(random => {
+    Math.random = () => random;
+    window.treasureEffects = new Set();
+    document.addEventListener('animationstart', e => window.treasureEffects.add(e.animationName));
+  }, random);
+  if (mobile) await treasure.tap();
+  else {
+    await treasure.hover();
+    await page.waitForFunction(() => window.treasureEffects.has('treasure-hover'));
+    await treasure.click();
+  }
+  await page.waitForFunction(name => document.getAnimations().some(a => a.animationName === name), transitions[style]);
+  await settle(style);
+  assert.ok(await page.evaluate(() => window.treasureEffects.has('treasure-spin')));
+  assert.ok(await treasure.evaluate(el => el === document.activeElement));
+  // Both clicks should be honoured, even when they arrive before the first paint.
+  await treasure.evaluate(button => {
+    window.draws = [];
+    const root = document.documentElement;
+    new MutationObserver(() => window.draws.push(root.dataset.voyraStyle))
+      .observe(root, { attributeFilter: ['data-voyra-style'] });
+    button.click();
+    button.click();
   });
-  await settle();
-  assert.equal(await button(style).getAttribute('aria-pressed'), 'true');
+  await page.waitForFunction(() => window.draws.length >= 2);
+  await settle(style);
+  assert.deepEqual(await page.evaluate(() => window.draws), [other, style]);
   const card = id => page.locator('[data-card-id="' + id + '"]');
-  if (style === '海岸') await page.locator('.vr-theme').click();
-  const expected = style === '经典' ? 'classic' : 'night';
+  if (style === 'coast') await page.locator('.vr-theme').click();
+  const expected = style === 'coast' ? 'night' : style;
   for (const [group, ids] of Object.entries(SHOWCASE_GROUPS)) {
     await page.locator('#work-tab-' + group).click();
     for (const id of ids) {
@@ -94,19 +115,24 @@ async function verify(browser, width, style) {
     }
   }
   await page.locator('#work-tab-products').click();
-  if (style === '海岸' && !mobile) await page.getByRole('button', { name: '动态演示列表' }).click();
+  if (style !== 'classic' && !mobile) await page.getByRole('button', { name: '动态演示列表' }).click();
   await card('opengym').press('Enter');
   await page.locator('[data-loading-card="opengym"]').waitFor();
   await page.keyboard.press('Escape');
   await pause(450);
   await switcher.waitFor();
   assert.equal(await page.locator('[data-loading-card]').count(), 0);
+  // A full-document card may have recreated the homepage on back navigation.
+  await page.evaluate(value => { Math.random = () => value; }, random);
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await pick(style === '经典' ? '海岸' : '经典');
-  assert.equal(await page.evaluate(() => document.getAnimations().some(a => a.animationName === 'voyra-reveal')), false);
+  await treasure.click();
+  await settle(other);
+  assert.equal(await page.evaluate(names =>
+    document.getAnimations().some(a => names.includes(a.animationName)), Object.values(transitions)), false);
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.evaluate(() => { document.startViewTransition = undefined; });
-  await pick(style);
+  await treasure.click();
+  await settle(style);
   assert.deepEqual(errors, []);
   console.log(width + 'px ' + style + ' passed switching, all card destinations, return, cancel and fallback');
   await context.close();
@@ -115,7 +141,7 @@ async function verify(browser, width, style) {
 let browser;
 try {
   browser = await chromium.launch({ channel: process.env.CHROME_CHANNEL || 'chrome' });
-  await Promise.all([verify(browser, 390, '经典'), verify(browser, 1440, '海岸')]);
+  await Promise.all([verify(browser, 390, 'classic'), verify(browser, 1440, 'coast'), verify(browser, 320, 'ink')]);
 } finally {
   await browser?.close();
   server?.httpServer.close();
