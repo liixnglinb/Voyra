@@ -38,6 +38,8 @@ try {
   await card.waitFor()
   assert.equal(await card.getAttribute('href'), '/opengym/')
   await card.tap()
+  // The home card also has an openGym heading during the launch transition.
+  await page.waitForURL(url => url.href.startsWith(gym))
   await ready()
   assert.ok(page.url().startsWith(gym))
   assert.ok(await page.locator('script[src^="./"], link[rel="modulepreload"], link[rel="stylesheet"]').count() <= 10,

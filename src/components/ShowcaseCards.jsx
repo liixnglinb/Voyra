@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import { SHOWCASE_CARDS, SHOWCASE_GROUPS, CARD_BY_ID } from '../data/showcase-cards';
 import { STAGES } from './stages';
+import { openCard } from './CardLoading';
 import ClassicScene from './ClassicScene';
 import { CardIllustration } from './CardIllustrations';
 import { CARD_ILLUSTRATIONS } from '../data/card-illustrations';
@@ -134,6 +135,7 @@ export function ProductCard({ card, isMobile = false, shortDesc, coast = false, 
       className={`sc-card st-${card.family} tone-${tone} layout-${layout}${cover ? ' sc-cover' : !demo && illustration ? ' sc-illustrated' : ''}`}
       data-voyra-card
       data-card-id={card.id}
+      onClick={event => openCard(event, card)}
       data-tone={tone}
       style={{ ...toneVars(tone), ...(illustration ? illustrationVars(illustration) : {}) }}
       aria-label={`${card.name}：${card.cta}${card.external ? '（新标签页）' : ''}`}

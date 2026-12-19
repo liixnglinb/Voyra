@@ -9,6 +9,7 @@
     "dev": "vite",
     "prebuild": "node build-tools/build-mindmap.mjs && node build-tools/build-education-helper.mjs && node build-tools/opengym/build.mjs",
     "build:opengym": "node build-tools/opengym/build.mjs",
+    "test:home-motion": "node build-tools/verify-home-motion.mjs",
     "test:opengym": "node build-tools/opengym/verify.mjs",
     "build": "vite build && node build-tools/inline-critical-css.mjs",
     "build:downloads": "node build-tools/build-download-pages.mjs",

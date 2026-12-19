@@ -1,0 +1,131 @@
+/* Shared by the SPA, same-tab documents and the isolated new tab. */
+.voyra-loading {
+  --launch-ink: #182239;
+  --launch-muted: #57647b;
+  --launch-paper: #f9fbff;
+  --launch-accent: var(--launch-color);
+  position: fixed;
+  z-index: 2147483646;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--launch-ink);
+  background: var(--launch-paper);
+  background: radial-gradient(ellipse at 50% 43%, color-mix(in srgb, var(--launch-light) 39%, transparent), transparent 64%),
+    var(--launch-paper);
+  font-family: "Voyra Sans", "Segoe UI", system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  text-align: center;
+  animation: voyra-screen-in .14s ease-out both;
+}
+.voyra-loading[data-theme=classic] {
+  --launch-paper: #fffefa;
+  --launch-ink: #202020;
+  --launch-muted: #64646a;
+  background: radial-gradient(ellipse at center, #fff, transparent 62%),
+    linear-gradient(#1a18120a 1px, transparent 1px) center / 32px 32px,
+    linear-gradient(90deg, #1a18120a 1px, transparent 1px) center / 32px 32px,
+    var(--launch-paper);
+}
+.voyra-loading[data-theme=night] {
+  --launch-paper: #091326;
+  --launch-accent: var(--launch-light);
+  --launch-ink: #f7faff;
+  --launch-muted: #bcc8e1;
+  background: radial-gradient(ellipse at 50% 42%, color-mix(in srgb, var(--launch-color) 36%, transparent), transparent 65%),
+    var(--launch-paper);
+}
+.voyra-loading-tide {
+  position: absolute;
+  bottom: -4%;
+  width: max(134%, 800px);
+  height: 30%;
+  color: var(--launch-accent);
+  opacity: .18;
+  mask-image: linear-gradient(transparent, #000 25%, transparent 92%);
+  animation: voyra-tide 3.2s ease-in-out infinite alternate;
+}
+.voyra-loading[data-theme=classic] .voyra-loading-tide { display: none; }
+.voyra-loading-retry {
+  position: absolute;
+  top: calc(100% + 16px);
+  font: 600 14px/1.5 system-ui, sans-serif;
+  color: var(--launch-accent);
+  animation: voyra-retry 0s 5s backwards;
+}
+@keyframes voyra-retry { from { visibility: hidden; } }
+@keyframes voyra-tide { from { transform: translateX(-7%); } to { transform: translateX(7%); } }
+.voyra-loading-content {
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  animation: voyra-mark-in .34s cubic-bezier(.2,.85,.26,1) both;
+}
+.voyra-loading-mark {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 108px;
+  height: 108px;
+  margin-bottom: 22px;
+  color: var(--launch-accent);
+}
+.voyra-loading-mark > svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  animation: voyra-orbit 1.05s cubic-bezier(.42,.23,.58,.78) infinite;
+}
+.voyra-loading-mark > span {
+  display: grid;
+  place-items: center;
+  width: 69px;
+  height: 69px;
+  border-radius: 22px;
+  background: var(--launch-color);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--launch-color) 73%, white), var(--launch-color) 75%);
+  color: white;
+  box-shadow: inset 0 1px 2px #ffffff80, 0 9px 24px -8px var(--launch-color);
+  animation: voyra-breathe 1.6s ease-in-out infinite;
+}
+.voyra-loading-content strong {
+  color: inherit;
+  font: 750 clamp(21px, 4.8vw, 27px)/1.32 "Voyra Sans", "Segoe UI", system-ui, "Microsoft YaHei", sans-serif;
+  letter-spacing: -.025em;
+}
+.voyra-loading-hint {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  margin-top: 10px;
+  color: var(--launch-muted);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.voyra-loading-hint i {
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  margin-inline: 2px;
+  background: var(--launch-accent);
+  animation: voyra-dot .96s ease-in-out infinite;
+}
+.voyra-loading-hint i:nth-child(2) { animation-delay: .12s; }
+.voyra-loading-hint i:nth-child(3) { animation-delay: .24s; }
+.voyra-loading.is-leaving {
+  pointer-events: none;
+  animation: voyra-screen-out var(--launch-exit) ease-in both;
+}
+@keyframes voyra-screen-in { from { opacity: .1; } }
+@keyframes voyra-screen-out { to { opacity: 0; } }
+@keyframes voyra-mark-in { from { opacity: .4; transform: translateY(10px) scale(.93); } }
+@keyframes voyra-orbit { from { transform: rotate(-100deg); } to { transform: rotate(260deg); } }
+@keyframes voyra-breathe { 50% { transform: scale(.94); } }
+@keyframes voyra-dot { 0%, 65%, 100% { opacity: .38; } 30% { transform: translateY(-4px); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .voyra-loading, .voyra-loading * { animation: none !important; }
+}

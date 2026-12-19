@@ -75,3 +75,38 @@
 @media (prefers-reduced-motion:reduce) {
   .vr-home .vr-top .home-switch button { transition: none; }
 }
+
+/* The incoming landscape opens out from the pressed switch. Keep the switch
+   on its own layer so it follows the two header positions during the reveal. */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-style-transition] .home-switch { view-transition-name: voyra-picker; }
+  html[data-style-transition]::view-transition { pointer-events: none; }
+  html[data-style-transition]::view-transition-group(root),
+  html[data-style-transition]::view-transition-group(voyra-picker) {
+    animation-duration: .62s;
+    animation-timing-function: cubic-bezier(.22,.65,.22,1);
+  }
+  html[data-style-transition]::view-transition-old(root),
+  html[data-style-transition]::view-transition-new(root) {
+    mix-blend-mode: normal;
+    transform-origin: var(--voyra-origin);
+  }
+  html[data-style-transition]::view-transition-old(root) {
+    animation: voyra-recede .62s ease-out both;
+  }
+  html[data-style-transition]::view-transition-new(root) {
+    animation: voyra-reveal .62s cubic-bezier(.27,.72,.26,1) both;
+  }
+  html[data-style-transition]::view-transition-group(voyra-picker) { z-index: 2; }
+  html[data-style-transition]::view-transition-old(voyra-picker),
+  html[data-style-transition]::view-transition-new(voyra-picker) {
+    animation-duration: .26s;
+  }
+}
+@keyframes voyra-recede {
+  to { transform: scale(1.065); opacity: .64; }
+}
+@keyframes voyra-reveal {
+  from { clip-path: circle(0 at var(--voyra-origin)); }
+  to { clip-path: circle(var(--voyra-radius) at var(--voyra-origin)); }
+}

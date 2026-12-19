@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { toHashUrl } from '../lib/hash-url';
+import { openCard } from './CardLoading';
 import ClassicScene from './ClassicScene';
 
 export default function ClassicCard({ card, index }) {
@@ -15,6 +16,7 @@ export default function ClassicCard({ card, index }) {
         className="vc-card"
         data-voyra-card
         data-card-id={id}
+        onClick={event => openCard(event, card)}
         href={external || staticPage ? href : toHashUrl(href)}
         target={external ? '_blank' : undefined}
         rel={external ? 'noopener noreferrer' : undefined}

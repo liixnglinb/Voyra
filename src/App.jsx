@@ -3,6 +3,7 @@ import { Routes, Route, Navigate } from 'react-router-dom'
 import Layout from './components/Layout'
 import ErrorBoundary from './components/ErrorBoundary'
 import AuthGate from './components/AuthGate'
+import { CardRoute } from './components/CardLoading'
 import RouteLoader from './components/RouteLoader'
 import Dashboard from './pages/Home'
 import ArticleDetail from './pages/ArticleDetail'
@@ -43,8 +44,8 @@ function App() {
                 <Route path="/prompts" element={<Suspense fallback={<RouteLoader variant="prompts" />}><PromptLibrary /></Suspense>} />
                 <Route path="/learning" element={<LearningHub />} />
                 <Route path="/baby-care" element={<AuthGate><Suspense fallback={<RouteLoader variant="baby" />}><BabyCare /></Suspense></AuthGate>} />
-                <Route path="/timetable" element={<AuthGate><Suspense fallback={<RouteLoader variant="timetable" />}><ScheduleHub /></Suspense></AuthGate>} />
-                <Route path="/health" element={<AuthGate><Suspense fallback={<RouteLoader variant="timetable" />}><HealthLog /></Suspense></AuthGate>} />
+                <Route path="/timetable" element={<AuthGate><CardRoute key="timetable" id="timetable"><ScheduleHub /></CardRoute></AuthGate>} />
+                <Route path="/health" element={<AuthGate><CardRoute key="health" id="health"><HealthLog /></CardRoute></AuthGate>} />
                 <Route path="/schedule" element={<Navigate to="/timetable?tab=courses" replace />} />
                 <Route path="/planner" element={<Navigate to="/timetable?tab=planner" replace />} />
                 <Route path="/agents" element={<Suspense fallback={<RouteLoader variant="agents" />}><AgentSkills /></Suspense>} />
