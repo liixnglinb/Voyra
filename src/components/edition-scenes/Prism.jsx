@@ -1,4 +1,5 @@
 import React, { useId } from 'react';
+import CampusTower from '../CampusTower';
 
 // Long silver reflections, refracted edges, dark mirror facets.
 const palettes = {
@@ -169,7 +170,19 @@ function Butterfly({ demo, deep, opal, warm, silver }) {
   </>;
 }
 
-const motifs = { api: Relay, timetable: Calendar, 'voyraai-mall': Gift, health: Heart, opengym: Weights,
+function Academy({ demo, ...paint }) {
+  return <>
+    <g transform="translate(5 2) scale(.96)">
+      <CampusTower ink="#262959" line={1.5} wall={paint.silver} paper="#fff7fa"
+        shade={paint.deep} roof={paint.warm} blue={paint.opal} gold={paint.opal} />
+    </g>
+    <g className="es-float">
+      <Cut x={52} y={55} scale={.51} {...paint} /><Cut x={194} y={48} scale={.36} {...paint} />
+    </g>
+  </>;
+}
+
+const motifs = { api: Relay, timetable: Calendar, 'voyraai-mall': Gift, health: Heart, opengym: Weights, huhst: Academy,
   mathmodel: Model, editorial: Quill, checkin: Butterfly };
 
 export default function Scene({ card, demo }) {

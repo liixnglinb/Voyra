@@ -1,4 +1,5 @@
 import React from 'react';
+import CampusTower from '../CampusTower';
 
 const ink = '#24466a', ocean = '#4d91cf', ice = '#c4edff', paper = '#fffdf1', sun = '#ffd46a', coral = '#fd805f';
 
@@ -170,10 +171,19 @@ function Campus() {
   </>;
 }
 
-const postcards = { api: Relay, timetable: Diary, 'voyraai-mall': SummerShop, health: HeartLog, opengym: BeachGym, mathmodel: Chart, editorial: AirMail, checkin: Campus };
+function Academy() {
+  return <>
+    <g transform="translate(12 4) scale(.9)">
+      <CampusTower ink={ink} wall={paper} shade={ice} blue={ocean} roof={coral} gold={sun} />
+    </g>
+    <g className="es-float"><g transform="translate(183 41) scale(.54)"><Plane /></g></g>
+  </>;
+}
+
+const postcards = { api: Relay, timetable: Diary, 'voyraai-mall': SummerShop, health: HeartLog, opengym: BeachGym, huhst: Academy, mathmodel: Chart, editorial: AirMail, checkin: Campus };
 const postmarks = {
   api: '200', timetable: 'MON', 'voyraai-mall': 'PAID', health: '♥ 72',
-  opengym: '× 12', mathmodel: 'f(x)', editorial: 'EN', checkin: 'GPS',
+  opengym: '× 12', huhst: '8:20', mathmodel: 'f(x)', editorial: 'EN', checkin: 'GPS',
 };
 
 export default function Scene({ card, demo }) {

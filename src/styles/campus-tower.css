@@ -1,0 +1,10 @@
+@media (prefers-reduced-motion: no-preference) {
+  .huhst-minute { transform-origin: 0 0; animation: huhst-minute 5.4s cubic-bezier(.45,0,.2,1) infinite; }
+  .huhst-flag { transform-box: fill-box; transform-origin: left; animation: huhst-wave 2.7s ease-in-out infinite; }
+  .huhst-slot { animation: huhst-slot 5.4s ease-in-out infinite; }
+  .huhst-check { stroke-dasharray: 1; animation: huhst-check 5.4s ease-in-out infinite; }
+}
+@keyframes huhst-minute { 0%,12% { transform: rotate(0); } 59%,100% { transform: rotate(360deg); } }
+@keyframes huhst-wave { 50% { transform: scaleX(.83) skewY(-6deg); } }
+@keyframes huhst-slot { 0%,16%,48%,100% { opacity: 1; } 31% { opacity: .22; } }
+@keyframes huhst-check { 0%,12%,85%,100% { stroke-dashoffset: 0; } 23%,52% { stroke-dashoffset: 1; } 65% { stroke-dashoffset: 0; } }

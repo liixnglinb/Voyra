@@ -1,7 +1,7 @@
 import React, { Suspense, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal, flushSync } from 'react-dom';
 import { createRoot } from 'react-dom/client';
-import { CalendarRange, ClipboardCheck, Code2, Dumbbell, HeartPulse, Languages, ShoppingBag, Sigma } from 'lucide-react';
+import { CalendarRange, ClipboardCheck, Code2, Dumbbell, GraduationCap, HeartPulse, Languages, ShoppingBag, Sigma } from 'lucide-react';
 import { CARD_BY_ID } from '../data/showcase-cards';
 import { CARD_ILLUSTRATIONS } from '../data/card-illustrations';
 import { homeStyle } from '../lib/home-style';
@@ -9,7 +9,7 @@ import styles from '../styles/card-loading.css?inline';
 
 const icons = {
   api: Code2, timetable: CalendarRange, 'voyraai-mall': ShoppingBag, health: HeartPulse,
-  opengym: Dumbbell, mathmodel: Sigma, editorial: Languages, checkin: ClipboardCheck,
+  opengym: Dumbbell, huhst: GraduationCap, mathmodel: Sigma, editorial: Languages, checkin: ClipboardCheck,
 };
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const entrance = 360;

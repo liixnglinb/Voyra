@@ -262,6 +262,7 @@
 .vr-home [data-card-id=timetable] { --tint: #ffe1c0; --sc-surface: #fff6eb !important; --accent-text: #ac480b; }
 .vr-home [data-card-id=voyraai-mall] { --tint: #e9dcff; }
 .vr-home [data-card-id=health] { --tint: #ffdce5; }
+.vr-home [data-card-id=huhst] { --tint: #dbe9ff; }
 .vr-home [data-card-id=shiwei] { --tint: #e4efcb; }
 .vr-home [data-card-id=checkin] { --tint: #ccefe9; --sc-surface: #eefaff !important; --accent-text: #0c6960; }
 .vr-home[data-scene=night] .sc-card {

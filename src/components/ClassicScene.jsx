@@ -1,5 +1,6 @@
 import React from 'react';
 import '../styles/card-scenes.css';
+import CampusTower from './CampusTower';
 
 /* Only one home view is mounted at a time. Prefix its SVG paint servers by scene so
    switching panels never resolves a gradient from a different illustration. */
@@ -416,12 +417,34 @@ function Gym({ cover }) {
   );
 }
 
+function Campus() {
+  return <>
+    <defs>
+      <Tint id="vc-campus-sun" stops="#ffe994 #ffbf5d" />
+      <Tint id="vc-campus-roof" stops="#ffa36d #ff694b" />
+      <Tint id="vc-campus-glass" stops="#c7f6ff #7199f4" />
+      <Tint id="vc-campus-paper" stops="#fff #e3ecff" />
+    </defs>
+    <Shadow width={142} y={212} />
+    <circle cx="128" cy="90" r="58" fill="url(#vc-campus-sun)" />
+    <path d="M36 92q3-11 18-10c4-22 31-22 38 1q13-2 17 9ZM240 72q5-14 22-11c7-17 31-20 38 4q18-4 22 7Z" fill="#fff" />
+    <path d="M24 173q6-28 27-21q7-34 39-9h181q21-45 41-2q18 1 22 32Z" fill="#47b9a9" />
+    <g transform="translate(43 4) scale(1.14)">
+      <CampusTower line={1.45} blue="#355eee" ink="#274898" wall="url(#vc-campus-paper)"
+        shade="url(#vc-campus-glass)" roof="url(#vc-campus-roof)" gold="url(#vc-campus-sun)" />
+    </g>
+    <Glint x={58} y={118} r={9} /><Glint x={280} y={98} r={12} delay={-1} />
+    <Glint x={241} y={43} color="#6084f2" r={6} />
+  </>;
+}
+
 const scenes = {
   api: Gateway,
   timetable: Calendar,
   'voyraai-mall': Shop,
   health: Health,
   opengym: Gym,
+  huhst: Campus,
   mathmodel: Model,
   editorial: Translation,
   checkin: Attendance,

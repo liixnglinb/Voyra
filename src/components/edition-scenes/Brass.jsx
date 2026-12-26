@@ -1,4 +1,5 @@
 import React, { useId } from 'react';
+import CampusTower from '../CampusTower';
 
 const ink = '#492917', copper = '#aa5c30', dark = '#493022', ivory = '#fff1c8', gold = '#f7bb67';
 
@@ -178,10 +179,21 @@ function PunchClock() {
   </>;
 }
 
-const devices = { api: Relay, timetable: Planner, 'voyraai-mall': Dispenser, health: Pulse, opengym: Gym, mathmodel: Plotter, editorial: Press, checkin: PunchClock };
+function Academy() {
+  return <>
+    <Cog x={68} y={74} r={23} reverse /><Cog x={175} y={76} r={19} />
+    <g transform="translate(7 0) scale(.94)">
+      <CampusTower ink={ink} wall={ivory} shade={copper} gold={gold} blue={dark}
+        paper={ivory} roof={copper} />
+    </g>
+    <Gauge x={120} y={77} r={20} clock />
+  </>;
+}
+
+const devices = { api: Relay, timetable: Planner, 'voyraai-mall': Dispenser, health: Pulse, opengym: Gym, huhst: Academy, mathmodel: Plotter, editorial: Press, checkin: PunchClock };
 const readings = {
   api: ['POST', '200'], timetable: ['08:20', '10:00'], 'voyraai-mall': ['PAY', 'ISSUE'],
-  health: ['118', '76'], opengym: ['SET 1', 'SET 2'], mathmodel: ['DATA', 'FIT'],
+  health: ['118', '76'], opengym: ['SET 1', 'SET 2'], huhst: ['08:20', '14:30'], mathmodel: ['DATA', 'FIT'],
   editorial: ['ZH', 'EN'], checkin: ['GPS', 'OK'],
 };
 

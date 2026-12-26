@@ -1,4 +1,5 @@
 import React, { useId } from 'react';
+import CampusTower from '../CampusTower';
 
 const cyan = '#92f7ff';
 const gold = '#ffdcaf';
@@ -135,8 +136,18 @@ function Scanner({ glass }) {
   </>;
 }
 
+function Academy({ glass }) {
+  return <g transform="translate(28 4) scale(.77)">
+    <g className="es-float">
+      <CampusTower ink={cyan} wall={glass} paper="#142e50" blue="#3556a4"
+        shade={glass} roof={gold} gold="#4160a9" />
+      <path d="M11 106h218" stroke={white} strokeWidth="2" className="es-scan" />
+    </g>
+  </g>;
+}
+
 const motifs = { api: Router, timetable: Week, 'voyraai-mall': Pass, health: Gauge,
-  opengym: Athlete, mathmodel: Plot, editorial: Pages, checkin: Scanner };
+  opengym: Athlete, huhst: Academy, mathmodel: Plot, editorial: Pages, checkin: Scanner };
 
 export default function Scene({ card, demo }) {
   const id = useId();

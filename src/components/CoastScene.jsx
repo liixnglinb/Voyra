@@ -1,4 +1,5 @@
 import React from 'react';
+import CampusTower from './CampusTower';
 
 const salt = '#fffdf3';
 const coral = '#ff684e';
@@ -138,8 +139,14 @@ function Radar() {
   </>;
 }
 
+function Academy() {
+  return <g transform="translate(54 5) scale(.88)">
+    <CampusTower ink={deep} roof={coral} blue={blue} wall={salt} shade={aqua} gold={gold} />
+  </g>;
+}
+
 const scenes = { api: Beacon, timetable: Sail, 'voyraai-mall': Cargo, health: Lifebuoy,
-  opengym: Rowing, mathmodel: Chart, editorial: Letter, checkin: Radar };
+  opengym: Rowing, huhst: Academy, mathmodel: Chart, editorial: Letter, checkin: Radar };
 
 export default function CoastScene({ card }) {
   const Motif = scenes[card.id];

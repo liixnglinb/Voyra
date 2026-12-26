@@ -1,6 +1,6 @@
 import React from 'react';
 import {
-  ArrowUpRight, Globe, CalendarRange, CalendarCheck, Film, Lightbulb, Shapes,
+  ArrowUpRight, GraduationCap, Globe, CalendarRange, CalendarCheck, Film, Lightbulb, Shapes,
   Sparkles, Bot, Route, Milk, Dices, ClipboardCheck, Star, Workflow,
   Store, Ticket, HeartPulse, Map, Dumbbell, Utensils, Languages,
 } from 'lucide-react';
@@ -28,7 +28,7 @@ const LegacyStage = React.lazy(() => import('./stages').then(({ STAGES }) => ({
    ========================================================================== */
 
 const ICONS = {
-  Globe, CalendarRange, CalendarCheck, Film, Lightbulb, Shapes, Sparkles, Bot,
+  GraduationCap, Globe, CalendarRange, CalendarCheck, Film, Lightbulb, Shapes, Sparkles, Bot,
   Route, Milk, Dices, ClipboardCheck, Star, Workflow, Store, Ticket, HeartPulse, Map, Dumbbell, Utensils, Languages,
 };
 

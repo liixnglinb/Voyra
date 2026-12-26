@@ -1,4 +1,5 @@
 import React, { useId } from 'react';
+import CampusTower from '../CampusTower';
 
 // Off-centre radial highlights simulate rolled, hand-pressed clay without
 // running a blur or lighting filter on every frame.
@@ -156,13 +157,23 @@ function Location({p}) {
   </>;
 }
 
-const toys = {api:Bot,timetable:Planner,'voyraai-mall':Bag,health:Pulse,opengym:Kettle,mathmodel:Solids,editorial:Notebook,checkin:Location};
+function Academy({p}) {
+  return <>
+    <g className="es-float"><Dot x={69} y={60} r={26} paint={p.lemon}/></g>
+    <CampusTower ink="#65444d" line={1.35} round={10} wall={p.milk} paper={p.cream}
+      shade={p.blue} blue={p.grape} roof={p.coral} gold={p.mint} />
+    <Dot x={31} y={121} r={15} paint={p.mint} />
+    <Dot x={208} y={113} r={11} paint={p.grape} />
+  </>;
+}
+
+const toys = {api:Bot,timetable:Planner,'voyraai-mall':Bag,health:Pulse,opengym:Kettle,huhst:Academy,mathmodel:Solids,editorial:Notebook,checkin:Location};
 export default function Scene({card,demo}) {
   const base = useId();
   const p = Object.fromEntries(Object.keys(colors).map(k=>[k,`url(#${base}-${k})`]));
   const Toy = toys[card.id];
   const [input,output] = ({api:['{ }','AI'],timetable:['9h','✓'],'voyraai-mall':['1','+'],health:['♥','✓'],
-    opengym:['1','3'],mathmodel:['α','β'],editorial:['文','A'],checkin:['?','✓']})[card.id];
+    opengym:['1','3'],huhst:['课','✓'],mathmodel:['α','β'],editorial:['文','A'],checkin:['?','✓']})[card.id];
   return <svg className={demo?'ed-scene vc-scene':'ed-scene'} viewBox={demo?'-40 0 320 200':'0 0 240 200'}
     fill="none" aria-hidden="true" focusable="false" strokeLinecap="round" strokeLinejoin="round">
     <defs>

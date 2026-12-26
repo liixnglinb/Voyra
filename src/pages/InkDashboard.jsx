@@ -89,6 +89,7 @@ const scrolls = {
   'voyraai-mall': ['选购', '付款', '领取', '小铺'], health: ['测量', '记录', '趋势', '观脉'],
   opengym: ['计划', '训练', '休息', '强身'], mathmodel: ['审题', '建模', '成文', '筹算'],
   editorial: ['初译', '润色', '校核', '译笔'], checkin: ['监听', '签到', '完成', '留印'],
+  huhst: ['作息', '课表', '待办', '日课'],
 };
 
 // Each mark is drawn directly in the coordinate system of its painted tile.
@@ -97,6 +98,10 @@ function Brushwork({ id }) {
     case 'api': return <>
       <g transform="translate(286 118) scale(.56)"><Swallows /></g>
       <path className="ink-path" d="M112 214Q255 112 380 211" strokeDasharray="5 16" />
+    </>;
+    case 'huhst': return <>
+      <path className="ink-ring" d="M175 186a34 34 0 1 0 68 0 34 34 0 1 0-68 0" strokeWidth="3" />
+      <path className="ink-flow" d="M129 329q67-8 172 0l-92 5Z" strokeWidth="2" />
     </>;
     case 'timetable': return <>
       <path className="ink-ring" d="M254 218C265 196 286 231 256 235Q234 229 259 209" />
@@ -125,8 +130,10 @@ function InkScene({ card, demo }) {
   const index = Object.keys(scrolls).indexOf(card.id);
   if (index < 0) return null;
   const miniature = <>
+    {card.id === 'huhst' ?
+      <img className="ink-school" data-cover="/hero/objects/huhst-ink.svg" alt="" decoding="async" width="418" height="418" /> :
     <img className="ink-vignette" data-cover="/hero/ink-vignettes.webp" alt="" decoding="async"
-      width="1254" height="1254" style={{ left: -(index % 3) * 100 + '%', top: -Math.floor(index / 3) * 100 + '%' }} />
+      width="1254" height="1254" style={{ left: -(index % 3) * 100 + '%', top: -Math.floor(index / 3) * 100 + '%' }} />}
     <svg viewBox="0 0 418 418" className="ink-details" fill="none" stroke="#a63827" strokeLinecap="round" strokeWidth="5">
       <Brushwork id={card.id} />
     </svg>

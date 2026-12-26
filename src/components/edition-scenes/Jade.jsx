@@ -1,4 +1,5 @@
 import React, { useId } from 'react';
+import CampusTower from '../CampusTower';
 
 const ink = '#213b33', pine = '#457664', paper = '#fffae9', cinnabar = '#b44935', gold = '#bc8f45';
 
@@ -147,10 +148,20 @@ function Waypoint() {
   </>;
 }
 
-const paintings = { api: Gateway, timetable: Calendar, 'voyraai-mall': Market, health: Lotus, opengym: StoneWeights, mathmodel: Survey, editorial: Manuscript, checkin: Waypoint };
+function Academy() {
+  return <>
+    <g transform="translate(33 16) scale(.72)">
+      <CampusTower ink={ink} line={1.6} wall={paper} paper={paper} shade="#a4c3af"
+        blue={pine} gold={gold} roof={cinnabar} />
+    </g>
+    <path d="M55 42q7 0 10 6 3-7 10-8m84 17q6-1 9 4 2-6 8-8" stroke={ink} strokeWidth="2.1" className="es-sway" />
+  </>;
+}
+
+const paintings = { api: Gateway, timetable: Calendar, 'voyraai-mall': Market, health: Lotus, opengym: StoneWeights, huhst: Academy, mathmodel: Survey, editorial: Manuscript, checkin: Waypoint };
 const inscriptions = {
   api: '一钥通达', timetable: '朝夕有序', 'voyraai-mall': '开市迎客', health: '朝暮观脉',
-  opengym: '举石练力', mathmodel: '量山测水', editorial: '执笔传意', checkin: '到此一签',
+  opengym: '举石练力', huhst: '人文日课', mathmodel: '量山测水', editorial: '执笔传意', checkin: '到此一签',
 };
 
 export default function Scene({ card, demo }) {

@@ -226,6 +226,23 @@ export const SHOWCASE_CARDS = [
     stage: { kind: 'opengym', title: '逐组训练' },
   },
   {
+    id: 'huhst',
+    cover: '/hero/objects/huhst.svg',
+    summary: '湖南人文科技学院校园日程，查校历、记待办、体验课表。',
+    seq: '06',
+    no: '06 / 校园助手',
+    name: '人文日课',
+    desc: '为湖南人文科技学院同学制作。可查作息、校历和校园服务，记录待办，体验示例课表与考试提醒。教务同步暂未开放。',
+    cta: '打开日课',
+    href: '/huhst/',
+    staticPage: true,
+    family: 'life',
+    tone: 'blue',
+    layout: 'stage',
+    Icon: 'GraduationCap',
+    stage: { kind: 'huhst', title: '人文日课' },
+  },
+  {
     id: 'unicomp',
     seq: '05',
     no: '05 / 学科竞赛',
@@ -836,7 +853,7 @@ export const SHOWCASE_CARDS = [
 
 /** 按 Tab 分组，首页仅展示当前保留的卡片；历史下载地址继续兼容。 */
 export const SHOWCASE_GROUPS = {
-  products: ['api', 'timetable', 'voyraai-mall', 'health', 'opengym'],
+  products: ['api', 'timetable', 'voyraai-mall', 'health', 'opengym', 'huhst'],
   skills: ['mathmodel', 'editorial'],
   apps: ['checkin'],
 };

@@ -100,7 +100,7 @@ try {
     assert.equal(emblems.size, styles.length, 'Every style needs its own draw button')
     // Every layout and view must expose the same destinations.
     await page.goto(base + '?draw=0')
-    const products = ['api', 'timetable', 'voyraai-mall', 'health', 'opengym']
+    const products = ['api', 'timetable', 'voyraai-mall', 'health', 'opengym', 'huhst']
     const visibleProducts = () => page.locator('#panel-products [data-card-id]').evaluateAll(cards => cards.map(c => c.dataset.cardId))
     await page.waitForSelector('.vr-person-frame.is-ready')
     assert.deepEqual(await visibleProducts(), products)

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <defs>
+    <linearGradient id="sky" x2=".4" y2="1"><stop stop-color="#69b4ff"/><stop offset="1" stop-color="#ecfbff"/></linearGradient>
+    <linearGradient id="sun" x2=".4" y2="1"><stop stop-color="#fff4a9"/><stop offset="1" stop-color="#ffb851"/></linearGradient>
+    <linearGradient id="stone" x2=".8" y2="1"><stop stop-color="#fff8e8"/><stop offset=".67" stop-color="#fff"/><stop offset="1" stop-color="#bfd5ff"/></linearGradient>
+    <linearGradient id="cover" x2=".5" y2="1"><stop stop-color="#649bff"/><stop offset="1" stop-color="#2548cb"/></linearGradient>
+    <linearGradient id="tile" x2="0" y2="1"><stop stop-color="#ffbf71"/><stop offset="1" stop-color="#ff6446"/></linearGradient>
+    <g id="wing">
+      <path fill="url(#stone)" d="M44 120h58v61H44z"/><path fill="#7d97ea" d="M46 130h56v34H46z"/>
+      <path d="M39 123l11-17h50v17Z" fill="url(#tile)"/><path stroke="#ffcc88" stroke-width="2" d="M61 108l-5 14m16-14-5 14m15-14-5 14"/>
+      <path d="M57 127v40m13-40v40m14-40v40m-40-21h52" stroke="#fff" stroke-width="4"/>
+      <path d="M32 174v-20" stroke="#244a77" stroke-width="4"/>
+      <path d="M32 126c-5 0-22 36-11 36h22c10 0-6-36-11-36Z" fill="#28ac9e"/>
+      <circle cx="50" cy="166" r="13" fill="#1d827c"/>
+    </g>
+  </defs>
+  <circle cx="128" cy="123" r="99" fill="url(#sky)"/><circle cx="103" cy="105" r="56" fill="url(#sun)"/>
+  <path d="M16 94q4-11 17-10c6-21 30-21 35 0q12-2 18 10Zm149-13q5-9 16-8c6-21 35-16 37 3q14-5 19 5Z" fill="white"/>
+  <path d="M57 54q7-2 11 5 3-6 9-7m102 43q6 0 10 6 1-6 8-8" stroke="#2c5094" stroke-width="2" stroke-linecap="round"/>
+  <use href="#wing"/><use href="#wing" transform="translate(256) scale(-1 1)"/>
+  <path d="M128 54V15" stroke="#355098" stroke-width="3"/><path d="M128 16c15-10 26 7 39-2v21c-16 7-25-9-39 1Z" fill="#ff594e"/>
+  <path d="M94 180V82l34-34 34 34v98Z" fill="url(#stone)"/><path d="M154 76l8 6v98h-8" fill="#c4d7ff"/>
+  <path d="M86 87l42-42 42 42h-12l-30-30-30 30Z" fill="url(#tile)"/>
+  <circle cx="128" cy="102" r="19" fill="white" stroke="#4268da" stroke-width="4"/>
+  <path d="M119 96l9 6 6-12" stroke="#274290" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M90 126h76v7H90Z" fill="#ffa563"/><path d="M102 134h52v44h-52z" fill="#819be7"/>
+  <path d="M112 134v44m32-44v44" stroke="#fff" stroke-width="6"/>
+  <path d="M117 181v-26a11 11 0 0 1 22 0v26Z" fill="#3958bb"/>
+  <path d="M10 172q64-14 118 15 54-29 118-15l-6 49q-70-8-112 19-42-27-112-19Z" fill="url(#cover)"/>
+  <path d="M18 164q53-13 110 21 57-34 110-21l-6 46q-59-8-104 21-45-29-104-21Z" fill="url(#stone)"/>
+  <path d="M128 185v44" stroke="#c4d3ff" stroke-width="3"/>
+  <path d="M41 177h17v19H41Z" fill="#86beff"/><path d="M64 179l17 4v19l-17-4Z" fill="#ff8a60"/><path d="M87 185l17 6v19l-17-6Z" fill="#496ce5"/>
+  <path d="M149 193l17-8m-17 19 15-7" stroke="#759af4" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="204" cy="185" r="25" fill="url(#sun)" stroke="#fff" stroke-width="4"/>
+  <path d="M193 186l7 7 14-17" stroke="#8d4418" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

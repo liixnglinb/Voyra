@@ -1,4 +1,5 @@
 import React, { useId } from 'react';
+import CampusTower from '../CampusTower';
 
 const aqua = '#4af7ff';
 const pink = '#ff58b8';
@@ -144,8 +145,22 @@ function Locate({ demo, screen }) {
   </>;
 }
 
+function Academy({ demo, screen }) {
+  return <>
+    {demo && <>
+      <Tube d="M-22 64H14L44 95M196 115H239L260 94" size={2} motion="es-blink" />
+      <Port x={-22} y={64}/><Port x={260} y={94} active />
+    </>}
+    <g transform="translate(12 10) scale(.9)">
+      <CampusTower ink={aqua} line={2.2} wall={screen} paper={black} roof={pink}
+        shade={pink} gold="#612363" blue="#588dff" />
+      <Tube d="M81 68 120 36 159 68M30 99H84M156 99H210" color={pink} size={3} />
+    </g>
+  </>;
+}
+
 const motifs = { api: Chip, timetable: Planner, 'voyraai-mall': Arcade, health: Monitor,
-  opengym: Training, mathmodel: Surface, editorial: Translate, checkin: Locate };
+  opengym: Training, huhst: Academy, mathmodel: Surface, editorial: Translate, checkin: Locate };
 
 export default function Scene({ card, demo }) {
   const id = useId();

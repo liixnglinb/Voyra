@@ -1,4 +1,5 @@
 import React, { useId } from 'react';
+import CampusTower from '../CampusTower';
 
 // Two spot inks, an occasional misregistered outline and exposed printer's
 // marks. Each poster is drawn in the same coordinate system as its mini demo.
@@ -132,9 +133,20 @@ function Locator({lines}) {
   </>;
 }
 
+function Academy({lines}) {
+  return <>
+    <g className="es-sway"><Burst x={62} y={62} size={.83} /></g>
+    <g transform="translate(18 4) skewX(-6) scale(.96)">
+      <CampusTower ink={ink} line={3} round={0} wall={paper} paper={paper} roof={orange}
+        shade={lines} gold={orange} blue={blue} />
+    </g>
+    <path d="M174 42l18-14m-9 26 24-5m-20 17 13 3" stroke={blue} strokeWidth="5" className="es-pop" />
+  </>;
+}
+
 const posters = {
   api:[Relay,'REQ','RES'], timetable:[Calendar,'DAY','HR'], 'voyraai-mall':[Cart,'ADD','PAY'],
-  health:[Heartbeat,'SYS','DIA'], opengym:[Training,'SET','REP'], mathmodel:[Model,'X','Y'],
+  health:[Heartbeat,'SYS','DIA'], opengym:[Training,'SET','REP'], huhst:[Academy,'AM','PM'], mathmodel:[Model,'X','Y'],
   editorial:[Editorial,'CN','EN'], checkin:[Locator,'GPS','OK'],
 };
 

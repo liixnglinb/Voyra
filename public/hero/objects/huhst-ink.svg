@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 418 418">
+  <defs>
+    <linearGradient id="wash" x2=".32" y2="1"><stop stop-color="#514f42" stop-opacity=".67"/><stop offset="1" stop-color="#a19c7e" stop-opacity="0"/></linearGradient>
+    <filter id="brush" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency=".18" numOctaves="2" result="grain" seed="8"/>
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="3"/>
+    </filter>
+    <g id="fir" fill="#474a39">
+      <path d="M0 3l-5-97 4 19 4-26L2 1Z"/>
+      <path d="M-3-110Q-14-76-23-74l14-4-25 26 17-4-28 18 21-4-19 19 50-16 37 7-30-18 28 6-34-25 21 8-20-19 13 3Z" opacity=".82"/>
+    </g>
+  </defs>
+  <g filter="url(#brush)">
+    <circle cx="268" cy="101" r="56" fill="#c05134" opacity=".79"/>
+    <path d="M13 205l28-59 11-2 32-53 18 27 8 1 36 54 9-8 46 62 30-62 34 22 33-42 5 5 29-44 5 23 16-23 42 93v79H14Z" fill="url(#wash)" opacity=".48"/>
+    <path d="M1 245l34-55 13 4 27-28 17 10 13-4 45 48 130 21 37-70 9 11 14-12 39 48 12-8 27 51-2 36H8Z" fill="url(#wash)"/>
+    <path d="M51 279L78 214l91-17 40-70 49 71 80 9 25 72Z" fill="#f5eddc"/>
+    <g fill="#35352f">
+      <path d="M41 216l55-24 77-5-1 24-84-3-42 14 55-10ZM248 188l79 4 49 25-77-12 64 12-119-7Z"/>
+      <path d="M147 160l48-40 14-20 11 15 53 43-18-3-46-35-37 32 55-5-70 11ZM132 224l129-5 14 7-125 3Z"/>
+      <path d="M157 152l6 127h7l-2-124m78 0 3 128h9l-5-130M78 217v50l5-2 1-51m248-4-1 63 7 4-1-64M194 282l1-32q14-19 27 0l2 35Z"/>
+      <path d="M180 232l13 1-10 46m45-48 11 1-3 45Z"/>
+      <path d="M208 111l-2-61h3l2 61Z"/><path d="M209 51q15-9 41 3l-9 21q-14-9-32-2Z" fill="#ad3925"/>
+    </g>
+    <path d="M95 221v33m19-32v34m18-32v30m149-32v32m18-32v32m19-32v36" stroke="#514b3e" stroke-width="9"/>
+    <circle cx="209" cy="185" r="24" stroke="#2e302c" stroke-width="6" fill="#fffdf3"/>
+    <path d="M196 178l13 7 9-15" stroke="#2e302c" stroke-width="5" fill="none"/>
+    <use href="#fir" transform="translate(79 290) scale(.85)"/><use href="#fir" transform="translate(113 291) scale(.6)"/>
+    <use href="#fir" transform="translate(310 297) scale(.78)"/><use href="#fir" transform="translate(357 285) scale(.94)"/>
+    <path d="M15 303q57-36 221-18l113-13 51 27-156-5-83 7 103 4-169 13 17-8-86 10 71-14Z" fill="#444738"/>
+    <path d="M66 332q70-18 259-12l-72 7 118 7-190 5 100 7-147 1 35-7-103-6ZM77 358l120-9-19 6-83 5Z" fill="#7b775f" opacity=".47"/>
+    <path d="M106 70q15 1 21 12 4-14 23-17-18 9-21 25ZM73 97q12 1 15 7 8-10 21-10l-22 16Z" fill="#272b28"/>
+  </g>
+</svg>

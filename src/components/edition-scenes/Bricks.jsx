@@ -1,4 +1,5 @@
 import React, { useId } from 'react';
+import { Dial } from '../CampusTower';
 
 // All dimensions share a 15 px stud pitch. The local child plane always
 // follows the front face, so sockets, windows and type sit flush on the build.
@@ -154,14 +155,36 @@ function Checkin() {
   </>;
 }
 
+function Academy() {
+  return <>
+    <Brick x="24" y="114" n={10} rows={3} h={16} color="leaf" studs />
+    {[36,126].map(x => <g key={x}>
+      <Brick x={x} y={72 + .3*(x-36)} n={3} rows={2} h={38}>
+        <path d="M6 8h13v22H6zm20 0h13v22H26z" fill={ABS.blue[1]} />
+      </Brick>
+      <Brick x={x} y={58 + .3*(x-36)} n={3} rows={2} h={14} color="red" studs />
+    </g>)}
+    <Brick x="76" y="50" n={3} rows={3} h={80}>
+      <g transform="translate(22.5 24) scale(.94)"><Dial face="#fff" ink={ABS.coal[1]} accent={ABS.red[1]} /></g>
+      <rect x="12" y="51" width="21" height="29" rx="3" fill={ABS.blue[1]} />
+    </Brick>
+    <Brick x="76" y="36" n={3} rows={3} h={14} color="red" studs />
+    <g className="es-pop">
+      <Brick x="158" y="126" n={2} rows={1} h={26} color="yolk" studs>
+        <path d="m7 13 6 5 10-11" stroke={ABS.coal[1]} strokeWidth="3.5" className="huhst-check" pathLength="1" fill="none" />
+      </Brick>
+    </g>
+  </>;
+}
+
 const builds = { api:Rack, timetable:Calendar, 'voyraai-mall':Shop, health:Heart,
-  opengym:Weights, mathmodel:Graph, editorial:Translate, checkin:Checkin };
+  opengym:Weights, huhst:Academy, mathmodel:Graph, editorial:Translate, checkin:Checkin };
 
 export default function Scene({card,demo}) {
   const Build = builds[card.id];
   const shadow = useId();
   const [input,output] = ({api:['IN','AI'],timetable:['09','10'], 'voyraai-mall':['+1','OK'],
-    health:['SYS','DIA'],opengym:['01','02'],mathmodel:['X','Y'],editorial:['中','EN'],checkin:['GPS','OK']})[card.id];
+    health:['SYS','DIA'],opengym:['01','02'],huhst:['课','✓'],mathmodel:['X','Y'],editorial:['中','EN'],checkin:['GPS','OK']})[card.id];
   return <svg className={demo?'ed-scene vc-scene':'ed-scene'} viewBox={demo?'-40 0 320 200':'0 0 240 200'}
     fill="none" aria-hidden="true" focusable="false">
     <defs><radialGradient id={shadow}><stop stopColor="#5e4827" stopOpacity=".28"/><stop offset="1" stopColor="#5e4827" stopOpacity="0"/></radialGradient></defs>
