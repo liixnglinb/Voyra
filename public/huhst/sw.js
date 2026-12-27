@@ -1,4 +1,4 @@
-const name="huhst-ui-238e3390f73bd4", files=["app-180.png?v=238e3390f73bd4","app-192.png?v=238e3390f73bd4","app-512.png?v=238e3390f73bd4","app.webmanifest?v=238e3390f73bd4","brand.svg?v=238e3390f73bd4","daily.css?v=238e3390f73bd4","daily.js?v=238e3390f73bd4","./"]
+const name="huhst-ui-10115b2097b927", files=["app-180.png?v=10115b2097b927","app-192.png?v=10115b2097b927","app-512.png?v=10115b2097b927","app.webmanifest?v=10115b2097b927","brand.svg?v=10115b2097b927","daily.css?v=10115b2097b927","daily.js?v=10115b2097b927","./"]
 self.addEventListener('install',e=>e.waitUntil(caches.open(name).then(c=>c.addAll(files)).then(()=>self.skipWaiting())))
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
  for(const k of await caches.keys())if(k.startsWith('huhst-ui-')&&k!==name)await caches.delete(k)
