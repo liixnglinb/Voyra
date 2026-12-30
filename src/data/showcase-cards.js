@@ -228,11 +228,11 @@ export const SHOWCASE_CARDS = [
   {
     id: 'huhst',
     cover: '/hero/objects/huhst.svg',
-    summary: '湖南人文科技学院校园日程，查校历、记待办、体验课表。',
+    summary: '湖南人文科技学院校园日程，同步课表、查校历、记待办。',
     seq: '06',
     no: '06 / 校园助手',
     name: '人文日课',
-    desc: '为湖南人文科技学院同学制作。可查作息、校历和校园服务，记录待办，体验示例课表与考试提醒。教务同步暂未开放。',
+    desc: '为湖南人文科技学院同学制作。安装同步助手后，在学校教务页面登录即可获取本学期课表。也可以查作息、记待办、找校园服务。',
     cta: '打开日课',
     href: '/huhst/',
     staticPage: true,
